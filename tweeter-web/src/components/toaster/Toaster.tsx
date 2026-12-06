@@ -1,8 +1,6 @@
 import "./Toaster.css";
 import { useEffect } from "react";
-import { useContext } from "react";
-import { ToastListContext } from "./ToastContexts";
-import { useMessageActions } from "./MessageHooks";
+import { useMessageActions, useMessageList } from "./MessageHooks";
 import { Toast } from "react-bootstrap";
 
 interface Props {
@@ -10,7 +8,7 @@ interface Props {
 }
 
 const Toaster = ({ position }: Props) => {
-    const toastList = useContext(ToastListContext);
+    const toastList = useMessageList();
     const { deleteMessage } = useMessageActions();
 
     useEffect(() => {

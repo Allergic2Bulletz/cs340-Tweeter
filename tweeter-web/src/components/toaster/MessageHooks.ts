@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ToastActionsContext } from "./ToastContexts";
+import { ToastActionsContext, ToastListContext } from "./ToastContexts";
 import { ToastType } from "./Toast";
 
 interface MessageActions {
@@ -21,4 +21,8 @@ export const useMessageActions = (): MessageActions => {
         deleteMessage: deleteToast, // Without any other specification, it will call deleteToast with the provided messageId (pass in the same args)
         deleteAllMessages: deleteAllToasts,
     };
+};
+
+export const useMessageList = () => {
+    return useContext(ToastListContext);
 };
