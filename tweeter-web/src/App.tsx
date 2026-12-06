@@ -7,6 +7,8 @@ import MainLayout from "./components/mainLayout/MainLayout";
 import Toaster from "./components/toaster/Toaster";
 import UserItemScroller from "./components/mainLayout/UserScroller";
 import StatusScroller from "./components/mainLayout/StatusScroller";
+import { FolloweePresenter } from "./presenter/FolloweePresenter";
+import { FollowerPresenter } from "./presenter/FollowerPresenter";
 
 const App = () => {
     const { currentUser, authToken } = useUserInfo();
@@ -30,15 +32,33 @@ const AuthenticatedRoutes = () => {
         <Routes>
             <Route element={<MainLayout />}>
                 <Route index element={<Navigate to={`/feed/${displayedUser!.alias}`} />} />
-                <Route path="feed/:displayedUser" element={<StatusScroller key="Feed" kind="Feed" />} />
-                <Route path="story/:displayedUser" element={<StatusScroller key="Story" kind="Story" />} />
+                <Route
+                    path="feed/:displayedUser"
+                    element={<StatusScroller key={`Feed-${displayedUser!.alias}`} kind="Feed" />}
+                />
+                <Route
+                    path="story/:displayedUser"
+                    element={<StatusScroller key={`Story-${displayedUser!.alias}`} kind="Story" />}
+                />
                 <Route
                     path="followees/:displayedUser"
-                    element={<UserItemScroller key="Followees" kind="Followees" />}
+                    element={
+                        <UserItemScroller
+                            key={`Followees-${displayedUser!.alias}`}
+                            featurePath="/followees"
+                            presenterFactory={(listener) => new FollowerPresenter(listener)}
+                        />
+                    }
                 />
                 <Route
                     path="followers/:displayedUser"
-                    element={<UserItemScroller key="Followers" kind="Followers" />}
+                    element={
+                        <UserItemScroller
+                            key={`Followers-${displayedUser!.alias}`}
+                            featurePath="/followers"
+                            presenterFactory={(listener) => new FolloweePresenter(listener)}
+                        />
+                    }
                 />
                 <Route path="logout" element={<Navigate to="/login" />} />
                 <Route path="*" element={<Navigate to={`/feed/${displayedUser!.alias}`} />} />
