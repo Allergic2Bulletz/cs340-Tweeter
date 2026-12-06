@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthenticationFormLayout from "../AuthenticationFormLayout";
 import { AuthToken, FakeData, User } from "tweeter-shared";
-import AuthFields from "../AuthFields";
+import AuthFields from "../AuthenticationFields";
 
 interface Props {
     originalUrl?: string;

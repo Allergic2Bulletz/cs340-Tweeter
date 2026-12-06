@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthToken, FakeData, User } from "tweeter-shared";
 import { Buffer } from "buffer";
 import AuthFormWrapper from "../AuthFormWrapper";
-import AuthFields from "../AuthFields";
+import AuthFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
 
 // This is retarded

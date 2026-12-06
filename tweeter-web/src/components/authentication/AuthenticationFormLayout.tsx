@@ -1,4 +1,4 @@
-import OauthOptions from "./OAuthOptions";
+import OAuth from "./OAuth";
 import { useMessageActions } from "../toaster/MessageHooks";
 
 interface Props {
@@ -29,7 +29,7 @@ const AuthenticationFormLayout = (props: Props) => {
 
                     {props.inputFieldFactory()}
 
-                    <OauthOptions
+                    <OAuth
                         oAuthHeading={props.oAuthHeading}
                         displayInfoMessageWithDarkBackground={displayInfoMessageWithDarkBackground}
                     />

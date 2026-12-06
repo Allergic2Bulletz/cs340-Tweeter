@@ -12,7 +12,7 @@ interface Props {
     kind: string; // either "Followees" or "Followers"
 }
 
-const ConnectionScroller = (props: Props) => {
+const UserItemScroller = (props: Props) => {
     const { displayErrorMessage } = useMessageActions();
     const [items, setItems] = useState<User[]>([]);
     const [hasMoreItems, setHasMoreItems] = useState(true);
@@ -105,4 +105,4 @@ const ConnectionScroller = (props: Props) => {
     );
 };
 
-export default ConnectionScroller;
+export default UserItemScroller;
