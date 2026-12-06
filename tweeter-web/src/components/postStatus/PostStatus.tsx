@@ -1,6 +1,6 @@
 import "./PostStatus.css";
 import { useState } from "react";
-import { useUserInfo } from "../userInfo/UserActionHooks";
+import { useUserInfo } from "../userInfo/UserInfoHooks";
 import { AuthToken, Status } from "tweeter-shared";
 import { useMessageActions } from "../toaster/MessageHooks";
 

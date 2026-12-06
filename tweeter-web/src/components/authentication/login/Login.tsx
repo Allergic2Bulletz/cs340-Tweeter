@@ -1,7 +1,7 @@
 import "./Login.css";
 import "bootstrap/dist/css/bootstrap.css";
 import { useMessageActions } from "../../toaster/MessageHooks";
-import { useUserInfoActions } from "../../userInfo/UserActionHooks";
+import { useUserInfoContext } from "../../userInfo/UserInfoHooks";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthenticationFormLayout from "../AuthenticationFormLayout";
@@ -19,7 +19,7 @@ const Login = (props: Props) => {
     const [isLoading, setIsLoading] = useState(false);
 
     const navigate = useNavigate();
-    const { updateUserInfo } = useUserInfoActions();
+    const { updateUserInfo } = useUserInfoContext();
     const { displayErrorMessage } = useMessageActions();
 
     const checkSubmitButtonStatus = (): boolean => {

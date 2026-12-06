@@ -1,5 +1,5 @@
 import "./AppNavbar.css";
-import { useUserInfoActions, useUserInfo } from "../userInfo/UserActionHooks";
+import { useUserInfoContext, useUserInfo } from "../userInfo/UserInfoHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { Container, Nav, Navbar } from "react-bootstrap";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
@@ -9,7 +9,7 @@ import { AuthToken } from "tweeter-shared";
 const AppNavbar = () => {
     const location = useLocation();
 
-    const { clearUserInfo } = useUserInfoActions();
+    const { clearUserInfo } = useUserInfoContext();
     const { authToken, displayedUser } = useUserInfo();
     const navigate = useNavigate();
     const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();

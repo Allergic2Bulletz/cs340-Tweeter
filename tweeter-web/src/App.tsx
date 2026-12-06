@@ -1,5 +1,5 @@
 import "./App.css";
-import { useUserInfo } from "./components/userInfo/UserActionHooks";
+import { useUserInfo } from "./components/userInfo/UserInfoHooks";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Login from "./components/authentication/login/Login";
 import Register from "./components/authentication/register/Register";

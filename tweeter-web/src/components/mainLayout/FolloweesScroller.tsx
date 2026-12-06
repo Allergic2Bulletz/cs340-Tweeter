@@ -1,4 +1,4 @@
-import { useUserInfoActions, useUserInfo } from "../userInfo/UserActionHooks";
+import { useUserInfoContext, useUserInfo } from "../userInfo/UserInfoHooks";
 import { useState, useEffect } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { AuthToken, FakeData, User } from "tweeter-shared";
@@ -17,7 +17,7 @@ const FolloweesScroller = () => {
     const addItems = (newItems: User[]) => setItems((previousItems) => [...previousItems, ...newItems]);
 
     const { displayedUser, authToken } = useUserInfo();
-    const { setDisplayedUser } = useUserInfoActions();
+    const { setDisplayedUser } = useUserInfoContext();
     const { displayedUser: displayedUserAliasParam } = useParams();
 
     // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.

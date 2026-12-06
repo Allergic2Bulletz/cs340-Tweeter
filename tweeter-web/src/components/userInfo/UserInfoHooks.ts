@@ -11,7 +11,7 @@ interface UserInfoActions {
 }
 
 // Ok but really what is the point of this one?
-export const useUserInfoActions = (): UserInfoActions => {
+export const useUserInfoContext = (): UserInfoActions => {
     const { updateUserInfo, clearUserInfo, setDisplayedUser } = useContext(UserInfoActionsContext);
     // Define your user info actions here
     return {
