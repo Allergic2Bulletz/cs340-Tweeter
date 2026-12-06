@@ -8,8 +8,8 @@ cd tweeter-shared
 npm run build
 cd ..
 
-echo "Building tweeter-client"
-cd tweeter-client
+echo "Building tweeter-web"
+cd tweeter-web
 npm run build
 cd ..
 
