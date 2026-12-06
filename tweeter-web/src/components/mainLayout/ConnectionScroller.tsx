@@ -13,7 +13,11 @@ import UserItem from "../userItem/UserItem";
 
 export const PAGE_SIZE = 10;
 
-const FolloweesScroller = () => {
+interface Props {
+  kind: string; // either "Followees" or "Followers"
+}
+
+const ConnectionScroller = (props: Props) => {
   const { displayToast } = useContext(ToastActionsContext);
   const [items, setItems] = useState<User[]>([]);
   const [hasMoreItems, setHasMoreItems] = useState(true);
@@ -25,6 +29,13 @@ const FolloweesScroller = () => {
   const { displayedUser, authToken } = useContext(UserInfoContext);
   const { setDisplayedUser } = useContext(UserInfoActionsContext);
   const { displayedUser: displayedUserAliasParam } = useParams();
+
+  let featurePath: string;
+  if (props.kind == "Followees") {
+    featurePath = "/followees";
+  } else {
+    featurePath = "/followers";
+  }
 
   // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
   useEffect(() => {
@@ -55,7 +66,7 @@ const FolloweesScroller = () => {
 
   const loadMoreItems = async (lastItem: User | null) => {
     try {
-      const [newItems, hasMore] = await loadMoreFollowees(
+      const [newItems, hasMore] = await loadMoreConnections(
         authToken!,
         displayedUser!.alias,
         PAGE_SIZE,
@@ -68,13 +79,13 @@ const FolloweesScroller = () => {
     } catch (error) {
       displayToast(
         ToastType.Error,
-        `Failed to load followees because of exception: ${error}`,
+        `Failed to load ${props.kind.toLowerCase()} because of exception: ${error}`,
         0
       );
     }
   };
 
-  const loadMoreFollowees = async (
+  const loadMoreConnections = async (
     authToken: AuthToken,
     userAlias: string,
     pageSize: number,
@@ -106,7 +117,7 @@ const FolloweesScroller = () => {
             key={index}
             className="row mb-3 mx-0 px-0 border rounded bg-white"
           >
-            <UserItem user={item} featurePath="/followees" />
+            <UserItem user={item} featurePath={featurePath} />
           </div>
         ))}
       </InfiniteScroll>
@@ -114,4 +125,4 @@ const FolloweesScroller = () => {
   );
 };
 
-export default FolloweesScroller;
+export default ConnectionScroller;

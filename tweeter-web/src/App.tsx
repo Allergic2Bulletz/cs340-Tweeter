@@ -12,8 +12,7 @@ import Login from "./components/authentication/login/Login";
 import Register from "./components/authentication/register/Register";
 import MainLayout from "./components/mainLayout/MainLayout";
 import Toaster from "./components/toaster/Toaster";
-import FolloweesScroller from "./components/mainLayout/FolloweesScroller";
-import FollowersScroller from "./components/mainLayout/FollowersScroller";
+import ConnectionScroller from "./components/mainLayout/ConnectionScroller";
 import StatusScroller from "./components/mainLayout/StatusScroller";
 
 const App = () => {
@@ -46,8 +45,8 @@ const AuthenticatedRoutes = () => {
         <Route index element={<Navigate to={`/feed/${displayedUser!.alias}`} />} />
         <Route path="feed/:displayedUser" element={<StatusScroller kind="Feed" />} />
         <Route path="story/:displayedUser" element={<StatusScroller kind="Story" />} />
-        <Route path="followees/:displayedUser" element={<FolloweesScroller />} />
-        <Route path="followers/:displayedUser" element={<FollowersScroller />} />
+        <Route path="followees/:displayedUser" element={<ConnectionScroller kind="Followees" />} />
+        <Route path="followers/:displayedUser" element={<ConnectionScroller kind="Followers"  />} />
         <Route path="logout" element={<Navigate to="/login" />} />
         <Route path="*" element={<Navigate to={`/feed/${displayedUser!.alias}`} />} />
       </Route>
