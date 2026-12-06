@@ -14,7 +14,7 @@ export const useMessageActions = (): MessageActions => {
 
     return {
         displayInfoMessage: (message: string, duration: number, bootstrapClasses?: string) =>
-            displayToast(ToastType.Info, message, duration, bootstrapClasses),
+            displayToast(ToastType.Info, message, duration, undefined, bootstrapClasses),
         displayErrorMessage: (message: string, bootstrapClasses?: string) => {
             return displayToast(ToastType.Error, message, 0, undefined, bootstrapClasses);
         },
