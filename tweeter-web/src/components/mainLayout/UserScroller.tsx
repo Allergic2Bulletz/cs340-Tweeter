@@ -2,7 +2,7 @@ import { useUserInfoActions, useUserInfo } from "../userInfo/UserInfoHooks";
 import { useState, useEffect, useRef } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { AuthToken, FakeData, User } from "tweeter-shared";
+import { User } from "tweeter-shared";
 import { useParams } from "react-router-dom";
 import UserItem from "../userItem/UserItem";
 import { UserItemPresenter } from "../../presenter/UserItemPresenter";
@@ -34,7 +34,7 @@ const UserItemScroller = (props: Props) => {
     // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
     useEffect(() => {
         if (authToken && displayedUserAliasParam && displayedUserAliasParam != displayedUser!.alias) {
-            getUser(authToken!, displayedUserAliasParam!).then((toUser) => {
+            presenterRef.current!.getUser(authToken!, displayedUserAliasParam!).then((toUser) => {
                 if (toUser) {
                     setDisplayedUser(toUser);
                 }
@@ -55,10 +55,6 @@ const UserItemScroller = (props: Props) => {
 
     const loadMoreItems = async () => {
         presenterRef.current!.loadMoreItems(authToken!, displayedUser!.alias);
-    };
-
-    const getUser = async (authToken: AuthToken, alias: string) => {
-        return presenterRef.current!.getUser(authToken!, alias);
     };
 
     return (
