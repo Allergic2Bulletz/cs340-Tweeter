@@ -1,5 +1,5 @@
 import "./App.css";
-import { useUserInfoContext } from "./components/userInfo/UserActionHooks";
+import { useUserInfo } from "./components/userInfo/UserActionHooks";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Login from "./components/authentication/login/Login";
 import Register from "./components/authentication/register/Register";
@@ -9,7 +9,7 @@ import ConnectionScroller from "./components/mainLayout/ConnectionScroller";
 import StatusScroller from "./components/mainLayout/StatusScroller";
 
 const App = () => {
-    const { currentUser, authToken } = useUserInfoContext();
+    const { currentUser, authToken } = useUserInfo();
 
     const isAuthenticated = (): boolean => {
         return !!currentUser && !!authToken;
@@ -24,7 +24,7 @@ const App = () => {
 };
 
 const AuthenticatedRoutes = () => {
-    const { displayedUser } = useUserInfoContext();
+    const { displayedUser } = useUserInfo();
 
     return (
         <Routes>

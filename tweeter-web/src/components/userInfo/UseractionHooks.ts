@@ -27,6 +27,6 @@ export const useUserInfoActions = (): UserInfoActions => {
     };
 };
 
-export const useUserInfoContext = () => {
+export const useUserInfo = () => {
     return useContext(UserInfoContext);
 };

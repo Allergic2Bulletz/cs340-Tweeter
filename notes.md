@@ -25,6 +25,3 @@ Presumably we will need to make sure we cannot post as another user.
 Also, we may need to guard against following/unfollowing as another user.
 
 Data for each pair of tabs looks identical.
-
-navigateToUser & extractAlias functions should be extracted to a helper file or smth because both scrollers & UserItem/StatusItem use them
-navigateToUser is actually specifically supposed to be implemented as a hook! ~50:00 of the demo video for part 3

@@ -1,6 +1,6 @@
 import { AuthToken, FakeData, Status, Type, User } from "tweeter-shared";
 import { useNavigate } from "react-router-dom";
-import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
+import { useUserInfoActions, useUserInfo } from "../userInfo/UserActionHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
 
 // Rules of Hooks
@@ -9,7 +9,7 @@ import { useMessageActions } from "../toaster/MessageHooks";
 export const useNavigateToUser = (featurePath: string) => {
     const navigate = useNavigate();
     const { displayErrorMessage } = useMessageActions();
-    const { displayedUser, authToken } = useUserInfoContext();
+    const { displayedUser, authToken } = useUserInfo();
     const { setDisplayedUser } = useUserInfoActions();
 
     const extractAlias = (value: string): string => {
