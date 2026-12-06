@@ -9,6 +9,13 @@ import { AuthToken, FakeData, User } from "tweeter-shared";
 import { ToastActionsContext } from "../../toaster/ToastContexts";
 import { Buffer } from "buffer";
 import { ToastType } from "../../toaster/Toast";
+import AuthFormWrapper from "../AuthFormWrapper";
+import AuthFields from "../AuthFields";
+
+// This is retarded
+// interface Props {
+//   onEnterHandler: (event: React.KeyboardEvent<HTMLElement>, testCallback: () => void, submitCallback: () => void) => void;
+// }
 
 const Register = () => {
   const [firstName, setFirstName] = useState("");
@@ -34,12 +41,6 @@ const Register = () => {
       !imageUrl ||
       !imageFileExtension
     );
-  };
-
-  const registerOnEnter = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key == "Enter" && !checkSubmitButtonStatus()) {
-      doRegister();
-    }
   };
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -81,6 +82,12 @@ const Register = () => {
 
   const getFileExtension = (file: File): string | undefined => {
     return file.name.split(".").pop();
+  };
+
+  const registerOnEnter = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key == "Enter" && !checkSubmitButtonStatus()) {
+      doRegister();
+    }
   };
 
   const doRegister = async () => {
@@ -158,29 +165,11 @@ const Register = () => {
           />
           <label htmlFor="lastNameInput">Last Name</label>
         </div>
-        <div className="form-floating">
-          <input
-            type="text"
-            className="form-control"
-            size={50}
-            id="aliasInput"
-            placeholder="name@example.com"
-            onKeyDown={registerOnEnter}
-            onChange={(event) => setAlias(event.target.value)}
-          />
-          <label htmlFor="aliasInput">Alias</label>
-        </div>
-        <div className="form-floating">
-          <input
-            type="password"
-            className="form-control"
-            id="passwordInput"
-            placeholder="Password"
-            onKeyDown={registerOnEnter}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          <label htmlFor="passwordInput">Password</label>
-        </div>
+        <AuthFields
+          setAlias={setAlias}
+          setPassword={setPassword}
+          onEnterCallback={registerOnEnter}
+        />
         <div className="form-floating mb-3">
           <input
             type="file"
@@ -200,25 +189,14 @@ const Register = () => {
     );
   };
 
-  const switchAuthenticationMethodFactory = () => {
-    return (
-      <div className="mb-3">
-        Algready registered? <Link to="/login">Sign in</Link>
-      </div>
-    );
-  };
-
   return (
-    <AuthenticationFormLayout
-      headingText="Please Register"
-      submitButtonLabel="Register"
-      oAuthHeading="Register with:"
+    <AuthFormWrapper
+      authKind="register"
       inputFieldFactory={inputFieldFactory}
-      switchAuthenticationMethodFactory={switchAuthenticationMethodFactory}
       setRememberMe={setRememberMe}
       submitButtonDisabled={checkSubmitButtonStatus}
       isLoading={isLoading}
-      submit={doRegister}
+      onSubmit={doRegister}
     />
   );
 };
