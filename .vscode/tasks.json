@@ -3,11 +3,8 @@
     "tasks": [
         {
             "label": "Build Project",
-            "type": "shell",
-            "command": "bash",
-            "args": [
-                "${workspaceFolder}/build.sh"
-            ],
+            "type": "npm",
+            "script": "build",
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -15,32 +12,24 @@
             "problemMatcher": []
         },
         {
+            "label": "Build Shared",
+            "type": "npm",
+            "script": "build:shared",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
             "label": "Build Web",
-            "type": "shell",
-            "command": "bash",
-            "args": [
-                "${workspaceFolder}/build-web.sh"
-            ],
-            "group": {
-                "kind": "build",
-                "isDefault": false
-            },
+            "type": "npm",
+            "script": "build:web",
+            "group": "build",
             "problemMatcher": []
         },
         {
             "label": "Start Web App",
-            "type": "shell",
-            "command": "npm",
-            "args": [
-                "start"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}/tweeter-web"
-            },
-            "group": {
-                "kind": "build",
-                "isDefault": false
-            },
+            "type": "npm",
+            "script": "start",
+            "isBackground": true,
             "problemMatcher": []
         }
     ]
