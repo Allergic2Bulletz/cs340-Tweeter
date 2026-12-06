@@ -75,7 +75,6 @@ const StatusScroller = (props: Props) => {
 
   const loadMoreItems = async (lastItem: Status | null) => {
     try {
-      // TODO - FIXME
       const [newItems, hasMore] = await loadMoreStatusItems(
         authToken!,
         displayedUser!.alias,
@@ -87,16 +86,14 @@ const StatusScroller = (props: Props) => {
       setLastItem(() => newItems[newItems.length - 1]);
       addItems(newItems);
     } catch (error) {
-      // TODO - FIXME
       displayToast(
         ToastType.Error,
-        `Failed to load story items because of exception: ${error}`,
+        `Failed to load ${props.kind} items because of exception: ${error}`,
         0
       );
     }
   };
 
-  // TODO - FIXME
   const loadMoreStatusItems = async (
     authToken: AuthToken,
     userAlias: string,
