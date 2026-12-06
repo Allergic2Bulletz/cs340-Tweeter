@@ -8,7 +8,7 @@ interface Props {
 }
 
 const UserItem = (props: Props) => {
-    const navigateToUser = useNavigateToUser(props.featurePath);
+    const {navigateToUser} = useNavigateToUser(props.featurePath);
     return (
         <div className="col bg-light mx-0 px-0">
             <div className="container px-0">
@@ -24,7 +24,7 @@ const UserItem = (props: Props) => {
                             -{" "}
                             <Link
                                 to={`${props.featurePath}/${props.user.alias}`}
-                                onClick={(event) => navigateToUser.navigateToUser(event)}
+                                onClick={(event) => navigateToUser(event)}
                             >
                                 {props.user.alias}
                             </Link>

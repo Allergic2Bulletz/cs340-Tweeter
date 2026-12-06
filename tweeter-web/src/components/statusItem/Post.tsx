@@ -8,7 +8,7 @@ interface Props {
 }
 
 const Post = (props: Props) => {
-    const navigateToUser = useNavigateToUser(props.featurePath);
+    const { navigateToUser } = useNavigateToUser(props.featurePath);
     return (
         <>
             {props.status.segments.map((segment, index) =>
@@ -16,7 +16,7 @@ const Post = (props: Props) => {
                     <Link
                         key={index}
                         to={`${props.featurePath}/${segment.text}`}
-                        onClick={(event) => navigateToUser.navigateToUser(event)}
+                        onClick={(event) => navigateToUser(event)}
                     >
                         {segment.text}
                     </Link>
