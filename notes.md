@@ -12,8 +12,9 @@ Clicking the alias of a user makes them "User A" (including Feed)
 ## TODO
 Following a user seems to increase users by the current user count instead of +1
 
-Presumably we will need to make sure we cannot post as another user. Also, we may need to guard against following/unfollowing as another user.
+Presumably we will need to make sure we cannot post as another user. 
+Also, we may need to guard against following/unfollowing as another user.
 
-Merge Folowees/FollowersScroller into UserScroller
+Data for each pair of tabs looks identical.
 
 navigateToUser & extractAlias functions should be extracted to a helper file or smth because both scrollers & UserItem/StatusItem use them
