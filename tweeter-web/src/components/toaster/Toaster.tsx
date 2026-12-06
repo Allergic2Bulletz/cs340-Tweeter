@@ -8,12 +8,12 @@ interface Props {
 }
 
 const Toaster = ({ position }: Props) => {
-    const toastList = useMessageList();
+    const messageList = useMessageList();
     const { deleteMessage } = useMessageActions();
 
     useEffect(() => {
         const interval = setInterval(() => {
-            if (toastList.length) {
+            if (messageList.length) {
                 deleteExpiredToasts();
             }
         }, 1000);
@@ -22,14 +22,14 @@ const Toaster = ({ position }: Props) => {
             clearInterval(interval);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [toastList]);
+    }, [messageList]);
 
     const deleteExpiredToasts = () => {
         const now = Date.now();
 
-        for (let toast of toastList) {
-            if (toast.expirationMillisecond > 0 && toast.expirationMillisecond < now) {
-                deleteMessage(toast.id);
+        for (let message of messageList) {
+            if (message.expirationMillisecond > 0 && message.expirationMillisecond < now) {
+                deleteMessage(message.id);
             }
         }
     };
@@ -37,20 +37,20 @@ const Toaster = ({ position }: Props) => {
     return (
         <>
             <div className={`toaster-container ${position}`}>
-                {toastList.map((toast, i) => (
+                {messageList.map((message, i) => (
                     <Toast
-                        id={toast.id}
+                        id={message.id}
                         key={i}
-                        className={toast.bootstrapClasses}
+                        className={message.bootstrapClasses}
                         autohide={false}
                         show={true}
-                        onClose={() => deleteMessage(toast.id)}
+                        onClose={() => deleteMessage(message.id)}
                     >
                         <Toast.Header>
                             <img src="holder.js/20x20?text=%20" className="rounded me-2" alt="" />
-                            <strong className="me-auto">{toast.title}</strong>
+                            <strong className="me-auto">{message.title}</strong>
                         </Toast.Header>
-                        <Toast.Body>{toast.text}</Toast.Body>
+                        <Toast.Body>{message.text}</Toast.Body>
                     </Toast>
                 ))}
             </div>
