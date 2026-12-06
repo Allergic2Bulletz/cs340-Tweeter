@@ -3,7 +3,7 @@ import { AuthToken, FakeData, Status, Type, User } from "tweeter-shared";
 import { useContext } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
-import { navigateToUser } from "../hooks/NavigationHooks";
+import { useNavigateToUser } from "../hooks/NavigationHooks";
 
 interface Props {
     status: Status;
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const Post = (props: Props) => {
-    const navigate = navigateToUser;
+    const navigateToUser = useNavigateToUser(props.featurePath);
     return (
         <>
             {props.status.segments.map((segment, index) =>
@@ -19,7 +19,7 @@ const Post = (props: Props) => {
                     <Link
                         key={index}
                         to={`${props.featurePath}/${segment.text}`}
-                        onClick={(event) => navigate(event, props.featurePath)}
+                        onClick={(event) => navigateToUser.navigateToUser(event)}
                     >
                         {segment.text}
                     </Link>

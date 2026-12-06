@@ -3,9 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
 
-export const navigateToUser = async (event: React.MouseEvent, featurePath: string) => {
-    event.preventDefault();
-
+// Rules of Hooks
+// 1. Only call hooks at the top level of a function component or another hook.
+// 2. Only call hooks from React function components or custom hooks.
+export const useNavigateToUser = (featurePath: string) => {
     const navigate = useNavigate();
     const { displayErrorMessage } = useMessageActions();
     const { displayedUser, authToken } = useUserInfoContext();
@@ -21,18 +22,24 @@ export const navigateToUser = async (event: React.MouseEvent, featurePath: strin
         return FakeData.instance.findUserByAlias(alias);
     };
 
-    try {
-        const alias = extractAlias(event.target.toString());
+    const navigateToUser = async (event: React.MouseEvent) => {
+        event.preventDefault();
 
-        const toUser = await getUser(authToken!, alias);
+        try {
+            const alias = extractAlias(event.target.toString());
 
-        if (toUser) {
-            if (!toUser.equals(displayedUser!)) {
-                setDisplayedUser(toUser);
-                navigate(`${featurePath}/${toUser.alias}`);
+            const toUser = await getUser(authToken!, alias);
+
+            if (toUser) {
+                if (!toUser.equals(displayedUser!)) {
+                    setDisplayedUser(toUser);
+                    navigate(`${featurePath}/${toUser.alias}`);
+                }
             }
+        } catch (error) {
+            displayErrorMessage(`Failed to get user because of exception: ${error}`);
         }
-    } catch (error) {
-        displayErrorMessage(`Failed to get user because of exception: ${error}`);
-    }
+    };
+
+    return { navigateToUser };
 };

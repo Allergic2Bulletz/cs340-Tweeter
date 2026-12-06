@@ -1,9 +1,6 @@
-import { Link, useNavigate } from "react-router-dom";
-import { AuthToken, User, FakeData, Status } from "tweeter-shared";
-import { ToastType } from "../toaster/Toast";
-import { useContext } from "react";
-import { useMessageActions } from "../toaster/MessageHooks";
-import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
+import { Link } from "react-router-dom";
+import { User, Status } from "tweeter-shared";
+import { useNavigateToUser } from "../hooks/NavigationHooks";
 import Post from "./Post";
 
 // Technically we only need the Status object and the featurePath.
@@ -15,41 +12,7 @@ interface Props {
 }
 
 const StatusItem = (props: Props) => {
-    const { displayErrorMessage } = useMessageActions();
-    const { displayedUser, authToken } = useUserInfoContext();
-    const { setDisplayedUser } = useUserInfoActions();
-
-    const navigate = useNavigate();
-
-    const navigateToUser = async (event: React.MouseEvent): Promise<void> => {
-        event.preventDefault();
-
-        try {
-            const alias = extractAlias(event.target.toString());
-
-            const toUser = await getUser(authToken!, alias);
-
-            if (toUser) {
-                if (!toUser.equals(displayedUser!)) {
-                    setDisplayedUser(toUser);
-                    navigate(`${props.featurePath}/${toUser.alias}`);
-                }
-            }
-        } catch (error) {
-            displayErrorMessage(`Failed to get user because of exception: ${error}`);
-        }
-    };
-
-    const extractAlias = (value: string): string => {
-        const index = value.indexOf("@");
-        return value.substring(index);
-    };
-
-    const getUser = async (authToken: AuthToken, alias: string): Promise<User | null> => {
-        // TODO: Replace with the result of calling server
-        return FakeData.instance.findUserByAlias(alias);
-    };
-
+    const navigateToUser = useNavigateToUser(props.featurePath);
     return (
         <div className="col bg-light mx-0 px-0">
             <div className="container px-0">
@@ -63,7 +26,10 @@ const StatusItem = (props: Props) => {
                                 {props.user.firstName} {props.user.lastName}
                             </b>{" "}
                             -{" "}
-                            <Link to={`${props.featurePath}/${props.user.alias}`} onClick={navigateToUser}>
+                            <Link
+                                to={`${props.featurePath}/${props.user.alias}`}
+                                onClick={(event) => navigateToUser.navigateToUser(event)}
+                            >
                                 {props.user.alias}
                             </Link>
                         </h2>
