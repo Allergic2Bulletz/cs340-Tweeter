@@ -1,6 +1,6 @@
 import "./Register.css";
 import "bootstrap/dist/css/bootstrap.css";
-import { useUserInfoContext } from "../../userInfo/UserInfoHooks";
+import { useUserInfoActions } from "../../userInfo/UserInfoHooks";
 import { ChangeEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthToken, FakeData, User } from "tweeter-shared";
@@ -26,7 +26,7 @@ const Register = () => {
     const [isLoading, setIsLoading] = useState(false);
 
     const navigate = useNavigate();
-    const { updateUserInfo } = useUserInfoContext();
+    const { updateUserInfo } = useUserInfoActions();
     const { displayErrorMessage } = useMessageActions();
 
     const checkSubmitButtonStatus = (): boolean => {

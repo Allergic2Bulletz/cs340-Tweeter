@@ -1,4 +1,4 @@
-import { useUserInfoContext, useUserInfo } from "../userInfo/UserInfoHooks";
+import { useUserInfoActions, useUserInfo } from "../userInfo/UserInfoHooks";
 import { AuthToken, FakeData, Status, User } from "tweeter-shared";
 import { useState, useEffect } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
@@ -28,7 +28,7 @@ const StatusScroller = (props: Props) => {
     const addItems = (newItems: Status[]) => setItems((previousItems) => [...previousItems, ...newItems]);
 
     const { displayedUser, authToken } = useUserInfo();
-    const { setDisplayedUser } = useUserInfoContext();
+    const { setDisplayedUser } = useUserInfoActions();
     const { displayedUser: displayedUserAliasParam } = useParams();
 
     let featurePath: string;
