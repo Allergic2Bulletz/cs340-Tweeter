@@ -3,24 +3,23 @@ import {
   UserInfoContext,
   UserInfoActionsContext,
 } from "../userInfo/UserInfoContexts";
-import { AuthToken, FakeData, Status, User } from "tweeter-shared";
 import { useState, useEffect } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
+import { AuthToken, FakeData, User } from "tweeter-shared";
 import { ToastActionsContext } from "../toaster/ToastContexts";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ToastType } from "../toaster/Toast";
-import Post from "../statusItem/Post";
+import UserItem from "../userItem/UserItem";
 
 export const PAGE_SIZE = 10;
 
-const FeedScroller = () => {
+const FolloweesScroller = () => {
   const { displayToast } = useContext(ToastActionsContext);
-  const [items, setItems] = useState<Status[]>([]);
+  const [items, setItems] = useState<User[]>([]);
   const [hasMoreItems, setHasMoreItems] = useState(true);
-  const [lastItem, setLastItem] = useState<Status | null>(null);
-  const navigate = useNavigate();
+  const [lastItem, setLastItem] = useState<User | null>(null);
 
-  const addItems = (newItems: Status[]) =>
+  const addItems = (newItems: User[]) =>
     setItems((previousItems) => [...previousItems, ...newItems]);
 
   const { displayedUser, authToken } = useContext(UserInfoContext);
@@ -54,9 +53,9 @@ const FeedScroller = () => {
     setHasMoreItems(() => true);
   };
 
-  const loadMoreItems = async (lastItem: Status | null) => {
+  const loadMoreItems = async (lastItem: User | null) => {
     try {
-      const [newItems, hasMore] = await loadMoreFeedItems(
+      const [newItems, hasMore] = await loadMoreFollowees(
         authToken!,
         displayedUser!.alias,
         PAGE_SIZE,
@@ -69,48 +68,20 @@ const FeedScroller = () => {
     } catch (error) {
       displayToast(
         ToastType.Error,
-        `Failed to load feed items because of exception: ${error}`,
+        `Failed to load followees because of exception: ${error}`,
         0
       );
     }
   };
 
-  const loadMoreFeedItems = async (
+  const loadMoreFollowees = async (
     authToken: AuthToken,
     userAlias: string,
     pageSize: number,
-    lastItem: Status | null
-  ): Promise<[Status[], boolean]> => {
+    lastFollowee: User | null
+  ): Promise<[User[], boolean]> => {
     // TODO: Replace with the result of calling server
-    return FakeData.instance.getPageOfStatuses(lastItem, pageSize);
-  };
-
-  const navigateToUser = async (event: React.MouseEvent): Promise<void> => {
-    event.preventDefault();
-
-    try {
-      const alias = extractAlias(event.target.toString());
-
-      const toUser = await getUser(authToken!, alias);
-
-      if (toUser) {
-        if (!toUser.equals(displayedUser!)) {
-          setDisplayedUser(toUser);
-          navigate(`/feed/${toUser.alias}`);
-        }
-      }
-    } catch (error) {
-      displayToast(
-        ToastType.Error,
-        `Failed to get user because of exception: ${error}`,
-        0
-      );
-    }
-  };
-
-  const extractAlias = (value: string): string => {
-    const index = value.indexOf("@");
-    return value.substring(index);
+    return FakeData.instance.getPageOfUsers(lastFollowee, pageSize, userAlias);
   };
 
   const getUser = async (
@@ -135,37 +106,7 @@ const FeedScroller = () => {
             key={index}
             className="row mb-3 mx-0 px-0 border rounded bg-white"
           >
-            <div className="col bg-light mx-0 px-0">
-              <div className="container px-0">
-                <div className="row mx-0 px-0">
-                  <div className="col-auto p-3">
-                    <img
-                      src={item.user.imageUrl}
-                      className="img-fluid"
-                      width="80"
-                      alt="Posting user"
-                    />
-                  </div>
-                  <div className="col">
-                    <h2>
-                      <b>
-                        {item.user.firstName} {item.user.lastName}
-                      </b>{" "}
-                      -{" "}
-                      <Link
-                        to={`/feed/${item.user.alias}`}
-                        onClick={navigateToUser}
-                      >
-                        {item.user.alias}
-                      </Link>
-                    </h2>
-                    {item.formattedDate}
-                    <br />
-                    <Post status={item} featurePath="/feed" />
-                  </div>
-                </div>
-              </div>
-            </div>
+            <UserItem user={item} featurePath="/followees" />
           </div>
         ))}
       </InfiniteScroll>
@@ -173,4 +114,4 @@ const FeedScroller = () => {
   );
 };
 
-export default FeedScroller;
+export default FolloweesScroller;
