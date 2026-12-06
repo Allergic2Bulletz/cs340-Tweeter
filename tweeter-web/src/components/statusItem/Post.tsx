@@ -3,6 +3,7 @@ import { AuthToken, FakeData, Status, Type, User } from "tweeter-shared";
 import { useContext } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
+import { navigateToUser } from "../hooks/NavigationHooks";
 
 interface Props {
     status: Status;
@@ -10,45 +11,16 @@ interface Props {
 }
 
 const Post = (props: Props) => {
-    const { displayErrorMessage } = useMessageActions();
-    const { displayedUser, authToken } = useUserInfoContext();
-    const { setDisplayedUser } = useUserInfoActions();
-
-    const navigate = useNavigate();
-    const navigateToUser = async (event: React.MouseEvent): Promise<void> => {
-        event.preventDefault();
-
-        try {
-            const alias = extractAlias(event.target.toString());
-
-            const toUser = await getUser(authToken!, alias);
-
-            if (toUser) {
-                if (!toUser.equals(displayedUser!)) {
-                    setDisplayedUser(toUser);
-                    navigate(`${props.featurePath}/${toUser.alias}`);
-                }
-            }
-        } catch (error) {
-            displayErrorMessage(`Failed to get user because of exception: ${error}`);
-        }
-    };
-
-    const extractAlias = (value: string): string => {
-        const index = value.indexOf("@");
-        return value.substring(index);
-    };
-
-    const getUser = async (authToken: AuthToken, alias: string): Promise<User | null> => {
-        // TODO: Replace with the result of calling server
-        return FakeData.instance.findUserByAlias(alias);
-    };
-
+    const navigate = navigateToUser;
     return (
         <>
             {props.status.segments.map((segment, index) =>
                 segment.type === Type.alias ? (
-                    <Link key={index} to={`${props.featurePath}/${segment.text}`} onClick={navigateToUser}>
+                    <Link
+                        key={index}
+                        to={`${props.featurePath}/${segment.text}`}
+                        onClick={(event) => navigate(event, props.featurePath)}
+                    >
                         {segment.text}
                     </Link>
                 ) : segment.type === Type.url ? (
