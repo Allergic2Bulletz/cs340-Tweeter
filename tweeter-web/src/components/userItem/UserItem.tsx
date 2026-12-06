@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthToken, User, FakeData } from "tweeter-shared";
 import { useContext } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
-import { UserInfoActionsContext, UserInfoContext } from "../userInfo/UserInfoContexts";
+import { useUserInfoActions, useUserInfoContext } from "../userInfo/useUserInfoActions";
 
 interface Props {
     user: User;
@@ -11,8 +11,8 @@ interface Props {
 
 const UserItem = (props: Props) => {
     const { displayErrorMessage } = useMessageActions();
-    const { displayedUser, authToken } = useContext(UserInfoContext);
-    const { setDisplayedUser } = useContext(UserInfoActionsContext);
+    const { displayedUser, authToken } = useUserInfoContext();
+    const { setDisplayedUser } = useUserInfoActions();
 
     const navigate = useNavigate();
 

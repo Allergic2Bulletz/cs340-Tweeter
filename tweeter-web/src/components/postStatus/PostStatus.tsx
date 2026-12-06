@@ -1,16 +1,13 @@
 import "./PostStatus.css";
 import { useState } from "react";
-import { useContext } from "react";
-import { UserInfoContext } from "../userInfo/UserInfoContexts";
-import { ToastActionsContext } from "../toaster/ToastContexts";
+import { useUserInfoContext } from "../userInfo/useUserInfoActions";
 import { AuthToken, Status } from "tweeter-shared";
-import { ToastType } from "../toaster/Toast";
 import { useMessageActions } from "../toaster/MessageHooks";
 
 const PostStatus = () => {
     const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
 
-    const { currentUser, authToken } = useContext(UserInfoContext);
+    const { currentUser, authToken } = useUserInfoContext();
     const [post, setPost] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 

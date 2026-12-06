@@ -1,6 +1,5 @@
 import "./UserInfoComponent.css";
-import { useContext } from "react";
-import { UserInfoContext, UserInfoActionsContext } from "./UserInfoContexts";
+import { useUserInfoContext, useUserInfoActions } from "./useUserInfoActions";
 import { useEffect, useState } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -14,8 +13,8 @@ const UserInfo = () => {
 
     const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
 
-    const { currentUser, authToken, displayedUser } = useContext(UserInfoContext);
-    const { setDisplayedUser } = useContext(UserInfoActionsContext);
+    const { currentUser, authToken, displayedUser } = useUserInfoContext();
+    const { setDisplayedUser } = useUserInfoActions();
     const navigate = useNavigate();
     const location = useLocation();
 

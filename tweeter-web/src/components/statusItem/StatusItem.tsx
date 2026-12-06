@@ -3,7 +3,7 @@ import { AuthToken, User, FakeData, Status } from "tweeter-shared";
 import { ToastType } from "../toaster/Toast";
 import { useContext } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
-import { UserInfoActionsContext, UserInfoContext } from "../userInfo/UserInfoContexts";
+import { useUserInfoActions, useUserInfoContext } from "../userInfo/useUserInfoActions";
 import Post from "./Post";
 
 // Technically we only need the Status object and the featurePath.
@@ -16,8 +16,8 @@ interface Props {
 
 const StatusItem = (props: Props) => {
     const { displayErrorMessage } = useMessageActions();
-    const { displayedUser, authToken } = useContext(UserInfoContext);
-    const { setDisplayedUser } = useContext(UserInfoActionsContext);
+    const { displayedUser, authToken } = useUserInfoContext();
+    const { setDisplayedUser } = useUserInfoActions();
 
     const navigate = useNavigate();
 

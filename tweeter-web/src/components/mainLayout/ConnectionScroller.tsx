@@ -1,5 +1,4 @@
-import { useContext } from "react";
-import { UserInfoContext, UserInfoActionsContext } from "../userInfo/UserInfoContexts";
+import { useUserInfoActions, useUserInfoContext } from "../userInfo/useUserInfoActions";
 import { useState, useEffect } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import InfiniteScroll from "react-infinite-scroll-component";
@@ -21,8 +20,8 @@ const ConnectionScroller = (props: Props) => {
 
     const addItems = (newItems: User[]) => setItems((previousItems) => [...previousItems, ...newItems]);
 
-    const { displayedUser, authToken } = useContext(UserInfoContext);
-    const { setDisplayedUser } = useContext(UserInfoActionsContext);
+    const { displayedUser, authToken } = useUserInfoContext();
+    const { setDisplayedUser } = useUserInfoActions();
     const { displayedUser: displayedUserAliasParam } = useParams();
 
     let featurePath: string;
