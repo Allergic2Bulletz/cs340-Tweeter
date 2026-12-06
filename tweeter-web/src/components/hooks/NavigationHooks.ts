@@ -1,4 +1,4 @@
-import { AuthToken, FakeData, Status, Type, User } from "tweeter-shared";
+import { AuthToken, FakeData, User } from "tweeter-shared";
 import { useNavigate } from "react-router-dom";
 import { useUserInfoActions, useUserInfo } from "../userInfo/UserInfoHooks";
 import { useMessageActions } from "../toaster/MessageHooks";

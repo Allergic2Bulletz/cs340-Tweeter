@@ -30,10 +30,16 @@ const AuthenticatedRoutes = () => {
         <Routes>
             <Route element={<MainLayout />}>
                 <Route index element={<Navigate to={`/feed/${displayedUser!.alias}`} />} />
-                <Route path="feed/:displayedUser" element={<StatusScroller kind="Feed" />} />
-                <Route path="story/:displayedUser" element={<StatusScroller kind="Story" />} />
-                <Route path="followees/:displayedUser" element={<UserItemScroller kind="Followees" />} />
-                <Route path="followers/:displayedUser" element={<UserItemScroller kind="Followers" />} />
+                <Route path="feed/:displayedUser" element={<StatusScroller key="Feed" kind="Feed" />} />
+                <Route path="story/:displayedUser" element={<StatusScroller key="Story" kind="Story" />} />
+                <Route
+                    path="followees/:displayedUser"
+                    element={<UserItemScroller key="Followees" kind="Followees" />}
+                />
+                <Route
+                    path="followers/:displayedUser"
+                    element={<UserItemScroller key="Followers" kind="Followers" />}
+                />
                 <Route path="logout" element={<Navigate to="/login" />} />
                 <Route path="*" element={<Navigate to={`/feed/${displayedUser!.alias}`} />} />
             </Route>
