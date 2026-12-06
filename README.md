@@ -2,6 +2,8 @@
 
 A starter project for the Tweeter Web application.
 
+[Github Link](https://github.com/Allergic2Bulletz/cs340-Tweeter)
+
 ## Setting Up the Project
 
 1. cd into the project root folder
