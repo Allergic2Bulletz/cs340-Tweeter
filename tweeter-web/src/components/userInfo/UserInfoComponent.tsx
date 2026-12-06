@@ -1,5 +1,5 @@
 import "./UserInfoComponent.css";
-import { useUserInfoContext, useUserInfoActions } from "./useUserInfoActions";
+import { useUserInfoContext, useUserInfoActions } from "./UserActionHooks";
 import { useEffect, useState } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";

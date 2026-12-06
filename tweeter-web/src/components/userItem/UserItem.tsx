@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthToken, User, FakeData } from "tweeter-shared";
 import { useContext } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
-import { useUserInfoActions, useUserInfoContext } from "../userInfo/useUserInfoActions";
+import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
 
 interface Props {
     user: User;

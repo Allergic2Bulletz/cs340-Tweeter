@@ -1,5 +1,5 @@
 import "./AppNavbar.css";
-import { useUserInfoActions, useUserInfoContext } from "../userInfo/useUserInfoActions";
+import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { Container, Nav, Navbar } from "react-bootstrap";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";

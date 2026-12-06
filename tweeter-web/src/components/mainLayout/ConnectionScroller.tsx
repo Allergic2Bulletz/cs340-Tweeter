@@ -1,4 +1,4 @@
-import { useUserInfoActions, useUserInfoContext } from "../userInfo/useUserInfoActions";
+import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
 import { useState, useEffect } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import InfiniteScroll from "react-infinite-scroll-component";

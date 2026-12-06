@@ -3,7 +3,7 @@ import { AuthToken, User, FakeData, Status } from "tweeter-shared";
 import { ToastType } from "../toaster/Toast";
 import { useContext } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
-import { useUserInfoActions, useUserInfoContext } from "../userInfo/useUserInfoActions";
+import { useUserInfoActions, useUserInfoContext } from "../userInfo/UserActionHooks";
 import Post from "./Post";
 
 // Technically we only need the Status object and the featurePath.

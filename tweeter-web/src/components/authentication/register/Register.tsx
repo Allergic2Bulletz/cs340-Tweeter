@@ -1,6 +1,6 @@
 import "./Register.css";
 import "bootstrap/dist/css/bootstrap.css";
-import { useUserInfoActions } from "../../userInfo/useUserInfoActions";
+import { useUserInfoActions } from "../../userInfo/UserActionHooks";
 import { ChangeEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthToken, FakeData, User } from "tweeter-shared";
