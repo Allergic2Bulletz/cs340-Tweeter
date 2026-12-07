@@ -6,6 +6,7 @@ export const PAGE_SIZE = 10;
 
 export interface PageView<ItemType> extends View {
     addItems(newItems: ItemType[]): void;
+    setDisplayedUser(searchUser: User): void;
 }
 
 export abstract class PagePresenter<ItemType, ServiceType> extends Presenter<PageView<ItemType>> {
@@ -39,6 +40,14 @@ export abstract class PagePresenter<ItemType, ServiceType> extends Presenter<Pag
 
     public async getUser(authToken: AuthToken, alias: string): Promise<User | null> {
         return this.userService.getUser(authToken, alias);
+    }
+
+    public async updateDisplayedUser(
+        authToken: AuthToken,
+        newDisplayUser: string
+    ) {
+        const searchUser = await this.userService.getUser(authToken, newDisplayUser);
+        if (searchUser) this.view.setDisplayedUser(searchUser);
     }
 
     protected abstract getMoreItems(
