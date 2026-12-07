@@ -8,7 +8,10 @@ import AuthFormWrapper from "../AuthFormWrapper";
 import AuthFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
 
-const Register = () => {
+interface Props {
+    presenter?: RegisterPresenter;
+}
+const Register = (props: Props) => {
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [alias, setAlias] = useState("");
@@ -59,8 +62,10 @@ const Register = () => {
     };
 
     const presenterRef = useRef<RegisterPresenter | null>(null);
-    if (!presenterRef.current) {
+    if (!presenterRef.current && !props.presenter) {
         presenterRef.current = new RegisterPresenter(observer);
+    } else if (props.presenter) {
+        presenterRef.current = props.presenter;
     }
 
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
