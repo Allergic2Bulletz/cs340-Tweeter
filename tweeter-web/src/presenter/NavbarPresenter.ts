@@ -11,35 +11,23 @@ export class NavbarPresenter extends Presenter<NavbarView> {
     public get userService(): UserService {
         return this._userService;
     }
-    private _authToken: AuthToken | null = null;
-    public set authToken(authToken: AuthToken | null) {
-        this._authToken = authToken;
-    }
-    public get authToken(): AuthToken | null {
-        return this._authToken;
-    }
-
     public constructor(view: NavbarView) {
         super(view);
         // Initialization code here
         this._userService = new UserService();
     }
 
-    logOut = async () => {
-        const loggingOutToastId = this.view.displayInfoMessage("Logging Out...", 0);
+    public async logOut(authToken: AuthToken) {
+        this.view.displayInfoMessage("Logging Out...", 0);
 
         try {
-            await this.logout(this.authToken!);
+            await this.userService.logout(authToken);
 
-            this.view.deleteMessage(loggingOutToastId);
+            this.view.deleteLastMessage();
             this.view.clearUserInfo();
             this.view.navigate("/login");
         } catch (error) {
             this.view.displayErrorMessage(`Failed to log user out because of exception: ${error}`);
         }
-    };
-
-    public async logout(authToken: AuthToken): Promise<void> {
-        await this.userService.logout(authToken);
     }
 }

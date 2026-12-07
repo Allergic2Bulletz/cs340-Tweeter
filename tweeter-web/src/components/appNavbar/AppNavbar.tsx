@@ -23,18 +23,29 @@ const AppNavbar = () => {
     const navigate = useNavigate();
     const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
 
-    const observer: NavbarView = {} as NavbarView;
+    // Keep track of the last message ID so we can delete it later.
+    const lastMessageId = useRef<string | null>(null);
 
-    const presenterRef = useRef<NavbarPresenter<NavbarView> | null>(null);
+    const observer: NavbarView = {
+        clearUserInfo: () => clearUserInfo(),
+        navigate: (path: string) => navigate(path),
+        displayInfoMessage: (message: string, duration: number): void => {
+            lastMessageId.current = displayInfoMessage(message, duration);
+        },
+        deleteLastMessage: (): void => {
+            deleteMessage(lastMessageId.current!);
+        },
+        displayErrorMessage: (message: string): void => {
+            displayErrorMessage(message);
+        },
+    };
+
+    const presenterRef = useRef<NavbarPresenter | null>(null);
     if (!presenterRef.current) {
-        presenterRef.current = new NavbarPresenter<NavbarView>(observer);
+        presenterRef.current = new NavbarPresenter(observer);
     }
     const logOut = async () => {
-        presenterRef.current!.logOut();
-    };
-    const logout = async (authToken: AuthToken): Promise<void> => {
-        // Pause so we can see the logging out message. Delete when the call to the server is implemented.
-        await presenterRef.current!.logout();
+        presenterRef.current!.logOut(authToken!);
     };
 
     const linkClassName = (path: string) => (location.pathname.startsWith(path) ? "nav-link active" : "nav-link");
