@@ -1,12 +1,14 @@
 import "./App.css";
 import { useUserInfo } from "./components/userInfo/UserInfoHooks";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import PageScroller from "./components/mainLayout/PageScroller";
 import Login from "./components/authentication/login/Login";
 import Register from "./components/authentication/register/Register";
 import MainLayout from "./components/mainLayout/MainLayout";
 import Toaster from "./components/toaster/Toaster";
 import UserItemScroller from "./components/mainLayout/UserScroller";
 import StatusScroller from "./components/mainLayout/StatusScroller";
+
 import { FolloweePresenter } from "./presenter/FolloweePresenter";
 import { FollowerPresenter } from "./presenter/FollowerPresenter";
 import { StatusItemPresenter } from "./presenter/StatusItemPresenter";
@@ -36,10 +38,18 @@ const AuthenticatedRoutes = () => {
                 <Route
                     path="feed/:displayedUser"
                     element={
-                        <StatusScroller
+                        <PageScroller
                             key={`Feed-${displayedUser!.alias}`}
                             featurePath="/feed"
                             presenterFactory={(observer) => new StatusItemPresenter(observer)}
+                            contentFactory={(item) => (
+                                <StatusItem
+                                    user={item.user}
+                                    featurePath={props.featurePath}
+                                    formattedDate={item.formattedDate}
+                                    status={item}
+                                />
+                            )}
                         />
                     }
                 />

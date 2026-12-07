@@ -21,8 +21,6 @@ const StatusScroller = (props: Props) => {
 
     const { displayErrorMessage } = useMessageActions();
     const [items, setItems] = useState<Status[]>([]);
-    // const [hasMoreItems, setHasMoreItems] = useState(true);
-    // const [lastItem, setLastItem] = useState<Status | null>(null);
 
     const { displayedUser, authToken } = useUserInfo();
     const { setDisplayedUser } = useUserInfoActions();
@@ -41,7 +39,7 @@ const StatusScroller = (props: Props) => {
     // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
     useEffect(() => {
         if (authToken && displayedUserAliasParam && displayedUserAliasParam != displayedUser!.alias) {
-            getUser(authToken!, displayedUserAliasParam!).then((toUser) => {
+            presenterRef.current!.getUser(authToken!, displayedUserAliasParam!).then((toUser) => {
                 if (toUser) {
                     setDisplayedUser(toUser);
                 }
@@ -62,10 +60,6 @@ const StatusScroller = (props: Props) => {
 
     const loadMoreItems = async () => {
         presenterRef.current!.loadMoreItems(authToken!, displayedUser!.alias);
-    };
-
-    const getUser = async (authToken: AuthToken, alias: string): Promise<User | null> => {
-        return presenterRef.current!.getUser(authToken, alias);
     };
 
     return (

@@ -78,3 +78,5 @@ const PageScroller = <ItemType = User | Status, ServiceType = StatusService | Fo
         </div>
     );
 };
+
+export default PageScroller;
