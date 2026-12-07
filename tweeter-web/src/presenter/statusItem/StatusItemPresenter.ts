@@ -10,19 +10,6 @@ export abstract class StatusItemPresenter extends PagePresenter<Status, StatusSe
         super(view);
     }
 
-    public reset() {
-        this.lastItem = null;
-        this.hasMoreItems = true;
-    }
-
-    // TODO - split this for feed/story?
-    protected abstract getMoreItems(
-        authToken: AuthToken,
-        userAlias: string,
-        pageSize: number,
-        lastItem: Status | null,
-    ): Promise<[Status[], boolean]>;
-
     protected getItemDescription(): string {
         return "status";
     }

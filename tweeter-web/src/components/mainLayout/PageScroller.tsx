@@ -6,7 +6,6 @@ import { useParams } from "react-router";
 import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
 
 interface Props<ItemType, ServiceType> {
-    featurePath: string;
     presenterFactory: (observer: PageView<ItemType>) => PagePresenter<ItemType, ServiceType>;
     contentFactory: (item: ItemType) => JSX.Element; //
 }

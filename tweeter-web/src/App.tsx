@@ -48,7 +48,6 @@ const AuthenticatedRoutes = () => {
                     element={
                         <PageScroller<Status, StatusService>
                             key={`Feed-${displayedUser!.alias}`}
-                            featurePath="/feed"
                             presenterFactory={(observer) => new FeedItemPresenter(observer)}
                             contentFactory={(item) => buildStatusItem(item, "/feed")}
                         />
@@ -59,7 +58,6 @@ const AuthenticatedRoutes = () => {
                     element={
                         <PageScroller<Status, StatusService>
                             key={`Story-${displayedUser!.alias}`}
-                            featurePath="/story"
                             presenterFactory={(observer) => new StoryItemPresenter(observer)}
                             contentFactory={(item) => buildStatusItem(item, "/story")}
                         />
@@ -70,7 +68,6 @@ const AuthenticatedRoutes = () => {
                     element={
                         <PageScroller<User, FollowService>
                             key={`Followees-${displayedUser!.alias}`}
-                            featurePath="/followees"
                             presenterFactory={(observer) => new FolloweePresenter(observer)}
                             contentFactory={(item) => buildUserItem(item, "/followees")}
                         />
@@ -81,7 +78,6 @@ const AuthenticatedRoutes = () => {
                     element={
                         <PageScroller<User, FollowService>
                             key={`Followers-${displayedUser!.alias}`}
-                            featurePath="/followers"
                             presenterFactory={(observer) => new FollowerPresenter(observer)}
                             contentFactory={(item) => buildUserItem(item, "/followers")}
                         />
