@@ -26,27 +26,19 @@ export class RegisterPresenter extends AuthPresenter<RegisterView> {
         imageFileExtension: string,
         rememberMe: boolean,
     ) {
-        try {
-            this.view.setIsLoading(true);
-
-            const imageStringBase64: string = this.imageBytesToBase64(this.imageBytes);
-
-            const [user, authToken] = await this.userService.register(
+        await this.doAuthentication(
+            () => this.userService.register(
                 firstName,
                 lastName,
                 alias,
                 password,
-                imageStringBase64,
+                this.imageBytesToBase64(this.imageBytes),
                 imageFileExtension,
-            );
-
-            this.view.updateUserInfo(user, user, authToken, rememberMe);
-            this.view.navigate(`/feed/${user.alias}`);
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to register user because of exception: ${error}`);
-        } finally {
-            this.view.setIsLoading(false);
-        }
+            ),
+            (user) => `/feed/${user.alias}`,
+            rememberMe,
+            "register user"
+        );
     }
 
     public checkSubmitButtonStatus(
