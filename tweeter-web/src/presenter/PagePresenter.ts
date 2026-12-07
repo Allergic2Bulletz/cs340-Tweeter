@@ -27,15 +27,16 @@ export abstract class PagePresenter<ItemType, ServiceType> extends Presenter<Pag
     }
 
     public async loadMoreItems(authToken: AuthToken, userAlias: string) {
-        try {
-            const [newItems, hasMore] = await this.getMoreItems(authToken, userAlias, PAGE_SIZE, this.lastItem);
+        await this.doFailureReportingOperation(
+            async () => {
+                const [newItems, hasMore] = await this.getMoreItems(authToken, userAlias, PAGE_SIZE, this.lastItem);
 
-            this.hasMoreItems = hasMore;
-            this.lastItem = newItems.length > 0 ? newItems[newItems.length - 1] : null;
-            this.view.addItems(newItems);
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to load ${this.getItemDescription()} because of exception: ${error}`);
-        }
+                this.hasMoreItems = hasMore;
+                this.lastItem = newItems.length > 0 ? newItems[newItems.length - 1] : null;
+                this.view.addItems(newItems);
+            },
+            `load more ${this.getItemDescription()}`
+        );
     }
 
     public async getUser(authToken: AuthToken, alias: string): Promise<User | null> {

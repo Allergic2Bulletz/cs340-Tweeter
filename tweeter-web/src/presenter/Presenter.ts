@@ -20,14 +20,14 @@ export abstract class Presenter<V extends View> {
     protected async doFailureReportingOperation(
         operation: () => Promise<void>, // just a promise that performs something without returning a value
         description: string,
-        finalOperation?: () => Promise<void>
+        finalOperation?: () => Promise<void> | void
     ): Promise<void> {
         try {
             await operation();
         } catch (error) {
             this.view.displayErrorMessage(`Failed to ${description} because of exception: ${error}`);
         } finally {
-            finalOperation?.()
+            await finalOperation?.()
         }
     }
 }

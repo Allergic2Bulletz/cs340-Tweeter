@@ -24,7 +24,7 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     }
 
     public async loadIsFollowerStatus(authToken: AuthToken, currentUser: User, displayedUser: User) {
-        try {
+        await this.doFailureReportingOperation(async () => {
             if (currentUser.equals(displayedUser)) {
                 this.view.setIsFollower(false);
             } else {
@@ -32,29 +32,25 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
                     await this.followService.getIsFollowerStatus(authToken, currentUser, displayedUser),
                 );
             }
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to determine follower status because of exception: ${error}`);
-        }
+        },
+        "determine follower status"
+        );
     }
 
     public async loadFolloweeCount(authToken: AuthToken, displayedUser: User) {
-        try {
+        await this.doFailureReportingOperation( async () => {
             this.view.setFolloweeCount(await this.followService.getFolloweeCount(authToken, displayedUser));
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to get followees count because of exception: ${error}`);
-        }
+        }, "get followees count")
     }
 
     public async loadFollowerCount(authToken: AuthToken, displayedUser: User) {
-        try {
-            this.view.setFollowerCount(await this.followService.getFollowerCount(authToken, displayedUser));
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to get followers count because of exception: ${error}`);
-        }
+        await this.doFailureReportingOperation(async () => {
+            this.view.setFollowerCount(await this.followService.getFollowerCount(authToken, displayedUser))
+        }, "get followers count")
     }
 
     public async followDisplayedUser(authToken: AuthToken, displayedUser: User) {
-        try {
+        await this.doFailureReportingOperation(async () => {
             this.view.setIsLoading(true);
             this.view.displayInfoMessage(`Following ${displayedUser.name}...`, 0);
 
@@ -63,16 +59,14 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
             this.view.setIsFollower(true);
             this.view.setFollowerCount(followerCount);
             this.view.setFolloweeCount(followeeCount);
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to follow user because of exception: ${error}`);
-        } finally {
+        }, "follow user", () => {
             this.view.deleteLastMessage();
             this.view.setIsLoading(false);
-        }
+        })
     }
 
     public async unfollowDisplayedUser(authToken: AuthToken, displayedUser: User) {
-        try {
+        await this.doFailureReportingOperation(async () => {
             this.view.setIsLoading(true);
             this.view.displayInfoMessage(`Unfollowing ${displayedUser.name}...`, 0);
 
@@ -81,12 +75,10 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
             this.view.setIsFollower(false);
             this.view.setFollowerCount(followerCount);
             this.view.setFolloweeCount(followeeCount);
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to unfollow user because of exception: ${error}`);
-        } finally {
+        }, "unfollow user", () => {
             this.view.deleteLastMessage();
             this.view.setIsLoading(false);
-        }
+        })
     }
 
     public switchToLoggedInUser(currentUser: User, pathname: string) {
