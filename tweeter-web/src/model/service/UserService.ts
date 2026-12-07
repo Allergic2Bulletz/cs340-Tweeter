@@ -5,4 +5,9 @@ export class UserService {
         // TODO: Replace with the result of calling server
         return FakeData.instance.findUserByAlias(alias);
     }
+
+    public async logout(authToken: AuthToken): Promise<void> {
+        // TODO: Replace with the result of calling server
+        return new Promise((resolve) => setTimeout(resolve, 1000));
+    }
 }

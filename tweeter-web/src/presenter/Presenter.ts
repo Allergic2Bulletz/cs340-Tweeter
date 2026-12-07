@@ -1,9 +1,9 @@
 export interface View {
-    displayErrorMessage: (message: string) => void;
+    displayErrorMessage: (message: string) => string;
 }
 export interface MessageView extends View {
-    displayInfoMessage: (message: string) => void;
-    // TODO Delete/clear?
+    displayInfoMessage: (message: string, duration?: number) => string;
+    deleteMessage: (messageId: string) => void;
 }
 
 export abstract class Presenter<V extends View> {
