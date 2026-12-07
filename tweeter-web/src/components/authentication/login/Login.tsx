@@ -11,6 +11,7 @@ import AuthFields from "../AuthenticationFields";
 
 interface Props {
     originalUrl?: string;
+    presenter?: LoginPresenter;
 }
 
 const Login = (props: Props) => {
@@ -43,8 +44,10 @@ const Login = (props: Props) => {
     };
 
     const presenterRef = useRef<LoginPresenter | null>(null);
-    if (!presenterRef.current) {
+    if (!presenterRef.current && !props.presenter) {
         presenterRef.current = new LoginPresenter(observer);
+    } else if (props.presenter) {
+        presenterRef.current = props.presenter;
     }
 
     const loginOnEnter = (event: React.KeyboardEvent<HTMLElement>) => {
