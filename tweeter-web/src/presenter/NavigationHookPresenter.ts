@@ -2,14 +2,14 @@ import { AuthToken, User } from "tweeter-shared";
 import { UserService } from "../model/service/UserService";
 import { Presenter, View } from "./Presenter";
 
-export interface NavigationHookView extends View {
+export interface UserNavigationView extends View {
     navigate(path: string): void;
     setDisplayedUser(user: User): void;
 }
-export class NavigationHookPresenter extends Presenter<NavigationHookView> {
+export class UserNavigationPresenter extends Presenter<UserNavigationView> {
     private _userService: UserService;
 
-    constructor(view: NavigationHookView) {
+    constructor(view: UserNavigationView) {
         super(view);
         this._userService = new UserService();
     }
@@ -17,7 +17,7 @@ export class NavigationHookPresenter extends Presenter<NavigationHookView> {
     public async navigateToUser(targetString: string, authToken: AuthToken, displayedUser: User, featurePath: string) {
         try {
             const alias = this.extractAlias(targetString);
-            const toUser = await this.userService.getUser(authToken!, alias);
+            const toUser = await this.userService.getUser(authToken, alias);
 
             if (toUser) {
                 if (!toUser.equals(displayedUser!)) {
@@ -35,7 +35,7 @@ export class NavigationHookPresenter extends Presenter<NavigationHookView> {
         return value.substring(index);
     }
 
-    private get userService(): UserService {
+    protected get userService(): UserService {
         return this._userService;
     }
 }

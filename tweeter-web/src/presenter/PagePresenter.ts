@@ -52,24 +52,24 @@ export abstract class PagePresenter<ItemType, ServiceType> extends Presenter<Pag
 
     protected abstract serviceFactory(): ServiceType;
 
-    public get userService() {
+    protected get userService() {
         return this._userService;
     }
-    public get itemService() {
+    protected get itemService() {
         return this._itemService;
     }
     // No need for setters for services? Good after instantiation?
 
-    protected get lastItem(): ItemType | null {
+    public get lastItem(): ItemType | null {
         return this._lastItem;
     }
-    protected set lastItem(value: ItemType | null) {
+    public set lastItem(value: ItemType | null) {
         this._lastItem = value;
     }
     public get hasMoreItems(): boolean {
         return this._hasMoreItems;
     }
-    protected set hasMoreItems(value: boolean) {
+    public set hasMoreItems(value: boolean) {
         this._hasMoreItems = value;
     }
 }

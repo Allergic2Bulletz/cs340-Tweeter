@@ -8,7 +8,7 @@ export interface NavbarView extends MessageView {
 }
 export class NavbarPresenter extends Presenter<NavbarView> {
     private _userService: UserService;
-    public get userService(): UserService {
+    protected get userService(): UserService {
         return this._userService;
     }
     public constructor(view: NavbarView) {

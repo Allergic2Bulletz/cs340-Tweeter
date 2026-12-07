@@ -8,7 +8,7 @@ export interface AuthView extends View {
     updateUserInfo(user: User, authUser: User, authToken: AuthToken, rememberMe: boolean): void;
 }
 export class AuthPresenter<V extends AuthView> extends Presenter<V> {
-    protected _userService: UserService;
+    private _userService: UserService;
     constructor(view: V) {
         super(view);
         this._userService = new UserService();

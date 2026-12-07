@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUserInfoActions, useUserInfo } from "../userInfo/UserInfoHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
-import { NavigationHookPresenter, NavigationHookView } from "../../presenter/NavigationHookPresenter";
+import { UserNavigationPresenter, UserNavigationView } from "../../presenter/NavigationHookPresenter";
 
 // Rules of Hooks
 // 1. Only call hooks at the top level of a function component or another hook.
@@ -14,14 +14,14 @@ export const useNavigateToUser = (featurePath: string) => {
     const { displayedUser, authToken } = useUserInfo();
     const { setDisplayedUser } = useUserInfoActions();
 
-    const observer: NavigationHookView = {
+    const observer: UserNavigationView = {
         navigate: (path: string) => navigate(path),
         setDisplayedUser: (user: User) => setDisplayedUser(user),
         displayErrorMessage: (message: string) => displayErrorMessage(message),
     };
-    const presenterRef = useRef<NavigationHookPresenter | null>(null);
+    const presenterRef = useRef<UserNavigationPresenter | null>(null);
     if (!presenterRef.current) {
-        presenterRef.current = new NavigationHookPresenter(observer);
+        presenterRef.current = new UserNavigationPresenter(observer);
     }
 
     const navigateToUser = async (event: React.MouseEvent) => {
