@@ -6,7 +6,6 @@ export const PAGE_SIZE = 10;
 
 export interface PageView<ItemType> extends View {
     addItems(newItems: ItemType[]): void;
-    displayErrorMessage: (message: string) => void;
 }
 
 export abstract class PagePresenter<ItemType, ServiceType> extends Presenter<PageView<ItemType>> {
