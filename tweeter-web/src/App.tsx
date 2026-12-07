@@ -9,6 +9,7 @@ import UserItemScroller from "./components/mainLayout/UserScroller";
 import StatusScroller from "./components/mainLayout/StatusScroller";
 import { FolloweePresenter } from "./presenter/FolloweePresenter";
 import { FollowerPresenter } from "./presenter/FollowerPresenter";
+import { StatusItemPresenter } from "./presenter/StatusItemPresenter";
 
 const App = () => {
     const { currentUser, authToken } = useUserInfo();
@@ -34,11 +35,23 @@ const AuthenticatedRoutes = () => {
                 <Route index element={<Navigate to={`/feed/${displayedUser!.alias}`} />} />
                 <Route
                     path="feed/:displayedUser"
-                    element={<StatusScroller key={`Feed-${displayedUser!.alias}`} kind="Feed" />}
+                    element={
+                        <StatusScroller
+                            key={`Feed-${displayedUser!.alias}`}
+                            featurePath="/feed"
+                            presenterFactory={(observer) => new StatusItemPresenter(observer)}
+                        />
+                    }
                 />
                 <Route
                     path="story/:displayedUser"
-                    element={<StatusScroller key={`Story-${displayedUser!.alias}`} kind="Story" />}
+                    element={
+                        <StatusScroller
+                            key={`Story-${displayedUser!.alias}`}
+                            featurePath="/story"
+                            presenterFactory={(observer) => new StatusItemPresenter(observer)}
+                        />
+                    }
                 />
                 <Route
                     path="followees/:displayedUser"
@@ -46,7 +59,7 @@ const AuthenticatedRoutes = () => {
                         <UserItemScroller
                             key={`Followees-${displayedUser!.alias}`}
                             featurePath="/followees"
-                            presenterFactory={(listener) => new FolloweePresenter(listener)}
+                            presenterFactory={(observer) => new FolloweePresenter(observer)}
                         />
                     }
                 />
@@ -56,7 +69,7 @@ const AuthenticatedRoutes = () => {
                         <UserItemScroller
                             key={`Followers-${displayedUser!.alias}`}
                             featurePath="/followers"
-                            presenterFactory={(listener) => new FollowerPresenter(listener)}
+                            presenterFactory={(observer) => new FollowerPresenter(observer)}
                         />
                     }
                 />

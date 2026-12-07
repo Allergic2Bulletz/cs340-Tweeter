@@ -20,8 +20,8 @@ export abstract class UserItemPresenter extends Presenter<UserItemView> {
     }
 
     public reset() {
-        this._lastItem = null;
-        this._hasMoreItems = true;
+        this.lastItem = null;
+        this.hasMoreItems = true;
     }
 
     public async getUser(authToken: AuthToken, alias: string): Promise<User | null> {
