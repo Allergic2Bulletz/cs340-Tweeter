@@ -22,10 +22,6 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
             this.view.displayInfoMessage("Posting status...", 0);
 
             const status = new Status(post, currentUser!, Date.now());
-<<<<<<< HEAD
-=======
-            // If this fails, then we will show an error message but not automatically clear the "Posting status" toast
->>>>>>> 7c2c503204cfd0cf0a549627de4d17f6ae889a23
             try {
                 await this.statusService.postStatus(authToken!, status);
             } finally {
