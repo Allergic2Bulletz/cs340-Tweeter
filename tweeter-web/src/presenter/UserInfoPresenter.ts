@@ -50,35 +50,48 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     }
 
     public async followDisplayedUser(authToken: AuthToken, displayedUser: User) {
-        await this.doFailureReportingOperation(async () => {
-            this.view.setIsLoading(true);
-            this.view.displayInfoMessage(`Following ${displayedUser.name}...`, 0);
-
-            const [followerCount, followeeCount] = await this.followService.follow(authToken, displayedUser);
-
-            this.view.setIsFollower(true);
-            this.view.setFollowerCount(followerCount);
-            this.view.setFolloweeCount(followeeCount);
-        }, "follow user", () => {
-            this.view.deleteLastMessage();
-            this.view.setIsLoading(false);
-        })
+        await this.changeFollowStatus(
+            authToken,
+            displayedUser,
+            "Following",
+            "follow user",
+            (token, user) => this.followService.follow(token, user), //note - arrow func or bind method, or else `this` detaches. Compare to :: java method ref operator
+            true,
+        );
     }
 
     public async unfollowDisplayedUser(authToken: AuthToken, displayedUser: User) {
+        await this.changeFollowStatus(
+            authToken,
+            displayedUser,
+            "Unfollowing",
+            "unfollow user",
+            (token, user) => this.followService.unfollow(token, user),
+            false,
+        );
+    }
+
+    private async changeFollowStatus(
+        authToken: AuthToken,
+        displayedUser: User,
+        followAction: string,
+        description: string,
+        serviceOperation: (authToken: AuthToken, user: User) => Promise<[number, number]>,
+        isFollowerAfter: boolean,
+    ) {
         await this.doFailureReportingOperation(async () => {
             this.view.setIsLoading(true);
-            this.view.displayInfoMessage(`Unfollowing ${displayedUser.name}...`, 0);
+            this.view.displayInfoMessage(`${followAction} ${displayedUser.name}...`, 0);
 
-            const [followerCount, followeeCount] = await this.followService.unfollow(authToken, displayedUser);
+            const [followerCount, followeeCount] = await serviceOperation(authToken, displayedUser);
 
-            this.view.setIsFollower(false);
+            this.view.setIsFollower(isFollowerAfter);
             this.view.setFollowerCount(followerCount);
             this.view.setFolloweeCount(followeeCount);
-        }, "unfollow user", () => {
+        }, description, () => {
             this.view.deleteLastMessage();
             this.view.setIsLoading(false);
-        })
+        });
     }
 
     public switchToLoggedInUser(currentUser: User, pathname: string) {
