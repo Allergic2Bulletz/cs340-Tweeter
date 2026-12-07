@@ -46,7 +46,7 @@ const AuthenticatedRoutes = () => {
                         <UserItemScroller
                             key={`Followees-${displayedUser!.alias}`}
                             featurePath="/followees"
-                            presenterFactory={(listener) => new FollowerPresenter(listener)}
+                            presenterFactory={(listener) => new FolloweePresenter(listener)}
                         />
                     }
                 />
@@ -56,7 +56,7 @@ const AuthenticatedRoutes = () => {
                         <UserItemScroller
                             key={`Followers-${displayedUser!.alias}`}
                             featurePath="/followers"
-                            presenterFactory={(listener) => new FolloweePresenter(listener)}
+                            presenterFactory={(listener) => new FollowerPresenter(listener)}
                         />
                     }
                 />
