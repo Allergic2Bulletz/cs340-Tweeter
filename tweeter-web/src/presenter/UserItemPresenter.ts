@@ -8,13 +8,13 @@ export interface UserItemView {
 export abstract class UserItemPresenter {
     private _view: UserItemView;
     private _lastItem: User | null = null;
-    private userService: UserService;
+    private _userService: UserService;
 
     private _hasMoreItems: boolean = true;
 
     protected constructor(view: UserItemView) {
         this._view = view;
-        this.userService = new UserService();
+        this._userService = new UserService();
     }
 
     public reset() {
@@ -28,6 +28,9 @@ export abstract class UserItemPresenter {
 
     public abstract loadMoreItems(authToken: AuthToken, userAlias: string): void;
 
+    public get userService() {
+        return this._userService;
+    }
     protected get view() {
         return this._view;
     }
