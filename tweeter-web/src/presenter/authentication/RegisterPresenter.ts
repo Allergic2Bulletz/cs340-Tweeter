@@ -1,10 +1,14 @@
 import { UserService } from "../../model/service/UserService";
-import { View, Presenter } from "../Presenter";
 import { Buffer } from "buffer";
 import { AuthPresenter, AuthView } from "./AuthPresenter";
 
-export class RegisterPresenter extends AuthPresenter {
-    constructor(view: AuthView) {
+export interface RegisterView extends AuthView {
+    setImageUrl(url: string): void;
+    setImageBytes(bytes: Uint8Array<ArrayBufferLike>): void;
+    setImageFileExtension(fileExtension: string): void;
+}
+export class RegisterPresenter extends AuthPresenter<RegisterView> {
+    constructor(view: RegisterView) {
         super(view);
         this._userService = new UserService();
     }

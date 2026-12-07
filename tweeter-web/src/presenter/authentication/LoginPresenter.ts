@@ -1,8 +1,9 @@
 import { UserService } from "../../model/service/UserService";
 import { AuthPresenter, AuthView } from "./AuthPresenter";
 
-export class LoginPresenter extends AuthPresenter {
-    constructor(view: AuthView) {
+export interface LoginView extends AuthView {}
+export class LoginPresenter extends AuthPresenter<LoginView> {
+    constructor(view: LoginView) {
         super(view);
         this._userService = new UserService();
     }

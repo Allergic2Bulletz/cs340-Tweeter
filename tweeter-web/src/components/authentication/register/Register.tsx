@@ -2,10 +2,8 @@ import "./Register.css";
 import "bootstrap/dist/css/bootstrap.css";
 import { useUserInfoActions } from "../../userInfo/UserInfoHooks";
 import { ChangeEvent, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { AuthToken, FakeData, User } from "tweeter-shared";
-import { AuthView } from "../../../presenter/authentication/AuthPresenter";
-import { RegisterPresenter } from "../../../presenter/authentication/RegisterPresenter";
+import { useNavigate } from "react-router-dom";
+import { RegisterPresenter, RegisterView } from "../../../presenter/authentication/RegisterPresenter";
 import AuthFormWrapper from "../AuthFormWrapper";
 import AuthFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
@@ -29,7 +27,7 @@ const Register = () => {
     const checkSubmitButtonStatus = (): boolean => {
         return !firstName || !lastName || !alias || !password || !imageUrl || !imageFileExtension;
     };
-    const observer: AuthView = {
+    const observer: RegisterView = {
         setIsLoading(isLoading: boolean): void {
             setIsLoading(isLoading);
         },
