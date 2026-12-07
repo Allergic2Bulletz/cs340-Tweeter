@@ -45,8 +45,19 @@ export class RegisterPresenter extends AuthPresenter<RegisterView> {
         }
     }
 
+    public checkSubmitButtonStatus(
+        firstName: string,
+        lastName: string,
+        alias: string,
+        password: string,
+        imageUrl: string,
+        imageFileExtension: string,
+    ): boolean {
+        return !firstName || !lastName || !alias || !password || !imageUrl || !imageFileExtension;
+    }
+
     // Could this be store internally instead of sending it back up to the view?
-    handleImageFile = (file: File | undefined) => {
+    public handleImageFile = (file: File | undefined) => {
         if (file) {
             this.view.setImageUrl(URL.createObjectURL(file));
 

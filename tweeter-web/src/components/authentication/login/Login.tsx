@@ -25,7 +25,7 @@ const Login = (props: Props) => {
     const { displayErrorMessage } = useMessageActions();
 
     const checkSubmitButtonStatus = (): boolean => {
-        return !alias || !password;
+        return presenterRef.current!.checkSubmitButtonStatus(alias, password);
     };
 
     const observer: AuthView = {

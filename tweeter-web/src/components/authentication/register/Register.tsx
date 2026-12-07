@@ -25,8 +25,16 @@ const Register = () => {
     const { displayErrorMessage } = useMessageActions();
 
     const checkSubmitButtonStatus = (): boolean => {
-        return !firstName || !lastName || !alias || !password || !imageUrl || !imageFileExtension;
+        return presenterRef.current!.checkSubmitButtonStatus(
+            firstName,
+            lastName,
+            alias,
+            password,
+            imageUrl,
+            imageFileExtension,
+        );
     };
+
     const observer: RegisterView = {
         setIsLoading(isLoading: boolean): void {
             setIsLoading(isLoading);
