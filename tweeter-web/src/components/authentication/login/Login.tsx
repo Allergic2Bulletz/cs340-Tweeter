@@ -2,10 +2,11 @@ import "./Login.css";
 import "bootstrap/dist/css/bootstrap.css";
 import { useMessageActions } from "../../toaster/MessageHooks";
 import { useUserInfoActions } from "../../userInfo/UserInfoHooks";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { LoginPresenter } from "../../../presenter/authentication/LoginPresenter";
+import { AuthView } from "../../../presenter/authentication/AuthPresenter";
 import AuthenticationFormLayout from "../AuthenticationFormLayout";
-import { AuthToken, FakeData, User } from "tweeter-shared";
 import AuthFields from "../AuthenticationFields";
 
 interface Props {
@@ -26,6 +27,26 @@ const Login = (props: Props) => {
         return !alias || !password;
     };
 
+    const observer: AuthView = {
+        setIsLoading(isLoading: boolean): void {
+            setIsLoading(isLoading);
+        },
+        navigate(url: string): void {
+            navigate(url);
+        },
+        updateUserInfo(user: any, authUser: any, authToken: any, rememberMe: boolean): void {
+            updateUserInfo(user, authUser, authToken, rememberMe);
+        },
+        displayErrorMessage(message: string): void {
+            displayErrorMessage(message);
+        },
+    };
+
+    const presenterRef = useRef<LoginPresenter | null>(null);
+    if (!presenterRef.current) {
+        presenterRef.current = new LoginPresenter(observer);
+    }
+
     const loginOnEnter = (event: React.KeyboardEvent<HTMLElement>) => {
         if (event.key == "Enter" && !checkSubmitButtonStatus()) {
             doLogin();
@@ -33,42 +54,7 @@ const Login = (props: Props) => {
     };
 
     const doLogin = async () => {
-        try {
-            setIsLoading(true);
-
-            const [user, authToken] = await login(alias, password);
-
-            updateUserInfo(user, user, authToken, rememberMe);
-
-            if (!!props.originalUrl) {
-                navigate(props.originalUrl);
-            } else {
-                navigate(`/feed/${user.alias}`);
-            }
-        } catch (error) {
-            displayErrorMessage(`Failed to log user in because of exception: ${error}`);
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    const login = async (alias: string, password: string): Promise<[User, AuthToken]> => {
-        // TODO: Replace with the result of calling the server
-        const user = FakeData.instance.firstUser;
-
-        if (user === null) {
-            throw new Error("Invalid alias or password");
-        }
-
-        return [user, FakeData.instance.authToken];
-    };
-
-    const inputFieldFactory = () => {
-        return (
-            <>
-                <AuthFields setAlias={setAlias} setPassword={setPassword} onEnterCallback={loginOnEnter} />
-            </>
-        );
+        await presenterRef.current!.logIn(alias, password, rememberMe, props.originalUrl);
     };
 
     const switchAuthenticationMethodFactory = () => {
@@ -84,7 +70,11 @@ const Login = (props: Props) => {
             headingText="Please Sign In"
             submitButtonLabel="Sign in"
             oAuthHeading="Sign in with:"
-            inputFieldFactory={inputFieldFactory}
+            inputFieldFactory={() => (
+                <>
+                    <AuthFields setAlias={setAlias} setPassword={setPassword} onEnterCallback={loginOnEnter} />
+                </>
+            )}
             switchAuthenticationMethodFactory={switchAuthenticationMethodFactory}
             setRememberMe={setRememberMe}
             submitButtonDisabled={checkSubmitButtonStatus}

@@ -1,18 +1,15 @@
 import "./Register.css";
 import "bootstrap/dist/css/bootstrap.css";
 import { useUserInfoActions } from "../../userInfo/UserInfoHooks";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthToken, FakeData, User } from "tweeter-shared";
-import { Buffer } from "buffer";
+import { AuthView } from "../../../presenter/authentication/AuthPresenter";
+import { RegisterPresenter } from "../../../presenter/authentication/RegisterPresenter";
 import AuthFormWrapper from "../AuthFormWrapper";
 import AuthFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
-
-// This is retarded
-// interface Props {
-//   onEnterHandler: (event: React.KeyboardEvent<HTMLElement>, testCallback: () => void, submitCallback: () => void) => void;
-// }
+import { Buffer } from "buffer";
 
 const Register = () => {
     const [firstName, setFirstName] = useState("");
@@ -32,6 +29,25 @@ const Register = () => {
     const checkSubmitButtonStatus = (): boolean => {
         return !firstName || !lastName || !alias || !password || !imageUrl || !imageFileExtension;
     };
+    const observer: AuthView = {
+        setIsLoading(isLoading: boolean): void {
+            setIsLoading(isLoading);
+        },
+        navigate(url: string): void {
+            navigate(url);
+        },
+        updateUserInfo(user: any, authUser: any, authToken: any, rememberMe: boolean): void {
+            updateUserInfo(user, authUser, authToken, rememberMe);
+        },
+        displayErrorMessage(message: string): void {
+            displayErrorMessage(message);
+        },
+    };
+
+    const presenterRef = useRef<RegisterPresenter | null>(null);
+    if (!presenterRef.current) {
+        presenterRef.current = new RegisterPresenter(observer);
+    }
 
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
@@ -77,46 +93,15 @@ const Register = () => {
     };
 
     const doRegister = async () => {
-        try {
-            setIsLoading(true);
-
-            const [user, authToken] = await register(
-                firstName,
-                lastName,
-                alias,
-                password,
-                imageBytes,
-                imageFileExtension,
-            );
-
-            updateUserInfo(user, user, authToken, rememberMe);
-            navigate(`/feed/${user.alias}`);
-        } catch (error) {
-            displayErrorMessage(`Failed to register user because of exception: ${error}`);
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    const register = async (
-        firstName: string,
-        lastName: string,
-        alias: string,
-        password: string,
-        userImageBytes: Uint8Array,
-        imageFileExtension: string,
-    ): Promise<[User, AuthToken]> => {
-        // Not neded now, but will be needed when you make the request to the server in milestone 3
-        const imageStringBase64: string = Buffer.from(userImageBytes).toString("base64");
-
-        // TODO: Replace with the result of calling the server
-        const user = FakeData.instance.firstUser;
-
-        if (user === null) {
-            throw new Error("Invalid registration");
-        }
-
-        return [user, FakeData.instance.authToken];
+        await presenterRef.current!.register(
+            firstName,
+            lastName,
+            alias,
+            password,
+            imageBytes,
+            imageFileExtension,
+            rememberMe,
+        );
     };
 
     const inputFieldFactory = () => {
