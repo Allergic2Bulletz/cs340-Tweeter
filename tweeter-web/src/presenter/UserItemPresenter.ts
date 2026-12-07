@@ -1,11 +1,11 @@
 import type { AuthToken, User } from "tweeter-shared";
-import { UserService } from "../model.service/UserService";
+import { UserService } from "../model/service/UserService";
+import type { View } from "./Presenter";
 
-export interface UserItemView {
+export interface UserItemView extends View {
     addItems(newItems: User[]): void;
-    displayErrorMessage(message: string): void;
 }
-export abstract class UserItemPresenter {
+export abstract class UserItemPresenter<UserItemView> {
     private _view: UserItemView;
     private _lastItem: User | null = null;
     private _userService: UserService;
