@@ -6,7 +6,7 @@ export interface NavbarView extends MessageView {
     clearUserInfo: () => void;
     navigate: (path: string) => void;
 }
-export class NavbarPresenter<V extends View> extends Presenter<V> {
+export class NavbarPresenter extends Presenter<NavbarView> {
     private _userService: UserService;
     public get userService(): UserService {
         return this._userService;
@@ -19,7 +19,7 @@ export class NavbarPresenter<V extends View> extends Presenter<V> {
         return this._authToken;
     }
 
-    public constructor(view: V) {
+    public constructor(view: NavbarView) {
         super(view);
         // Initialization code here
         this._userService = new UserService();
