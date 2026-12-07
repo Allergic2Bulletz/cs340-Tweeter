@@ -10,7 +10,6 @@ import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
 
 interface Props<ItemType = User | Status, ServiceType = StatusService | FollowService> {
     featurePath: string;
-    view: PageView<ItemType>;
     presenterFactory: (observer: PageView<ItemType>) => PagePresenter<ItemType, ServiceType>;
     contentFactory: (item: ItemType) => JSX.Element; //
 }
