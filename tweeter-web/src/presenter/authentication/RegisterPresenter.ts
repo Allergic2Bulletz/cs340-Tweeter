@@ -10,7 +10,6 @@ export interface RegisterView extends AuthView {
 export class RegisterPresenter extends AuthPresenter<RegisterView> {
     constructor(view: RegisterView) {
         super(view);
-        this._userService = new UserService();
     }
 
     public async register(

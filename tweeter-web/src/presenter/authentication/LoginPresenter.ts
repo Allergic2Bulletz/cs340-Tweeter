@@ -5,7 +5,6 @@ export interface LoginView extends AuthView {}
 export class LoginPresenter extends AuthPresenter<LoginView> {
     constructor(view: LoginView) {
         super(view);
-        this._userService = new UserService();
     }
 
     public async logIn(alias: string, password: string, rememberMe: boolean, originalUrl?: string) {
