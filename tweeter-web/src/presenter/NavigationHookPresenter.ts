@@ -21,7 +21,7 @@ export class UserNavigationPresenter extends Presenter<UserNavigationView> {
                 const toUser = await this.userService.getUser(authToken, alias);
 
                 if (toUser) {
-                    if (!toUser.equals(displayedUser!)) {
+                    if (!toUser.equals(displayedUser)) {
                         this.view.setDisplayedUser(toUser);
                         this.view.navigate(`${featurePath}/${toUser.alias}`);
                     }
