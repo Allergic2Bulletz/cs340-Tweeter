@@ -31,6 +31,11 @@ const App = () => {
     );
 };
 
+const buildStatusItem = (item: Status, featurePath: string) => (
+    <StatusItem user={item.user} featurePath={featurePath} formattedDate={item.formattedDate} status={item} />
+);
+const buildUserItem = (item: User, featurePath: string) => <UserItem user={item} featurePath={featurePath} />;
+
 const AuthenticatedRoutes = () => {
     const { displayedUser } = useUserInfo();
 
@@ -45,14 +50,7 @@ const AuthenticatedRoutes = () => {
                             key={`Feed-${displayedUser!.alias}`}
                             featurePath="/feed"
                             presenterFactory={(observer) => new FeedItemPresenter(observer)}
-                            contentFactory={(item) => (
-                                <StatusItem
-                                    user={item.user}
-                                    featurePath={"/feed"} // Could include a featurePath parameter
-                                    formattedDate={item.formattedDate}
-                                    status={item}
-                                />
-                            )}
+                            contentFactory={(item) => buildStatusItem(item, "/feed")}
                         />
                     }
                 />
@@ -63,14 +61,7 @@ const AuthenticatedRoutes = () => {
                             key={`Story-${displayedUser!.alias}`}
                             featurePath="/story"
                             presenterFactory={(observer) => new StoryItemPresenter(observer)}
-                            contentFactory={(item) => (
-                                <StatusItem
-                                    user={item.user}
-                                    featurePath={"/story"}
-                                    formattedDate={item.formattedDate}
-                                    status={item}
-                                />
-                            )}
+                            contentFactory={(item) => buildStatusItem(item, "/story")}
                         />
                     }
                 />
@@ -81,7 +72,7 @@ const AuthenticatedRoutes = () => {
                             key={`Followees-${displayedUser!.alias}`}
                             featurePath="/followees"
                             presenterFactory={(observer) => new FolloweePresenter(observer)}
-                            contentFactory={(item) => <UserItem user={item} featurePath={"/followees"} />}
+                            contentFactory={(item) => buildUserItem(item, "/followees")}
                         />
                     }
                 />
@@ -92,7 +83,7 @@ const AuthenticatedRoutes = () => {
                             key={`Followers-${displayedUser!.alias}`}
                             featurePath="/followers"
                             presenterFactory={(observer) => new FollowerPresenter(observer)}
-                            contentFactory={(item) => <UserItem user={item} featurePath={"/followers"} />}
+                            contentFactory={(item) => buildUserItem(item, "/followers")}
                         />
                     }
                 />
