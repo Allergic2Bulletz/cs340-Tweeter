@@ -34,7 +34,6 @@ const AppNavbar = () => {
         },
         deleteLastMessage: (): void => {
             deleteMessage(lastMessageId.current!);
-            lastMessageId.current = null;
         },
         displayErrorMessage: (message: string): void => {
             displayErrorMessage(message);
