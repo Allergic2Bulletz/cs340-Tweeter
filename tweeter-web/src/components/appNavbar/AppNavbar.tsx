@@ -8,6 +8,13 @@ import { AuthToken } from "tweeter-shared";
 import { NavbarPresenter, NavbarView } from "../../presenter/NavbarPresenter";
 import { useRef } from "react";
 
+const navBarLinks = [
+    { path: "/feed/", label: "Feed" },
+    { path: "/story/", label: "Story" },
+    { path: "/followees/", label: "Followees" },
+    { path: "/followers/", label: "Followers" },
+];
+
 const AppNavbar = () => {
     const location = useLocation();
 
@@ -30,6 +37,16 @@ const AppNavbar = () => {
         await presenterRef.current!.logout();
     };
 
+    const linkClassName = (path: string) => (location.pathname.startsWith(path) ? "nav-link active" : "nav-link");
+    const renderNavLinks = () =>
+        navBarLinks.map(({ path, label }) => (
+            <Nav.Item key={path}>
+                <NavLink to={`${path}${displayedUser!.alias}`} className={() => linkClassName(path)}>
+                    {label}
+                </NavLink>
+            </Nav.Item>
+        ));
+
     return (
         <Navbar collapseOnSelect className="mb-4" expand="md" bg="primary" variant="dark">
             <Container>
@@ -50,46 +67,7 @@ const AppNavbar = () => {
                 <Navbar.Toggle aria-controls="responsive-navbar-nav" />
                 <Navbar.Collapse id="responsive-navbar-nav">
                     <Nav className="ml-auto">
-                        <Nav.Item>
-                            <NavLink
-                                to={`/feed/${displayedUser!.alias}`}
-                                className={() =>
-                                    location.pathname.startsWith("/feed/") ? "nav-link active" : "nav-link"
-                                }
-                            >
-                                Feed
-                            </NavLink>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <NavLink
-                                to={`/story/${displayedUser!.alias}`}
-                                className={() =>
-                                    location.pathname.startsWith("/story/") ? "nav-link active" : "nav-link"
-                                }
-                            >
-                                Story
-                            </NavLink>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <NavLink
-                                to={`/followees/${displayedUser!.alias}`}
-                                className={() =>
-                                    location.pathname.startsWith("/followees/") ? "nav-link active" : "nav-link"
-                                }
-                            >
-                                Followees
-                            </NavLink>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <NavLink
-                                to={`/followers/${displayedUser!.alias}`}
-                                className={() =>
-                                    location.pathname.startsWith("/followers/") ? "nav-link active" : "nav-link"
-                                }
-                            >
-                                Followers
-                            </NavLink>
-                        </Nav.Item>
+                        {renderNavLinks()}
                         <Nav.Item>
                             <NavLink
                                 id="logout"
