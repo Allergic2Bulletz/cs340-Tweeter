@@ -8,6 +8,7 @@ import { LoginPresenter } from "../../../presenter/authentication/LoginPresenter
 import { AuthView } from "../../../presenter/authentication/AuthPresenter";
 import AuthFields from "../AuthenticationFields";
 import AuthFormWrapper from "../AuthFormWrapper";
+import { User, AuthToken } from "tweeter-shared";
 
 interface Props {
     originalUrl?: string;
@@ -35,7 +36,7 @@ const Login = (props: Props) => {
         navigate(url: string): void {
             navigate(url);
         },
-        updateUserInfo(user: any, authUser: any, authToken: any, rememberMe: boolean): void {
+        updateUserInfo(user: User, authUser: User, authToken: AuthToken, rememberMe: boolean): void {
             updateUserInfo(user, authUser, authToken, rememberMe);
         },
         displayErrorMessage(message: string): void {

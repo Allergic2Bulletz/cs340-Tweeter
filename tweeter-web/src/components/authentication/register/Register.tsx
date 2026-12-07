@@ -7,6 +7,7 @@ import { RegisterPresenter, RegisterView } from "../../../presenter/authenticati
 import AuthFormWrapper from "../AuthFormWrapper";
 import AuthFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
+import { AuthToken, User } from "tweeter-shared";
 
 interface Props {
     presenter?: RegisterPresenter;
@@ -44,7 +45,7 @@ const Register = (props: Props) => {
         navigate(url: string): void {
             navigate(url);
         },
-        updateUserInfo(user: any, authUser: any, authToken: any, rememberMe: boolean): void {
+        updateUserInfo(user: User, authUser: User, authToken: AuthToken, rememberMe: boolean): void {
             updateUserInfo(user, authUser, authToken, rememberMe);
         },
         displayErrorMessage(message: string): void {
