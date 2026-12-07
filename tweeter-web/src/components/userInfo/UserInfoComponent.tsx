@@ -1,9 +1,10 @@
 import "./UserInfoComponent.css";
 import { useUserInfo, useUserInfoActions } from "./UserInfoHooks";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthToken, FakeData, User } from "tweeter-shared";
+import { UserInfoPresenter, UserInfoView } from "../../presenter/UserInfoPresenter";
 
 const UserInfo = () => {
     const [isFollower, setIsFollower] = useState(false);
@@ -18,11 +19,33 @@ const UserInfo = () => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    if (!displayedUser) {
-        setDisplayedUser(currentUser!);
-    }
+    const lastMessageId = useRef<string | null>(null);
+    const observer: UserInfoView = {
+        setIsFollower: (isFollower: boolean) => setIsFollower(isFollower),
+        setFolloweeCount: (count: number) => setFolloweeCount(count),
+        setFollowerCount: (count: number) => setFollowerCount(count),
+        setIsLoading: (isLoading: boolean) => setIsLoading(isLoading),
+        setDisplayedUser: (user: User) => setDisplayedUser(user),
+        navigate: (url: string) => navigate(url),
+        displayInfoMessage: (message: string, duration: number): void => {
+            lastMessageId.current = displayInfoMessage(message, duration);
+        },
+        deleteLastMessage: (): void => {
+            if (!lastMessageId.current) return;
+            deleteMessage(lastMessageId.current);
+            lastMessageId.current = null;
+        },
+        displayErrorMessage: (message: string): void => {
+            displayErrorMessage(message);
+        },
+    };
 
     useEffect(() => {
+        // note - this was hanging around in the render body before being moved into useEffect
+        if (!displayedUser) {
+            setDisplayedUser(currentUser!);
+        }
+        // move to presenter
         setIsFollowerStatus(authToken!, currentUser!, displayedUser!);
         setNumbFollowees(authToken!, displayedUser!);
         setNumbFollowers(authToken!, displayedUser!);
