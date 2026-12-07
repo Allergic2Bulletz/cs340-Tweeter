@@ -3,7 +3,7 @@ import { AuthPresenter, AuthView } from "./AuthPresenter";
 
 export interface RegisterView extends AuthView {
     setImageUrl(url: string): void;
-    setImageBytes(bytes: Uint8Array<ArrayBufferLike>): void;
+    setImageBytes(bytes: Uint8Array): void;
     setImageFileExtension(fileExtension: string): void;
 }
 export class RegisterPresenter extends AuthPresenter<RegisterView> {

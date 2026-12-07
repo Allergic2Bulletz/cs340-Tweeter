@@ -53,7 +53,7 @@ const Register = (props: Props) => {
         setImageUrl: function (url: string): void {
             setImageUrl(url);
         },
-        setImageBytes: function (bytes: Uint8Array<ArrayBufferLike>): void {
+        setImageBytes: function (bytes: Uint8Array): void {
             setImageBytes(bytes);
         },
         setImageFileExtension: function (fileExtension: string): void {
