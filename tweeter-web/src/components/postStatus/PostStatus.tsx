@@ -5,21 +5,26 @@ import { AuthToken, Status } from "tweeter-shared";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { PostStatusView, PostStatusPresenter } from "../../presenter/PostStatusPresenter";
 
-const PostStatus = () => {
+interface Props {
+    presenter?: PostStatusPresenter;
+}
+const PostStatus = (props: Props) => {
     const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
 
     const { currentUser, authToken } = useUserInfo();
     const [post, setPost] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
-    const postingStatusToastId = useRef("");
+    // keeps track of the toast ID for the posting status message
+    const postingStatusToastId = useRef<string | null>(null);
     const observer: PostStatusView = {
         setIsLoading: setIsLoading,
         setPost: setPost,
         displayErrorMessage: displayErrorMessage,
         deleteLastMessage: () => {
+            if (!postingStatusToastId.current) return;
             deleteMessage(postingStatusToastId.current);
-            postingStatusToastId.current = "";
+            postingStatusToastId.current = null;
         },
         displayInfoMessage: (message: string, duration: number) => {
             postingStatusToastId.current = displayInfoMessage(message, duration);
@@ -27,7 +32,9 @@ const PostStatus = () => {
     };
 
     const presenterRef = useRef<PostStatusPresenter | null>(null);
-    if (!presenterRef.current) {
+    if (!presenterRef.current && props.presenter) {
+        presenterRef.current = props.presenter;
+    } else if (!presenterRef.current) {
         presenterRef.current = new PostStatusPresenter(observer);
     }
 
