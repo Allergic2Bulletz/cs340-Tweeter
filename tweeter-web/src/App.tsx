@@ -12,6 +12,11 @@ import StatusScroller from "./components/mainLayout/StatusScroller";
 import { FolloweePresenter } from "./presenter/FolloweePresenter";
 import { FollowerPresenter } from "./presenter/FollowerPresenter";
 import { StatusItemPresenter } from "./presenter/StatusItemPresenter";
+import StatusItem from "./components/statusItem/StatusItem";
+import { Status, User } from "tweeter-shared";
+import { StatusService } from "./model/service/StatusService";
+import { FollowService } from "./model/service/FollowService";
+import UserItem from "./components/userItem/UserItem";
 
 const App = () => {
     const { currentUser, authToken } = useUserInfo();
@@ -38,14 +43,14 @@ const AuthenticatedRoutes = () => {
                 <Route
                     path="feed/:displayedUser"
                     element={
-                        <PageScroller
+                        <PageScroller<Status, StatusService>
                             key={`Feed-${displayedUser!.alias}`}
                             featurePath="/feed"
                             presenterFactory={(observer) => new StatusItemPresenter(observer)}
                             contentFactory={(item) => (
                                 <StatusItem
                                     user={item.user}
-                                    featurePath={props.featurePath}
+                                    featurePath={"/feed"} // Could include a featurePath parameter
                                     formattedDate={item.formattedDate}
                                     status={item}
                                 />
@@ -56,30 +61,40 @@ const AuthenticatedRoutes = () => {
                 <Route
                     path="story/:displayedUser"
                     element={
-                        <StatusScroller
+                        <PageScroller<Status, StatusService>
                             key={`Story-${displayedUser!.alias}`}
                             featurePath="/story"
                             presenterFactory={(observer) => new StatusItemPresenter(observer)}
+                            contentFactory={(item) => (
+                                <StatusItem
+                                    user={item.user}
+                                    featurePath={"/story"}
+                                    formattedDate={item.formattedDate}
+                                    status={item}
+                                />
+                            )}
                         />
                     }
                 />
                 <Route
                     path="followees/:displayedUser"
                     element={
-                        <UserItemScroller
+                        <PageScroller<User, FollowService>
                             key={`Followees-${displayedUser!.alias}`}
                             featurePath="/followees"
                             presenterFactory={(observer) => new FolloweePresenter(observer)}
+                            contentFactory={(item) => <UserItem user={item} featurePath={"/followees"} />}
                         />
                     }
                 />
                 <Route
                     path="followers/:displayedUser"
                     element={
-                        <UserItemScroller
+                        <PageScroller<User, FollowService>
                             key={`Followers-${displayedUser!.alias}`}
                             featurePath="/followers"
                             presenterFactory={(observer) => new FollowerPresenter(observer)}
+                            contentFactory={(item) => <UserItem user={item} featurePath={"/followers"} />}
                         />
                     }
                 />

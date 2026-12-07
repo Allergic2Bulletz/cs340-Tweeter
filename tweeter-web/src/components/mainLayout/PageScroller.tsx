@@ -5,18 +5,16 @@ import { StatusService } from "../../model/service/StatusService";
 import { useRef, useState, useEffect } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { useParams } from "react-router/dist/lib/hooks";
+import { useParams } from "react-router";
 import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
 
-interface Props<ItemType = User | Status, ServiceType = StatusService | FollowService> {
+interface Props<ItemType, ServiceType> {
     featurePath: string;
     presenterFactory: (observer: PageView<ItemType>) => PagePresenter<ItemType, ServiceType>;
     contentFactory: (item: ItemType) => JSX.Element; //
 }
 
-const PageScroller = <ItemType = User | Status, ServiceType = StatusService | FollowService>(
-    props: Props<ItemType, ServiceType>,
-) => {
+const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>) => {
     const { displayErrorMessage } = useMessageActions();
     const [items, setItems] = useState<ItemType[]>([]);
 
