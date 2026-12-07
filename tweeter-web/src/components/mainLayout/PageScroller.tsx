@@ -29,6 +29,7 @@ const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
         presenterRef.current = props.presenterFactory(observer);
     }
 
+    // "getUser" is a service call; move this to the presenter
     // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
     useEffect(() => {
         // Only rendered under AuthenticatedRoutes so we should have an authToken + displayedUser
