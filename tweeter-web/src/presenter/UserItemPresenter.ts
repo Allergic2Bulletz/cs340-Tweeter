@@ -1,19 +1,21 @@
 import type { AuthToken, User } from "tweeter-shared";
 import { UserService } from "../model/service/UserService";
-import type { View } from "./Presenter";
+import { View, Presenter } from "./Presenter";
+
+export const PAGE_SIZE = 10;
 
 export interface UserItemView extends View {
     addItems(newItems: User[]): void;
 }
-export abstract class UserItemPresenter<UserItemView> {
-    private _view: UserItemView;
+
+export abstract class UserItemPresenter extends Presenter<UserItemView> {
     private _lastItem: User | null = null;
     private _userService: UserService;
 
     private _hasMoreItems: boolean = true;
 
     protected constructor(view: UserItemView) {
-        this._view = view;
+        super(view);
         this._userService = new UserService();
     }
 
@@ -26,13 +28,8 @@ export abstract class UserItemPresenter<UserItemView> {
         return this.userService.getUser(authToken, alias);
     }
 
-    public abstract loadMoreItems(authToken: AuthToken, userAlias: string): void;
-
     public get userService() {
         return this._userService;
-    }
-    protected get view() {
-        return this._view;
     }
     protected get lastItem(): User | null {
         return this._lastItem;
@@ -46,4 +43,25 @@ export abstract class UserItemPresenter<UserItemView> {
     protected set hasMoreItems(value: boolean) {
         this._hasMoreItems = value;
     }
+
+    public async loadMoreItems(authToken: AuthToken, userAlias: string) {
+        try {
+            const [newItems, hasMore] = await this.getMoreItems(authToken, userAlias, PAGE_SIZE, this.lastItem);
+
+            this.hasMoreItems = hasMore;
+            this.lastItem = newItems.length > 0 ? newItems[newItems.length - 1] : null;
+            this.view.addItems(newItems);
+        } catch (error) {
+            this.view.displayErrorMessage(`Failed to load ${this.getItemDescription()} because of exception: ${error}`);
+        }
+    }
+
+    protected abstract getMoreItems(
+        authToken: AuthToken,
+        userAlias: string,
+        pageSize: number,
+        lastItem: User | null,
+    ): Promise<[User[], boolean]>;
+
+    protected abstract getItemDescription(): string;
 }

@@ -1,8 +1,9 @@
 export interface View {
-    showMessage: (message: string) => void;
+    displayInfoMessage: (message: string) => void;
+    displayErrorMessage: (message: string) => void;
 }
 
-export abstract class UserItemPresenter<V extends View> {
+export abstract class Presenter<V extends View> {
     private _view: V;
 
     protected constructor(view: V) {
