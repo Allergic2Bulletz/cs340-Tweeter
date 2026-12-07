@@ -1,6 +1,6 @@
 import "./AppNavbar.css";
 import { useUserInfoActions, useUserInfo } from "../userInfo/UserInfoHooks";
-import { useMessageActions } from "../toaster/MessageHooks";
+import { useMessageView } from "../toaster/MessageHooks";
 import { Container, Nav, Navbar } from "react-bootstrap";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Image from "react-bootstrap/Image";
@@ -17,28 +17,20 @@ const navBarLinks = [
 
 const AppNavbar = () => {
     const location = useLocation();
-
+    const { displayManagedInfoMessage, displayErrorMessage, deleteLastMessage } = useMessageView();
     const { clearUserInfo } = useUserInfoActions();
     const { authToken, displayedUser } = useUserInfo();
     const navigate = useNavigate();
-    const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
-
-    // Keep track of the last message ID so we can delete it later.
-    const lastMessageId = useRef<string | null>(null);
+    ;
 
     const observer: NavbarView = {
         clearUserInfo: () => clearUserInfo(),
         navigate: (path: string) => navigate(path),
         displayInfoMessage: (message: string, duration: number): void => {
-            lastMessageId.current = displayInfoMessage(message, duration);
+            displayManagedInfoMessage(message, duration);
         },
-        deleteLastMessage: (): void => {
-            deleteMessage(lastMessageId.current!);
-            lastMessageId.current = null;
-        },
-        displayErrorMessage: (message: string): void => {
-            displayErrorMessage(message);
-        },
+        deleteLastMessage,
+        displayErrorMessage,
     };
 
     const presenterRef = useRef<NavbarPresenter | null>(null);
