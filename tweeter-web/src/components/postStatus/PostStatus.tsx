@@ -5,7 +5,10 @@ import { AuthToken, Status } from "tweeter-shared";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { PostStatusView, PostStatusPresenter } from "../../presenter/PostStatusPresenter";
 
-const PostStatus = () => {
+interface Props {
+    presenter?: PostStatusPresenter;
+}
+const PostStatus = (props: Props) => {
     const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
 
     const { currentUser, authToken } = useUserInfo();
@@ -27,7 +30,9 @@ const PostStatus = () => {
     };
 
     const presenterRef = useRef<PostStatusPresenter | null>(null);
-    if (!presenterRef.current) {
+    if (!presenterRef.current && props.presenter) {
+        presenterRef.current = props.presenter;
+    } else if (!presenterRef.current) {
         presenterRef.current = new PostStatusPresenter(observer);
     }
 

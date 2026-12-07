@@ -2,10 +2,11 @@ import { MessageView, Presenter, View } from "./Presenter";
 import { User, AuthToken, Status } from "tweeter-shared";
 import { StatusService } from "../model/service/StatusService";
 
+export const POST_MESSAGE_SUCCESS = "Status successfully posted!";
+
 export interface PostStatusView extends MessageView {
     setIsLoading(isLoading: boolean): void;
     setPost(post: string): void;
-    displayErrorMessage(message: string): void;
 }
 
 export class PostStatusPresenter extends Presenter<PostStatusView> {
@@ -23,13 +24,13 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
             const status = new Status(post, currentUser!, Date.now());
 
             await this.statusService.postStatus(authToken!, status);
-
+            this.view.deleteLastMessage(); // clear the "Posting status..." message before showing "Status posted!"
             this.view.setPost("");
-            this.view.displayInfoMessage("Status posted!", 2000);
+            this.view.displayInfoMessage(POST_MESSAGE_SUCCESS, 2000);
         } catch (error) {
+            this.view.deleteLastMessage();
             this.view.displayErrorMessage(`Failed to post the status because of exception: ${error}`);
         } finally {
-            this.view.deleteLastMessage(); // clear the "Posting status..." message whose ID is stored in ref?
             this.view.setIsLoading(false);
         }
     }
