@@ -16,4 +16,18 @@ export abstract class Presenter<V extends View> {
     protected get view() {
         return this._view;
     }
+
+    protected async doFailureReportingOperation(
+        operation: () => Promise<void>, // just a promise that performs something without returning a value
+        description: string,
+        finalOperation?: () => Promise<void>
+    ): Promise<void> {
+        try {
+            await operation();
+        } catch (error) {
+            this.view.displayErrorMessage(`Failed to ${description} because of exception: ${error}`);
+        } finally {
+            finalOperation?.()
+        }
+    }
 }
