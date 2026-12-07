@@ -7,7 +7,6 @@ import { RegisterPresenter, RegisterView } from "../../../presenter/authenticati
 import AuthFormWrapper from "../AuthFormWrapper";
 import AuthFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
-import { Buffer } from "buffer";
 
 const Register = () => {
     const [firstName, setFirstName] = useState("");

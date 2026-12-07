@@ -6,8 +6,8 @@ import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LoginPresenter } from "../../../presenter/authentication/LoginPresenter";
 import { AuthView } from "../../../presenter/authentication/AuthPresenter";
-import AuthenticationFormLayout from "../AuthenticationFormLayout";
 import AuthFields from "../AuthenticationFields";
+import AuthFormWrapper from "../AuthFormWrapper";
 
 interface Props {
     originalUrl?: string;
@@ -69,20 +69,17 @@ const Login = (props: Props) => {
     };
 
     return (
-        <AuthenticationFormLayout
-            headingText="Please Sign In"
-            submitButtonLabel="Sign in"
-            oAuthHeading="Sign in with:"
+        <AuthFormWrapper
+            authKind="login"
             inputFieldFactory={() => (
                 <>
                     <AuthFields setAlias={setAlias} setPassword={setPassword} onEnterCallback={loginOnEnter} />
                 </>
             )}
-            switchAuthenticationMethodFactory={switchAuthenticationMethodFactory}
             setRememberMe={setRememberMe}
             submitButtonDisabled={checkSubmitButtonStatus}
             isLoading={isLoading}
-            submit={doLogin}
+            onSubmit={doLogin}
         />
     );
 };

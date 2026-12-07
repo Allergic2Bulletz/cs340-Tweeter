@@ -1,4 +1,3 @@
-import { UserService } from "../../model/service/UserService";
 import { AuthPresenter, AuthView } from "./AuthPresenter";
 
 export interface LoginView extends AuthView {}

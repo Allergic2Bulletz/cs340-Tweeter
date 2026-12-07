@@ -1,4 +1,3 @@
-import { UserService } from "../../model/service/UserService";
 import { Buffer } from "buffer";
 import { AuthPresenter, AuthView } from "./AuthPresenter";
 
@@ -55,8 +54,8 @@ export class RegisterPresenter extends AuthPresenter<RegisterView> {
         return !firstName || !lastName || !alias || !password || !imageUrl || !imageFileExtension;
     }
 
-    // Could this be store internally instead of sending it back up to the view?
-    public handleImageFile = (file: File | undefined) => {
+    // Could this be stored internally instead of sending it back up to the view?
+    public handleImageFile(file: File | undefined) {
         if (file) {
             this.view.setImageUrl(URL.createObjectURL(file));
 
@@ -81,8 +80,9 @@ export class RegisterPresenter extends AuthPresenter<RegisterView> {
         } else {
             this.view.setImageUrl("");
             this.view.setImageBytes(new Uint8Array());
+            this.view.setImageFileExtension("");
         }
-    };
+    }
 
     private imageBytesToBase64(imageBytes: Uint8Array): string {
         return Buffer.from(imageBytes).toString("base64");
