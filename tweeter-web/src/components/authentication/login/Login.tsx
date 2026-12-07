@@ -61,14 +61,6 @@ const Login = (props: Props) => {
         await presenterRef.current!.logIn(alias, password, rememberMe, props.originalUrl);
     };
 
-    const switchAuthenticationMethodFactory = () => {
-        return (
-            <div className="mb-3">
-                Not registered? <Link to="/register">Register</Link>
-            </div>
-        );
-    };
-
     return (
         <AuthFormWrapper
             authKind="login"
