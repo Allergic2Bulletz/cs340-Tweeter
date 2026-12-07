@@ -2,7 +2,7 @@ import { MessageView, Presenter, View } from "./Presenter";
 import { User, AuthToken, Status } from "tweeter-shared";
 import { StatusService } from "../model/service/StatusService";
 
-export const POST_MESSAGE_SUCCESS = "Status successfully posted!";
+export const POST_MESSAGE_SUCCESS = "Successfully posted!";
 
 export interface PostStatusView extends MessageView {
     setIsLoading(isLoading: boolean): void;
