@@ -3,12 +3,19 @@ import { AuthPresenter, AuthView } from "./AuthPresenter";
 
 export interface RegisterView extends AuthView {
     setImageUrl(url: string): void;
-    setImageBytes(bytes: Uint8Array): void;
     setImageFileExtension(fileExtension: string): void;
 }
 export class RegisterPresenter extends AuthPresenter<RegisterView> {
+    private _imageBytes: Uint8Array;
     constructor(view: RegisterView) {
         super(view);
+        this._imageBytes = new Uint8Array();
+    }
+    private get imageBytes(): Uint8Array {
+        return this._imageBytes;
+    }
+    private set imageBytes(bytes: Uint8Array) {
+        this._imageBytes = bytes;
     }
 
     public async register(
@@ -16,14 +23,13 @@ export class RegisterPresenter extends AuthPresenter<RegisterView> {
         lastName: string,
         alias: string,
         password: string,
-        imageBytes: Uint8Array,
         imageFileExtension: string,
         rememberMe: boolean,
     ) {
         try {
             this.view.setIsLoading(true);
 
-            const imageStringBase64: string = this.imageBytesToBase64(imageBytes);
+            const imageStringBase64: string = this.imageBytesToBase64(this.imageBytes);
 
             const [user, authToken] = await this.userService.register(
                 firstName,
@@ -68,7 +74,7 @@ export class RegisterPresenter extends AuthPresenter<RegisterView> {
 
                 const bytes: Uint8Array = Buffer.from(imageStringBase64BufferContents, "base64");
 
-                this.view.setImageBytes(bytes);
+                this.imageBytes = bytes;
             };
             reader.readAsDataURL(file);
 
@@ -79,7 +85,7 @@ export class RegisterPresenter extends AuthPresenter<RegisterView> {
             }
         } else {
             this.view.setImageUrl("");
-            this.view.setImageBytes(new Uint8Array());
+            this.imageBytes = new Uint8Array();
             this.view.setImageFileExtension("");
         }
     }

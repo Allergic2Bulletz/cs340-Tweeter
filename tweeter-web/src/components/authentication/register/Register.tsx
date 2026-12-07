@@ -17,7 +17,6 @@ const Register = (props: Props) => {
     const [lastName, setLastName] = useState("");
     const [alias, setAlias] = useState("");
     const [password, setPassword] = useState("");
-    const [imageBytes, setImageBytes] = useState<Uint8Array>(new Uint8Array());
     const [imageUrl, setImageUrl] = useState<string>("");
     const [imageFileExtension, setImageFileExtension] = useState<string>("");
     const [rememberMe, setRememberMe] = useState(false);
@@ -54,9 +53,6 @@ const Register = (props: Props) => {
         setImageUrl: function (url: string): void {
             setImageUrl(url);
         },
-        setImageBytes: function (bytes: Uint8Array): void {
-            setImageBytes(bytes);
-        },
         setImageFileExtension: function (fileExtension: string): void {
             setImageFileExtension(fileExtension);
         },
@@ -90,7 +86,6 @@ const Register = (props: Props) => {
             lastName,
             alias,
             password,
-            imageBytes,
             imageFileExtension,
             rememberMe,
         );
