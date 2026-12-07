@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useRef, useState } from "react";
 import { ToastActionsContext, ToastListContext } from "./ToastContexts";
 import { ToastType } from "./Toast";
 
@@ -25,4 +25,23 @@ export const useMessageActions = (): MessageActions => {
 
 export const useMessageList = () => {
     return useContext(ToastListContext);
+};
+
+export const useMessageView = () => {
+    const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
+    const lastMessageIdRef = useRef<string | null>(null);
+
+    const displayManagedInfoMessage = (message: string, duration: number, bootstrapClasses?: string): void => {
+        lastMessageIdRef.current = displayInfoMessage(message, duration, bootstrapClasses);
+    };
+    const deleteLastMessage = () => {
+        deleteMessage(lastMessageIdRef.current!);
+        lastMessageIdRef.current = null;
+    };
+
+    return {
+        displayManagedInfoMessage,
+        displayErrorMessage,
+        deleteLastMessage,
+    };
 };
