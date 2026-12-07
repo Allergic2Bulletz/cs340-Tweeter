@@ -61,7 +61,7 @@ const StatusScroller = (props: Props) => {
     };
 
     const loadMoreItems = async () => {
-        presenterRef.current!.loadMoreItems(authToken!, displayedUser!.alias, presenterRef.current!.lastItem);
+        presenterRef.current!.loadMoreItems(authToken!, displayedUser!.alias);
     };
 
     const getUser = async (authToken: AuthToken, alias: string): Promise<User | null> => {
