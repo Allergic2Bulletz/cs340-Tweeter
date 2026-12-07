@@ -15,19 +15,21 @@ export class UserNavigationPresenter extends Presenter<UserNavigationView> {
     }
 
     public async navigateToUser(targetString: string, authToken: AuthToken, displayedUser: User, featurePath: string) {
-        try {
-            const alias = this.extractAlias(targetString);
-            const toUser = await this.userService.getUser(authToken, alias);
+        await this.doFailureReportingOperation(
+            async () => {
+                const alias = this.extractAlias(targetString);
+                const toUser = await this.userService.getUser(authToken, alias);
 
-            if (toUser) {
-                if (!toUser.equals(displayedUser!)) {
-                    this.view.setDisplayedUser(toUser);
-                    this.view.navigate(`${featurePath}/${toUser.alias}`);
+                if (toUser) {
+                    if (!toUser.equals(displayedUser!)) {
+                        this.view.setDisplayedUser(toUser);
+                        this.view.navigate(`${featurePath}/${toUser.alias}`);
+                    }
                 }
             }
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to get user because of exception: ${error}`);
-        }
+            ,
+            "navigate to user"
+        );
     }
 
     private extractAlias(value: string): string {

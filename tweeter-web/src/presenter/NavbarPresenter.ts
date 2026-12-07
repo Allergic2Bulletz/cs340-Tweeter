@@ -20,14 +20,14 @@ export class NavbarPresenter extends Presenter<NavbarView> {
     public async logOut(authToken: AuthToken) {
         this.view.displayInfoMessage("Logging Out...", 0);
 
-        try {
-            await this.userService.logout(authToken);
-
-            this.view.deleteLastMessage();
-            this.view.clearUserInfo();
-            this.view.navigate("/login");
-        } catch (error) {
-            this.view.displayErrorMessage(`Failed to log user out because of exception: ${error}`);
-        }
+        await this.doFailureReportingOperation(
+            async () => {
+                await this.userService.logout(authToken);
+                this.view.deleteLastMessage();
+                this.view.clearUserInfo();
+                this.view.navigate("/login");
+            },
+            "log user out"
+        );
     }
 }

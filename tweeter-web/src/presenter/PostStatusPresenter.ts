@@ -17,22 +17,24 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
     }
 
     public async submitPost(post: string, currentUser: User, authToken: AuthToken) {
-        try {
+        await this.doFailureReportingOperation(async () => {
             this.view.setIsLoading(true);
-            this.view.displayInfoMessage("Posting status...", 0); // this never expires?
+            this.view.displayInfoMessage("Posting status...", 0);
 
             const status = new Status(post, currentUser!, Date.now());
-
-            await this.statusService.postStatus(authToken!, status);
-            this.view.deleteLastMessage(); // clear the "Posting status..." message before showing "Status posted!"
+            try {
+                await this.statusService.postStatus(authToken!, status);
+            } finally {
+                this.view.deleteLastMessage(); // This is a NESTED finally, so it executes after try and the catch, but before the outer finally
+            }
             this.view.setPost("");
             this.view.displayInfoMessage(POST_MESSAGE_SUCCESS, 2000);
-        } catch (error) {
-            this.view.deleteLastMessage();
-            this.view.displayErrorMessage(`Failed to post the status because of exception: ${error}`);
-        } finally {
+        },
+        "post the status",
+        () => {
             this.view.setIsLoading(false);
         }
+        )
     }
 
     public checkButtonStatus(
