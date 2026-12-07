@@ -1,22 +1,20 @@
 import "./App.css";
 import { useUserInfo } from "./components/userInfo/UserInfoHooks";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import PageScroller from "./components/mainLayout/PageScroller";
 import Login from "./components/authentication/login/Login";
 import Register from "./components/authentication/register/Register";
 import MainLayout from "./components/mainLayout/MainLayout";
 import Toaster from "./components/toaster/Toaster";
-import UserItemScroller from "./components/mainLayout/UserScroller";
-import StatusScroller from "./components/mainLayout/StatusScroller";
-
-import { FolloweePresenter } from "./presenter/FolloweePresenter";
-import { FollowerPresenter } from "./presenter/FollowerPresenter";
-import { StatusItemPresenter } from "./presenter/StatusItemPresenter";
+import { FolloweePresenter } from "./presenter/userItem/FolloweePresenter";
+import { FollowerPresenter } from "./presenter/userItem/FollowerPresenter";
 import StatusItem from "./components/statusItem/StatusItem";
 import { Status, User } from "tweeter-shared";
 import { StatusService } from "./model/service/StatusService";
 import { FollowService } from "./model/service/FollowService";
 import UserItem from "./components/userItem/UserItem";
+import StoryItemPresenter from "./presenter/statusItem/StoryItemPresenter";
+import FeedItemPresenter from "./presenter/statusItem/FeedItemPresenter";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 const App = () => {
     const { currentUser, authToken } = useUserInfo();
@@ -46,7 +44,7 @@ const AuthenticatedRoutes = () => {
                         <PageScroller<Status, StatusService>
                             key={`Feed-${displayedUser!.alias}`}
                             featurePath="/feed"
-                            presenterFactory={(observer) => new StatusItemPresenter(observer)}
+                            presenterFactory={(observer) => new FeedItemPresenter(observer)}
                             contentFactory={(item) => (
                                 <StatusItem
                                     user={item.user}
@@ -64,7 +62,7 @@ const AuthenticatedRoutes = () => {
                         <PageScroller<Status, StatusService>
                             key={`Story-${displayedUser!.alias}`}
                             featurePath="/story"
-                            presenterFactory={(observer) => new StatusItemPresenter(observer)}
+                            presenterFactory={(observer) => new StoryItemPresenter(observer)}
                             contentFactory={(item) => (
                                 <StatusItem
                                     user={item.user}

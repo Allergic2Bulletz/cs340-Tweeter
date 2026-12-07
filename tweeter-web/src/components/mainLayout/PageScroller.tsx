@@ -1,7 +1,4 @@
-import type { Status, User } from "tweeter-shared";
 import type { PageView, PagePresenter } from "../../presenter/PagePresenter";
-import { FollowService } from "../../model/service/FollowService";
-import { StatusService } from "../../model/service/StatusService";
 import { useRef, useState, useEffect } from "react";
 import { useMessageActions } from "../toaster/MessageHooks";
 import InfiniteScroll from "react-infinite-scroll-component";
