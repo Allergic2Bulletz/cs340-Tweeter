@@ -1,7 +1,9 @@
-import { AuthToken, FakeData, User } from "tweeter-shared";
+import { User } from "tweeter-shared";
+import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUserInfoActions, useUserInfo } from "../userInfo/UserInfoHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
+import { NavigationHookPresenter, NavigationHookView } from "../../presenter/NavigationHookPresenter";
 
 // Rules of Hooks
 // 1. Only call hooks at the top level of a function component or another hook.
@@ -12,33 +14,24 @@ export const useNavigateToUser = (featurePath: string) => {
     const { displayedUser, authToken } = useUserInfo();
     const { setDisplayedUser } = useUserInfoActions();
 
-    const extractAlias = (value: string): string => {
-        const index = value.indexOf("@");
-        return value.substring(index);
+    const observer: NavigationHookView = {
+        navigate: (path: string) => navigate(path),
+        setDisplayedUser: (user: User) => setDisplayedUser(user),
+        displayErrorMessage: (message: string) => displayErrorMessage(message),
     };
-
-    const getUser = async (authToken: AuthToken, alias: string): Promise<User | null> => {
-        // TODO: Replace with the result of calling server
-        return FakeData.instance.findUserByAlias(alias);
-    };
+    const presenterRef = useRef<NavigationHookPresenter | null>(null);
+    if (!presenterRef.current) {
+        presenterRef.current = new NavigationHookPresenter(observer);
+    }
 
     const navigateToUser = async (event: React.MouseEvent) => {
         event.preventDefault();
-
-        try {
-            const alias = extractAlias(event.target.toString());
-
-            const toUser = await getUser(authToken!, alias);
-
-            if (toUser) {
-                if (!toUser.equals(displayedUser!)) {
-                    setDisplayedUser(toUser);
-                    navigate(`${featurePath}/${toUser.alias}`);
-                }
-            }
-        } catch (error) {
-            displayErrorMessage(`Failed to get user because of exception: ${error}`);
-        }
+        await presenterRef.current?.navigateToUser(
+            event.currentTarget.toString(),
+            authToken!,
+            displayedUser!,
+            featurePath,
+        );
     };
 
     return { navigateToUser };

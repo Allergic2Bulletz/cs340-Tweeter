@@ -1,0 +1,41 @@
+import { AuthToken, User } from "tweeter-shared";
+import { UserService } from "../model/service/UserService";
+import { Presenter, View } from "./Presenter";
+
+export interface NavigationHookView extends View {
+    navigate(path: string): void;
+    setDisplayedUser(user: User): void;
+}
+export class NavigationHookPresenter extends Presenter<NavigationHookView> {
+    private _userService: UserService;
+
+    constructor(view: NavigationHookView) {
+        super(view);
+        this._userService = new UserService();
+    }
+
+    public async navigateToUser(targetString: string, authToken: AuthToken, displayedUser: User, featurePath: string) {
+        try {
+            const alias = this.extractAlias(targetString);
+            const toUser = await this.userService.getUser(authToken!, alias);
+
+            if (toUser) {
+                if (!toUser.equals(displayedUser!)) {
+                    this.view.setDisplayedUser(toUser);
+                    this.view.navigate(`${featurePath}/${toUser.alias}`);
+                }
+            }
+        } catch (error) {
+            this.view.displayErrorMessage(`Failed to get user because of exception: ${error}`);
+        }
+    }
+
+    private extractAlias(value: string): string {
+        const index = value.indexOf("@");
+        return value.substring(index);
+    }
+
+    private get userService(): UserService {
+        return this._userService;
+    }
+}
