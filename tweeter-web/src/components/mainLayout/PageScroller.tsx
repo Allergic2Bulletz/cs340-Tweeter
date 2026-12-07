@@ -21,6 +21,7 @@ const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
     const observer: PageView<ItemType> = {
         addItems: (newItems: ItemType[]) => setItems((previousItems) => [...previousItems, ...newItems]),
         displayErrorMessage: displayErrorMessage,
+        setDisplayedUser: setDisplayedUser,
     };
 
     const presenterRef = useRef<PagePresenter<ItemType, ServiceType> | null>(null);
@@ -28,15 +29,10 @@ const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
         presenterRef.current = props.presenterFactory(observer);
     }
 
+    // "getUser" is a service call; move this to the presenter
     // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
     useEffect(() => {
-        if (authToken && displayedUserAliasParam && displayedUserAliasParam != displayedUser!.alias) {
-            presenterRef.current!.getUser(authToken!, displayedUserAliasParam!).then((toUser) => {
-                if (toUser) {
-                    setDisplayedUser(toUser);
-                }
-            });
-        }
+        presenterRef.current!.updateDisplayedUser(authToken, displayedUserAliasParam, displayedUser.alias);
     }, [displayedUserAliasParam]);
 
     // Initialize the component whenever the displayed user changes
