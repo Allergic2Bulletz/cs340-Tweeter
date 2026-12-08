@@ -11,6 +11,7 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
     public static readonly POST_MESSAGE_SUCCESS = "Successfully posted!";
     public static readonly POST_MESSAGE_WORKING = "Posting status...";
     public static readonly POST_ERROR_DESCRIPTION = "post the status";
+    public static readonly POST_SUCCESS_NOTIFICAITON_DURATION = 2000;
     
     private _statusService: StatusService;
     constructor(view: PostStatusView) {
@@ -30,7 +31,7 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
                 this.view.clearLastInfoMessage(); // This is a NESTED finally, so it executes after try and the catch, but before the outer finally
             }
             this.view.setPost("");
-            this.view.displayInfoMessage(PostStatusPresenter.POST_MESSAGE_SUCCESS, 2000);
+            this.view.displayInfoMessage(PostStatusPresenter.POST_MESSAGE_SUCCESS, PostStatusPresenter.POST_SUCCESS_NOTIFICAITON_DURATION);
         },
         PostStatusPresenter.POST_ERROR_DESCRIPTION,
         () => {
