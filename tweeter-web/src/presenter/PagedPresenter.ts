@@ -9,7 +9,7 @@ export interface PageView<ItemType> extends View {
     setDisplayedUser(searchUser: User): void;
 }
 
-export abstract class PagePresenter<ItemType, ServiceType> extends Presenter<PageView<ItemType>> {
+export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<PageView<ItemType>> {
     private _userService: UserService;
     private _itemService: ServiceType;
     private _lastItem: ItemType | null = null;

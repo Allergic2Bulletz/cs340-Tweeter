@@ -12,8 +12,8 @@ import { Status, User } from "tweeter-shared";
 import { StatusService } from "./model/service/StatusService";
 import { FollowService } from "./model/service/FollowService";
 import UserItem from "./components/userItem/UserItem";
-import StoryItemPresenter from "./presenter/statusItem/StoryItemPresenter";
-import FeedItemPresenter from "./presenter/statusItem/FeedItemPresenter";
+import StoryPresenter from "./presenter/statusItem/StoryPresenter";
+import FeedPresenter from "./presenter/statusItem/FeedPresenter";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 const App = () => {
@@ -48,7 +48,7 @@ const AuthenticatedRoutes = () => {
                     element={
                         <PageScroller<Status, StatusService>
                             key={`Feed-${displayedUser!.alias}`}
-                            presenterFactory={(observer) => new FeedItemPresenter(observer)}
+                            presenterFactory={(observer) => new FeedPresenter(observer)}
                             contentFactory={(item) => buildStatusItem(item, "/feed")}
                         />
                     }
@@ -58,7 +58,7 @@ const AuthenticatedRoutes = () => {
                     element={
                         <PageScroller<Status, StatusService>
                             key={`Story-${displayedUser!.alias}`}
-                            presenterFactory={(observer) => new StoryItemPresenter(observer)}
+                            presenterFactory={(observer) => new StoryPresenter(observer)}
                             contentFactory={(item) => buildStatusItem(item, "/story")}
                         />
                     }

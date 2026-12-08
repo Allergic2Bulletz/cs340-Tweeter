@@ -1,12 +1,12 @@
 import type { AuthToken, User } from "tweeter-shared";
-import { UserItemPresenter, UserItemView } from "./UserItemPresenter";
+import { PagedUserItemPresenter, UserItemView } from "./PagedUserItemPresenter";
 
-export class FollowerPresenter extends UserItemPresenter {
+export class FollowerPresenter extends PagedUserItemPresenter {
     constructor(view: UserItemView) {
         super(view);
     }
 
-    // TODO - Could this theroetically be moved all the way up to PagePresenter as long as we could define which endpoint to call lol?
+    // TODO - Could this theroetically be moved all the way up to PagedPresenter as long as we could define which endpoint to call lol?
     // "itemService.<endpointFunc>(args)"
     protected getMoreItems(
         authToken: AuthToken,

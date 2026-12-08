@@ -1,8 +1,8 @@
 import { Status } from "tweeter-shared";
 import type { AuthToken } from "tweeter-shared";
-import { StatusItemPresenter, StatusItemView } from "./StatusItemPresenter";
+import { PagedStatusItemPresenter, StatusItemView } from "./PagedStatusItemPresenter";
 
-class FeedItemPresenter extends StatusItemPresenter {
+class FeedPresenter extends PagedStatusItemPresenter {
     public constructor(view: StatusItemView) {
         super(view);
     }
@@ -17,4 +17,4 @@ class FeedItemPresenter extends StatusItemPresenter {
     }
 }
 
-export default FeedItemPresenter;
+export default FeedPresenter;

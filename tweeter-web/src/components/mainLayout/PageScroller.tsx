@@ -1,4 +1,4 @@
-import type { PageView, PagePresenter } from "../../presenter/PagePresenter";
+import type { PageView, PagedPresenter } from "../../presenter/PagedPresenter";
 import { useState, useEffect } from "react";
 import { usePresenter } from "../hooks/PresenterHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
@@ -7,7 +7,7 @@ import { useParams } from "react-router";
 import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
 
 interface Props<ItemType, ServiceType> {
-    presenterFactory: (observer: PageView<ItemType>) => PagePresenter<ItemType, ServiceType>;
+    presenterFactory: (observer: PageView<ItemType>) => PagedPresenter<ItemType, ServiceType>;
     contentFactory: (item: ItemType) => JSX.Element; //
 }
 

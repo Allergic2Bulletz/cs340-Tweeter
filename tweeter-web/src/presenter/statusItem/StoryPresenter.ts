@@ -1,8 +1,8 @@
 import { Status } from "tweeter-shared";
 import type { AuthToken } from "tweeter-shared";
-import { StatusItemPresenter, StatusItemView } from "./StatusItemPresenter";
+import { PagedStatusItemPresenter, StatusItemView } from "./PagedStatusItemPresenter";
 
-class StoryItemPresenter extends StatusItemPresenter {
+class StoryPresenter extends PagedStatusItemPresenter {
     public constructor(view: StatusItemView) {
         super(view);
     }
@@ -16,4 +16,4 @@ class StoryItemPresenter extends StatusItemPresenter {
         return this.itemService.loadMoreStoryItems(authToken, userAlias, pageSize, lastItem);
     }
 }
-export default StoryItemPresenter;
+export default StoryPresenter;
