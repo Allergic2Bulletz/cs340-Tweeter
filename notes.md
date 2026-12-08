@@ -36,20 +36,7 @@ Following a user seems to increase users by the current user count instead of +1
 Presumably we will need to make sure we cannot post as another user.
 Also, we may need to guard against following/unfollowing as another user.
 
-Loading presenterRef generic function? Take an observer, a ref, and fill it with the presenter if it's null. Optional injector from prop
-
 Anything that references FakeData should probably be refactored.
 tweeter-shared/dist/util/FakeData.d.ts helps show where they are all
 
-PostStatus for example of method that needs to move into a service class
-Functionality:
-User info + logout + login functionality
-Status functionality
-Followers functionality
-
-Check the hooks too; at least user navigations
-
 PAGE_SIZE set in multiple locations? CONSTS file import?
-
-register/login presenters? Combined presenter + authService?
-AppNavbar
