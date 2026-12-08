@@ -1,20 +1,21 @@
 {
-  "name": "tweeter",
-  "version": "1.0.0",
-  "workspaces": [
-    "tweeter-shared",
-    "tweeter-web"
-  ],
-  "scripts": { 
-    "build": "npm run build:shared && npm run build:web",
-    "build:shared": "npm run build -w tweeter-shared",
-    "build:web": "npm run build -w tweeter-web",
-    "start": "npm start -w tweeter-web"
-  },
-  "author": "JWilkerson",
-  "license": "ISC",
-  "dependencies": {
-    "rimraf": "^5.0.5",
-    "vite-plugin-dts": "^3.7.3"
-  }
+    "name": "tweeter",
+    "version": "1.0.0",
+    "workspaces": [
+        "tweeter-shared",
+        "tweeter-web"
+    ],
+    "scripts": {
+        "build": "npm run build:shared && npm run build:web",
+        "build:shared": "npm run build -w tweeter-shared",
+        "build:web": "npm run build -w tweeter-web",
+        "start": "npm start -w tweeter-web",
+        "test": "npm test -w tweeter-web"
+    },
+    "author": "JWilkerson",
+    "license": "ISC",
+    "dependencies": {
+        "rimraf": "^5.0.5",
+        "vite-plugin-dts": "^3.7.3"
+    }
 }
