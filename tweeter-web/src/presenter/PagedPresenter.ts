@@ -11,14 +11,16 @@ export interface PagedPresenterView<ItemType> extends View {
 
 export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<PagedPresenterView<ItemType>> {
     private _userService: UserService;
-    private _itemService: ServiceType;
+    private _itemService: ServiceType | null = null;
     private _lastItem: ItemType | null = null;
     private _hasMoreItems: boolean = true;
 
     public constructor(view: PagedPresenterView<ItemType>) {
         super(view);
         this._userService = new UserService();
-        this._itemService = this.createService(); // Can't instantiate generic so use factory
+        // This can only work because the overrides don't rely on subclass fields; because this runs before their own fields are initialized, if an override relied on a subclass field it would get undefined.
+        // Also, this has a gotcha because trying to test the itemService createService, we will have already called and stored a real service
+        // this._itemService = this.createService();
     }
 
     public reset() {
@@ -63,7 +65,10 @@ export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<Pa
     public get userService() {
         return this._userService;
     }
-    protected get itemService() {
+    public get itemService() {
+        if (!this._itemService) {
+            this._itemService = this.createService();
+        }
         return this._itemService;
     }
     // No need for setters for services? Good after instantiation?
