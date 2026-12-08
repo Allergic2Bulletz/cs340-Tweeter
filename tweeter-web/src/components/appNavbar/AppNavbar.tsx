@@ -5,7 +5,7 @@ import { Container, Nav, Navbar } from "react-bootstrap";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Image from "react-bootstrap/Image";
 import { AuthToken } from "tweeter-shared";
-import { AppNavbarPresenter, NavbarView } from "../../presenter/AppNavbarPresenter";
+import { AppNavbarPresenter, AppNavbarPresenterView } from "../../presenter/AppNavbarPresenter";
 import { useRef } from "react";
 import { usePresenter } from "../hooks/PresenterHooks";
 
@@ -22,7 +22,7 @@ const AppNavbar = () => {
     const { authToken, displayedUser } = useUserInfo();
     const navigate = useNavigate();
 
-    const observer: NavbarView = {
+    const observer: AppNavbarPresenterView = {
         ...useMessageView(),
         clearUserInfo: () => clearUserInfo(),
         navigate: (path: string) => navigate(path),
