@@ -6,7 +6,7 @@ export interface NavbarView extends MessageView {
     clearUserInfo: () => void;
     navigate: (path: string) => void;
 }
-export class NavbarPresenter extends Presenter<NavbarView> {
+export class AppNavbarPresenter extends Presenter<NavbarView> {
     private _userService: UserService;
     public get userService(): UserService {
         return this._userService;
@@ -20,14 +20,11 @@ export class NavbarPresenter extends Presenter<NavbarView> {
     public async logOut(authToken: AuthToken) {
         this.view.displayInfoMessage("Logging Out...", 0);
 
-        await this.doFailureReportingOperation(
-            async () => {
-                await this.userService.logout(authToken);
-                this.view.clearLastInfoMessage();
-                this.view.clearUserInfo();
-                this.view.navigate("/login");
-            },
-            "log user out"
-        );
+        await this.doFailureReportingOperation(async () => {
+            await this.userService.logout(authToken);
+            this.view.clearLastInfoMessage();
+            this.view.clearUserInfo();
+            this.view.navigate("/login");
+        }, "log user out");
     }
 }
