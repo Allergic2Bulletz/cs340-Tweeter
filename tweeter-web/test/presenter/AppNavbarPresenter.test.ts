@@ -23,7 +23,7 @@ describe("AppNavbarPresenter", () => {
 
     it("tells the view to display a logging out message", async () => {
         await appNavbarPresenter.logOut(authToken);
-        verify(mockAppNavbarPresenterView.displayInfoMessage("Logging Out...", 0)).once();
+        verify(mockAppNavbarPresenterView.displayInfoMessage(AppNavbarPresenter.LOGGING_OUT_MESSAGE, 0)).once();
     });
 
     it("calls logout on the user service with the correct auth token", async () => {
@@ -38,13 +38,13 @@ describe("AppNavbarPresenter", () => {
         await appNavbarPresenter.logOut(authToken);
         verify(mockAppNavbarPresenterView.clearLastInfoMessage()).once();
         verify(mockAppNavbarPresenterView.clearUserInfo()).once();
-        verify(mockAppNavbarPresenterView.navigate("/login")).once();
+        verify(mockAppNavbarPresenterView.navigate(AppNavbarPresenter.LOGIN_PATH)).once();
         verify(mockAppNavbarPresenterView.displayErrorMessage(anything())).never();
     });
 
     it("tells the view to display an error message and does not tell it to clear the info message, clear the user info or navigate to the login page when logout fails", async () => {
         const errorMessage = "An error occurred";
-        const description = "log user out";
+        const description = AppNavbarPresenter.LOG_OUT_DESCRIPTION;
         when(mockUserService.logout(anything())).thenReject(new Error(errorMessage)); // thenReject is async thenThrow
 
         await appNavbarPresenter.logOut(authToken);
@@ -53,7 +53,7 @@ describe("AppNavbarPresenter", () => {
         verify(mockAppNavbarPresenterView.displayErrorMessage(`Failed to ${description} because of exception: Error: ${errorMessage}`)).once();
         verify(mockAppNavbarPresenterView.clearLastInfoMessage()).never();
         verify(mockAppNavbarPresenterView.clearUserInfo()).never();
-        verify(mockAppNavbarPresenterView.navigate("/login")).never();
+        verify(mockAppNavbarPresenterView.navigate(AppNavbarPresenter.LOGIN_PATH)).never();
     })
 });
 
