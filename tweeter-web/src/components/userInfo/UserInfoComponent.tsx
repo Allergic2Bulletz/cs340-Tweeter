@@ -1,10 +1,11 @@
 import "./UserInfoComponent.css";
 import { useUserInfo, useUserInfoActions } from "./UserInfoHooks";
 import { useEffect, useRef, useState } from "react";
-import { useMessageActions, useMessageView } from "../toaster/MessageHooks";
+import { useMessageView } from "../toaster/MessageHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { User } from "tweeter-shared";
 import { UserInfoPresenter, UserInfoView } from "../../presenter/UserInfoPresenter";
+import { usePresenter } from "../hooks/PresenterHooks";
 
 const UserInfo = () => {
     const [isFollower, setIsFollower] = useState(false);
@@ -27,35 +28,32 @@ const UserInfo = () => {
         navigate: (url: string) => navigate(url),
     };
 
-    const presenterRef = useRef<UserInfoPresenter | null>(null);
-    if (!presenterRef.current) {
-        presenterRef.current = new UserInfoPresenter(observer);
-    }
+    const presenter = usePresenter(() => new UserInfoPresenter(observer))
 
     useEffect(() => {
         if (!displayedUser && currentUser) {
             setDisplayedUser(currentUser);
         }
         if (authToken && currentUser && displayedUser) {
-            presenterRef.current!.loadIsFollowerStatus(authToken, currentUser, displayedUser);
-            presenterRef.current!.loadFolloweeCount(authToken, displayedUser);
-            presenterRef.current!.loadFollowerCount(authToken, displayedUser);
+            presenter.loadIsFollowerStatus(authToken, currentUser, displayedUser);
+            presenter.loadFolloweeCount(authToken, displayedUser);
+            presenter.loadFollowerCount(authToken, displayedUser);
         }
     }, [displayedUser]);
 
     const switchToLoggedInUser = (event: React.MouseEvent): void => {
         event.preventDefault();
-        presenterRef.current!.switchToLoggedInUser(currentUser!, location.pathname);
+        presenter.switchToLoggedInUser(currentUser!, location.pathname);
     };
 
     const followDisplayedUser = async (event: React.MouseEvent): Promise<void> => {
         event.preventDefault();
-        await presenterRef.current!.followDisplayedUser(authToken!, displayedUser!);
+        await presenter.followDisplayedUser(authToken!, displayedUser!);
     };
 
     const unfollowDisplayedUser = async (event: React.MouseEvent): Promise<void> => {
         event.preventDefault();
-        await presenterRef.current!.unfollowDisplayedUser(authToken!, displayedUser!);
+        await presenter.unfollowDisplayedUser(authToken!, displayedUser!);
     };
 
     return (
