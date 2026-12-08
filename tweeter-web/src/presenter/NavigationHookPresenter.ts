@@ -37,7 +37,7 @@ export class UserNavigationPresenter extends Presenter<UserNavigationView> {
         return value.substring(index);
     }
 
-    protected get userService(): UserService {
+    public get userService(): UserService {
         return this._userService;
     }
 }

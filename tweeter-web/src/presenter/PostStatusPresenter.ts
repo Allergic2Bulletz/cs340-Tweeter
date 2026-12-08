@@ -46,7 +46,7 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
         return !post.trim() || !authToken || !currentUser || isLoading;
     }
 
-    protected get statusService(): StatusService {
+    public get statusService(): StatusService {
         return this._statusService;
     }
 }

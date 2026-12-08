@@ -14,7 +14,7 @@ export class AuthPresenter<V extends AuthView> extends Presenter<V> {
         this._userService = new UserService();
     }
 
-    protected get userService(): UserService {
+    public get userService(): UserService {
         return this._userService;
     }
 

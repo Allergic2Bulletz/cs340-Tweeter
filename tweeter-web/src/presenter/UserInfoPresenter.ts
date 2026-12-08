@@ -19,7 +19,7 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
         this._followService = new FollowService();
     }
 
-    protected get followService(): FollowService {
+    public get followService(): FollowService {
         return this._followService;
     }
 

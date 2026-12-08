@@ -60,7 +60,7 @@ export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<Pa
 
     protected abstract createService(): ServiceType;
 
-    protected get userService() {
+    public get userService() {
         return this._userService;
     }
     protected get itemService() {
