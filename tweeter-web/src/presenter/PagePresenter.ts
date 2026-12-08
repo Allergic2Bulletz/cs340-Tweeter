@@ -39,15 +39,11 @@ export abstract class PagePresenter<ItemType, ServiceType> extends Presenter<Pag
         );
     }
 
-    public async getUser(authToken: AuthToken, alias: string): Promise<User | null> {
-        return this.userService.getUser(authToken, alias);
-    }
-
     public async updateDisplayedUser(
         authToken: AuthToken,
         newDisplayUser: string
     ) {
-        this.doFailureReportingOperation(async () => {
+        await this.doFailureReportingOperation(async () => {
             const searchUser = await this.userService.getUser(authToken, newDisplayUser);
             if (searchUser) this.view.setDisplayedUser(searchUser);
         }, `update displayed user`);
