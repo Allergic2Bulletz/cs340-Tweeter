@@ -1,7 +1,7 @@
 import "./UserInfoComponent.css";
 import { useUserInfo, useUserInfoActions } from "./UserInfoHooks";
 import { useEffect, useRef, useState } from "react";
-import { useMessageActions } from "../toaster/MessageHooks";
+import { useMessageActions, useMessageView } from "../toaster/MessageHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { User } from "tweeter-shared";
 import { UserInfoPresenter, UserInfoView } from "../../presenter/UserInfoPresenter";
@@ -12,8 +12,6 @@ const UserInfo = () => {
     const [followerCount, setFollowerCount] = useState(-1);
     const [isLoading, setIsLoading] = useState(false);
 
-    const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
-
     const { currentUser, authToken, displayedUser } = useUserInfo();
     const { setDisplayedUser } = useUserInfoActions();
     const navigate = useNavigate();
@@ -23,23 +21,13 @@ const UserInfo = () => {
     const lastMessageId = useRef<string | null>(null);
 
     const observer: UserInfoView = {
+        ...useMessageView(),
         setIsFollower: (isFollower: boolean) => setIsFollower(isFollower),
         setFolloweeCount: (count: number) => setFolloweeCount(count),
         setFollowerCount: (count: number) => setFollowerCount(count),
         setIsLoading: (isLoading: boolean) => setIsLoading(isLoading),
         setDisplayedUser: (user: User) => setDisplayedUser(user),
         navigate: (url: string) => navigate(url),
-        displayInfoMessage: (message: string, duration: number): void => {
-            lastMessageId.current = displayInfoMessage(message, duration);
-        },
-        deleteLastMessage: (): void => {
-            if (!lastMessageId.current) return;
-            deleteMessage(lastMessageId.current);
-            lastMessageId.current = null;
-        },
-        displayErrorMessage: (message: string): void => {
-            displayErrorMessage(message);
-        },
     };
 
     const presenterRef = useRef<UserInfoPresenter | null>(null);

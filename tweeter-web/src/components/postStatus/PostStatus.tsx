@@ -1,15 +1,13 @@
 import "./PostStatus.css";
 import { useState, useRef } from "react";
 import { useUserInfo } from "../userInfo/UserInfoHooks";
-import { AuthToken, Status } from "tweeter-shared";
-import { useMessageActions } from "../toaster/MessageHooks";
+import { useMessageView } from "../toaster/MessageHooks";
 import { PostStatusView, PostStatusPresenter } from "../../presenter/PostStatusPresenter";
 
 interface Props {
     presenter?: PostStatusPresenter;
 }
 const PostStatus = (props: Props) => {
-    const { displayInfoMessage, displayErrorMessage, deleteMessage } = useMessageActions();
 
     const { currentUser, authToken } = useUserInfo();
     const [post, setPost] = useState("");
@@ -18,17 +16,9 @@ const PostStatus = (props: Props) => {
     // keeps track of the toast ID for the posting status message
     const postingStatusToastId = useRef<string | null>(null);
     const observer: PostStatusView = {
+        ...useMessageView(),
         setIsLoading: setIsLoading,
         setPost: setPost,
-        displayErrorMessage: displayErrorMessage,
-        deleteLastMessage: () => {
-            if (!postingStatusToastId.current) return;
-            deleteMessage(postingStatusToastId.current);
-            postingStatusToastId.current = null;
-        },
-        displayInfoMessage: (message: string, duration: number) => {
-            postingStatusToastId.current = displayInfoMessage(message, duration);
-        },
     };
 
     const presenterRef = useRef<PostStatusPresenter | null>(null);

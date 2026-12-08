@@ -17,19 +17,14 @@ const navBarLinks = [
 
 const AppNavbar = () => {
     const location = useLocation();
-    const { displayManagedInfoMessage, displayErrorMessage, deleteLastMessage } = useMessageView();
     const { clearUserInfo } = useUserInfoActions();
     const { authToken, displayedUser } = useUserInfo();
     const navigate = useNavigate();
 
     const observer: NavbarView = {
+        ...useMessageView(),
         clearUserInfo: () => clearUserInfo(),
         navigate: (path: string) => navigate(path),
-        displayInfoMessage: (message: string, duration: number): void => {
-            displayManagedInfoMessage(message, duration);
-        },
-        deleteLastMessage,
-        displayErrorMessage,
     };
 
     const presenterRef = useRef<NavbarPresenter | null>(null);
