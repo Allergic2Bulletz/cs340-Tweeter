@@ -48,8 +48,8 @@ const AuthenticatedRoutes = () => {
                     element={
                         <ItemScroller<Status, StatusService>
                             key={`Feed-${displayedUser!.alias}`}
-                            presenterFactory={(observer) => new FeedPresenter(observer)}
-                            contentFactory={(item) => buildStatusItem(item, "/feed")}
+                            presenterGenerator={(observer) => new FeedPresenter(observer)}
+                            itemComponentGenerator={(item) => buildStatusItem(item, "/feed")}
                         />
                     }
                 />
@@ -58,8 +58,8 @@ const AuthenticatedRoutes = () => {
                     element={
                         <ItemScroller<Status, StatusService>
                             key={`Story-${displayedUser!.alias}`}
-                            presenterFactory={(observer) => new StoryPresenter(observer)}
-                            contentFactory={(item) => buildStatusItem(item, "/story")}
+                            presenterGenerator={(observer) => new StoryPresenter(observer)}
+                            itemComponentGenerator={(item) => buildStatusItem(item, "/story")}
                         />
                     }
                 />
@@ -68,8 +68,8 @@ const AuthenticatedRoutes = () => {
                     element={
                         <ItemScroller<User, FollowService>
                             key={`Followees-${displayedUser!.alias}`}
-                            presenterFactory={(observer) => new FolloweePresenter(observer)}
-                            contentFactory={(item) => buildUserItem(item, "/followees")}
+                            presenterGenerator={(observer) => new FolloweePresenter(observer)}
+                            itemComponentGenerator={(item) => buildUserItem(item, "/followees")}
                         />
                     }
                 />
@@ -78,8 +78,8 @@ const AuthenticatedRoutes = () => {
                     element={
                         <ItemScroller<User, FollowService>
                             key={`Followers-${displayedUser!.alias}`}
-                            presenterFactory={(observer) => new FollowerPresenter(observer)}
-                            contentFactory={(item) => buildUserItem(item, "/followers")}
+                            presenterGenerator={(observer) => new FollowerPresenter(observer)}
+                            itemComponentGenerator={(item) => buildUserItem(item, "/followers")}
                         />
                     }
                 />

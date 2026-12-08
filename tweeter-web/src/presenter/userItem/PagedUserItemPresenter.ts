@@ -8,7 +8,7 @@ export abstract class PagedUserItemPresenter extends PagedPresenter<User, Follow
         super(view);
     }
 
-    protected serviceFactory(): FollowService {
+    protected createService(): FollowService {
         return new FollowService();
     }
 }

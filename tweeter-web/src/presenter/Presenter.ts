@@ -3,7 +3,7 @@ export interface View {
 }
 export interface MessageView extends View {
     displayInfoMessage: (message: string, duration: number) => void;
-    deleteLastMessage: () => void;
+    clearLastInfoMessage: () => void;
 }
 
 export abstract class Presenter<V extends View> {

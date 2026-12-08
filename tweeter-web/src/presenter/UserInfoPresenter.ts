@@ -89,7 +89,7 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
             this.view.setFollowerCount(followerCount);
             this.view.setFolloweeCount(followeeCount);
         }, description, () => {
-            this.view.deleteLastMessage();
+            this.view.clearLastInfoMessage();
             this.view.setIsLoading(false);
         });
     }

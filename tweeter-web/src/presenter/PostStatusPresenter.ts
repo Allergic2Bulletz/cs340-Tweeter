@@ -25,7 +25,7 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
             try {
                 await this.statusService.postStatus(authToken!, status);
             } finally {
-                this.view.deleteLastMessage(); // This is a NESTED finally, so it executes after try and the catch, but before the outer finally
+                this.view.clearLastInfoMessage(); // This is a NESTED finally, so it executes after try and the catch, but before the outer finally
             }
             this.view.setPost("");
             this.view.displayInfoMessage(POST_MESSAGE_SUCCESS, 2000);

@@ -23,7 +23,7 @@ export class NavbarPresenter extends Presenter<NavbarView> {
         await this.doFailureReportingOperation(
             async () => {
                 await this.userService.logout(authToken);
-                this.view.deleteLastMessage();
+                this.view.clearLastInfoMessage();
                 this.view.clearUserInfo();
                 this.view.navigate("/login");
             },

@@ -7,8 +7,8 @@ import { useParams } from "react-router";
 import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
 
 interface Props<ItemType, ServiceType> {
-    presenterFactory: (observer: PagedPresenterView<ItemType>) => PagedPresenter<ItemType, ServiceType>;
-    contentFactory: (item: ItemType) => JSX.Element; //
+    presenterGenerator: (observer: PagedPresenterView<ItemType>) => PagedPresenter<ItemType, ServiceType>;
+    itemComponentGenerator: (item: ItemType) => JSX.Element; //
 }
 
 const ItemScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>) => {
@@ -25,7 +25,7 @@ const ItemScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
         setDisplayedUser: setDisplayedUser,
     };
 
-    const presenter = usePresenter(() => props.presenterFactory(observer));
+    const presenter = usePresenter(() => props.presenterGenerator(observer));
 
     // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
     useEffect(() => {
@@ -62,7 +62,7 @@ const ItemScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
             >
                 {items.map((item, index) => (
                     <div key={index} className="row mb-3 mx-0 px-0 border rounded bg-white">
-                        {props.contentFactory(item)}
+                        {props.itemComponentGenerator(item)}
                     </div>
                 ))}
             </InfiniteScroll>

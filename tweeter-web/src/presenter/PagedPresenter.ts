@@ -18,7 +18,7 @@ export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<Pa
     public constructor(view: PagedPresenterView<ItemType>) {
         super(view);
         this._userService = new UserService();
-        this._itemService = this.serviceFactory(); // Can't instantiate generic so use factory
+        this._itemService = this.createService(); // Can't instantiate generic so use factory
     }
 
     public reset() {
@@ -58,7 +58,7 @@ export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<Pa
 
     protected abstract getItemDescription(): string;
 
-    protected abstract serviceFactory(): ServiceType;
+    protected abstract createService(): ServiceType;
 
     protected get userService() {
         return this._userService;

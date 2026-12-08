@@ -37,7 +37,7 @@ export const useMessageView = (): MessageView => {
         lastMessageIdRef.current = displayInfoMessage(message, duration, bootstrapClasses);
     },
         displayErrorMessage,
-        deleteLastMessage: () => {
+        clearLastInfoMessage: () => {
             if (lastMessageIdRef.current) deleteMessage(lastMessageIdRef.current);
             lastMessageIdRef.current = null;
     }

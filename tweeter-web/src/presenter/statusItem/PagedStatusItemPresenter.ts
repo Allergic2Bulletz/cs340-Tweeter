@@ -11,7 +11,7 @@ export abstract class PagedStatusItemPresenter extends PagedPresenter<Status, St
     protected getItemDescription(): string {
         return "status";
     }
-    protected serviceFactory(): StatusService {
+    protected createService(): StatusService {
         return new StatusService();
     }
 }
