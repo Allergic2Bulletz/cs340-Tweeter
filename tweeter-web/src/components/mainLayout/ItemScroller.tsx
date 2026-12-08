@@ -11,7 +11,7 @@ interface Props<ItemType, ServiceType> {
     contentFactory: (item: ItemType) => JSX.Element; //
 }
 
-const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>) => {
+const ItemScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>) => {
     const { displayErrorMessage } = useMessageActions();
     const [items, setItems] = useState<ItemType[]>([]);
 
@@ -70,4 +70,4 @@ const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
     );
 };
 
-export default PageScroller;
+export default ItemScroller;

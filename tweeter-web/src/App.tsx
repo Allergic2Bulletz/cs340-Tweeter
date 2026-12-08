@@ -1,6 +1,6 @@
 import "./App.css";
 import { useUserInfo } from "./components/userInfo/UserInfoHooks";
-import PageScroller from "./components/mainLayout/PageScroller";
+import ItemScroller from "./components/mainLayout/ItemScroller";
 import Login from "./components/authentication/login/Login";
 import Register from "./components/authentication/register/Register";
 import MainLayout from "./components/mainLayout/MainLayout";
@@ -46,7 +46,7 @@ const AuthenticatedRoutes = () => {
                 <Route
                     path="feed/:displayedUser"
                     element={
-                        <PageScroller<Status, StatusService>
+                        <ItemScroller<Status, StatusService>
                             key={`Feed-${displayedUser!.alias}`}
                             presenterFactory={(observer) => new FeedPresenter(observer)}
                             contentFactory={(item) => buildStatusItem(item, "/feed")}
@@ -56,7 +56,7 @@ const AuthenticatedRoutes = () => {
                 <Route
                     path="story/:displayedUser"
                     element={
-                        <PageScroller<Status, StatusService>
+                        <ItemScroller<Status, StatusService>
                             key={`Story-${displayedUser!.alias}`}
                             presenterFactory={(observer) => new StoryPresenter(observer)}
                             contentFactory={(item) => buildStatusItem(item, "/story")}
@@ -66,7 +66,7 @@ const AuthenticatedRoutes = () => {
                 <Route
                     path="followees/:displayedUser"
                     element={
-                        <PageScroller<User, FollowService>
+                        <ItemScroller<User, FollowService>
                             key={`Followees-${displayedUser!.alias}`}
                             presenterFactory={(observer) => new FolloweePresenter(observer)}
                             contentFactory={(item) => buildUserItem(item, "/followees")}
@@ -76,7 +76,7 @@ const AuthenticatedRoutes = () => {
                 <Route
                     path="followers/:displayedUser"
                     element={
-                        <PageScroller<User, FollowService>
+                        <ItemScroller<User, FollowService>
                             key={`Followers-${displayedUser!.alias}`}
                             presenterFactory={(observer) => new FollowerPresenter(observer)}
                             contentFactory={(item) => buildUserItem(item, "/followers")}
