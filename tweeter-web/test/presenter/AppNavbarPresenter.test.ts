@@ -48,8 +48,6 @@ describe("AppNavbarPresenter", () => {
         when(mockUserService.logout(anything())).thenReject(new Error(errorMessage)); // thenReject is async thenThrow
 
         await appNavbarPresenter.logOut(authToken);
-        let [errorString] = capture(mockAppNavbarPresenterView.displayErrorMessage).last();
-        console.log(errorString);
         verify(mockAppNavbarPresenterView.displayErrorMessage(`Failed to ${description} because of exception: Error: ${errorMessage}`)).once();
         verify(mockAppNavbarPresenterView.clearLastInfoMessage()).never();
         verify(mockAppNavbarPresenterView.clearUserInfo()).never();
