@@ -1,5 +1,6 @@
 import type { PageView, PagePresenter } from "../../presenter/PagePresenter";
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { usePresenter } from "../hooks/PresenterHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { useParams } from "react-router";
@@ -24,16 +25,13 @@ const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
         setDisplayedUser: setDisplayedUser,
     };
 
-    const presenterRef = useRef<PagePresenter<ItemType, ServiceType> | null>(null);
-    if (!presenterRef.current) {
-        presenterRef.current = props.presenterFactory(observer);
-    }
+    const presenter = usePresenter(() => props.presenterFactory(observer));
 
     // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
     useEffect(() => {
         // Only rendered under AuthenticatedRoutes so we should have an authToken + displayedUser
         if (authToken && displayedUserAliasParam && displayedUserAliasParam != displayedUser!.alias) {
-            presenterRef.current!.updateDisplayedUser(authToken, displayedUserAliasParam);
+            presenter.updateDisplayedUser(authToken, displayedUserAliasParam);
         }
 
     }, [displayedUserAliasParam]);
@@ -46,11 +44,11 @@ const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
 
     const reset = async () => {
         setItems(() => []);
-        presenterRef.current!.reset();
+        presenter.reset();
     };
 
     const loadMoreItems = async () => {
-        presenterRef.current!.loadMoreItems(authToken!, displayedUser!.alias);
+        presenter.loadMoreItems(authToken!, displayedUser!.alias);
     };
 
     return (
@@ -59,7 +57,7 @@ const PageScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
                 className="pr-0 mr-0"
                 dataLength={items.length}
                 next={() => loadMoreItems()}
-                hasMore={presenterRef.current!.hasMoreItems}
+                hasMore={presenter.hasMoreItems}
                 loader={<h4>Loading...</h4>}
             >
                 {items.map((item, index) => (

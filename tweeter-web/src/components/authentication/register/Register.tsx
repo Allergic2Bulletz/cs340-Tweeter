@@ -1,7 +1,8 @@
 import "./Register.css";
 import "bootstrap/dist/css/bootstrap.css";
 import { useUserInfoActions } from "../../userInfo/UserInfoHooks";
-import { ChangeEvent, useRef, useState } from "react";
+import { ChangeEvent, useState } from "react";
+import { usePresenter } from "../../hooks/PresenterHooks";
 import { useNavigate } from "react-router-dom";
 import { RegisterPresenter, RegisterView } from "../../../presenter/authentication/RegisterPresenter";
 import AuthFormWrapper from "../AuthFormWrapper";
@@ -27,7 +28,7 @@ const Register = (props: Props) => {
     const { displayErrorMessage } = useMessageActions();
 
     const checkSubmitButtonStatus = (): boolean => {
-        return presenterRef.current!.checkSubmitButtonStatus(
+        return presenter.checkSubmitButtonStatus(
             firstName,
             lastName,
             alias,
@@ -58,12 +59,7 @@ const Register = (props: Props) => {
         },
     };
 
-    const presenterRef = useRef<RegisterPresenter | null>(null);
-    if (!presenterRef.current && !props.presenter) {
-        presenterRef.current = new RegisterPresenter(observer);
-    } else if (props.presenter) {
-        presenterRef.current = props.presenter;
-    }
+    const presenter = usePresenter(() => new RegisterPresenter(observer), props.presenter);
 
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
@@ -71,7 +67,7 @@ const Register = (props: Props) => {
     };
 
     const handleImageFile = (file: File | undefined) => {
-        presenterRef.current!.handleImageFile(file);
+        presenter.handleImageFile(file);
     };
 
     const registerOnEnter = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -81,7 +77,7 @@ const Register = (props: Props) => {
     };
 
     const doRegister = async () => {
-        await presenterRef.current!.register(
+        await presenter.register(
             firstName,
             lastName,
             alias,

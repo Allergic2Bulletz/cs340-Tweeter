@@ -1,5 +1,5 @@
 import { User } from "tweeter-shared";
-import { useRef } from "react";
+import { usePresenter } from "./PresenterHooks";
 import { useNavigate } from "react-router-dom";
 import { useUserInfoActions, useUserInfo } from "../userInfo/UserInfoHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
@@ -19,14 +19,11 @@ export const useNavigateToUser = (featurePath: string) => {
         setDisplayedUser: (user: User) => setDisplayedUser(user),
         displayErrorMessage: (message: string) => displayErrorMessage(message),
     };
-    const presenterRef = useRef<UserNavigationPresenter | null>(null);
-    if (!presenterRef.current) {
-        presenterRef.current = new UserNavigationPresenter(observer);
-    }
+    const presenter = usePresenter(() => new UserNavigationPresenter(observer));
 
     const navigateToUser = async (event: React.MouseEvent) => {
         event.preventDefault();
-        await presenterRef.current?.navigateToUser(
+        await presenter.navigateToUser(
             event.currentTarget.toString(),
             authToken!,
             displayedUser!,

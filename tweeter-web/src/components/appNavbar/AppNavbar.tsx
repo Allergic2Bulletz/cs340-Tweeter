@@ -7,6 +7,7 @@ import Image from "react-bootstrap/Image";
 import { AuthToken } from "tweeter-shared";
 import { NavbarPresenter, NavbarView } from "../../presenter/NavbarPresenter";
 import { useRef } from "react";
+import { usePresenter } from "../hooks/PresenterHooks";
 
 const navBarLinks = [
     { path: "/feed/", label: "Feed" },
@@ -27,12 +28,9 @@ const AppNavbar = () => {
         navigate: (path: string) => navigate(path),
     };
 
-    const presenterRef = useRef<NavbarPresenter | null>(null);
-    if (!presenterRef.current) {
-        presenterRef.current = new NavbarPresenter(observer);
-    }
+    const presenter = usePresenter(() => new NavbarPresenter(observer));
     const logOut = async () => {
-        presenterRef.current!.logOut(authToken!);
+        presenter.logOut(authToken!);
     };
 
     const linkClassName = (path: string) => (location.pathname.startsWith(path) ? "nav-link active" : "nav-link");

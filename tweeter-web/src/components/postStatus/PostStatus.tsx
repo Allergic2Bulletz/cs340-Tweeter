@@ -3,6 +3,7 @@ import { useState, useRef } from "react";
 import { useUserInfo } from "../userInfo/UserInfoHooks";
 import { useMessageView } from "../toaster/MessageHooks";
 import { PostStatusView, PostStatusPresenter } from "../../presenter/PostStatusPresenter";
+import { usePresenter } from "../hooks/PresenterHooks";
 
 interface Props {
     presenter?: PostStatusPresenter;
@@ -19,16 +20,11 @@ const PostStatus = (props: Props) => {
         setPost: setPost,
     };
 
-    const presenterRef = useRef<PostStatusPresenter | null>(null);
-    if (!presenterRef.current && props.presenter) {
-        presenterRef.current = props.presenter;
-    } else if (!presenterRef.current) {
-        presenterRef.current = new PostStatusPresenter(observer);
-    }
+    const presenter = usePresenter(() => new PostStatusPresenter(observer), props.presenter);
 
     const submitPost = async (event: React.MouseEvent) => {
         event.preventDefault();
-        presenterRef.current!.submitPost(post, currentUser!, authToken!);
+        presenter.submitPost(post, currentUser!, authToken!);
     };
 
     const clearPost = (event: React.MouseEvent) => {
@@ -36,7 +32,7 @@ const PostStatus = (props: Props) => {
         setPost("");
     };
 
-    const submitButtonDisabled = presenterRef.current!.checkButtonStatus(post, currentUser, authToken, isLoading);
+    const submitButtonDisabled = presenter.checkButtonStatus(post, currentUser, authToken, isLoading);
 
     return (
         <form>
