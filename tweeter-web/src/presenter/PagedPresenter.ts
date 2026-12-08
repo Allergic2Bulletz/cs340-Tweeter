@@ -4,18 +4,18 @@ import { UserService } from "../model/service/UserService";
 
 export const PAGE_SIZE = 10;
 
-export interface PageView<ItemType> extends View {
+export interface PagedPresenterView<ItemType> extends View {
     addItems(newItems: ItemType[]): void;
     setDisplayedUser(searchUser: User): void;
 }
 
-export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<PageView<ItemType>> {
+export abstract class PagedPresenter<ItemType, ServiceType> extends Presenter<PagedPresenterView<ItemType>> {
     private _userService: UserService;
     private _itemService: ServiceType;
     private _lastItem: ItemType | null = null;
     private _hasMoreItems: boolean = true;
 
-    public constructor(view: PageView<ItemType>) {
+    public constructor(view: PagedPresenterView<ItemType>) {
         super(view);
         this._userService = new UserService();
         this._itemService = this.serviceFactory(); // Can't instantiate generic so use factory

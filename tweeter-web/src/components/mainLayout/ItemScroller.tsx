@@ -1,4 +1,4 @@
-import type { PageView, PagedPresenter } from "../../presenter/PagedPresenter";
+import type { PagedPresenterView, PagedPresenter } from "../../presenter/PagedPresenter";
 import { useState, useEffect } from "react";
 import { usePresenter } from "../hooks/PresenterHooks";
 import { useMessageActions } from "../toaster/MessageHooks";
@@ -7,7 +7,7 @@ import { useParams } from "react-router";
 import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
 
 interface Props<ItemType, ServiceType> {
-    presenterFactory: (observer: PageView<ItemType>) => PagedPresenter<ItemType, ServiceType>;
+    presenterFactory: (observer: PagedPresenterView<ItemType>) => PagedPresenter<ItemType, ServiceType>;
     contentFactory: (item: ItemType) => JSX.Element; //
 }
 
@@ -19,7 +19,7 @@ const ItemScroller = <ItemType, ServiceType>(props: Props<ItemType, ServiceType>
     const { setDisplayedUser } = useUserInfoActions();
     const { displayedUser: displayedUserAliasParam } = useParams();
 
-    const observer: PageView<ItemType> = {
+    const observer: PagedPresenterView<ItemType> = {
         addItems: (newItems: ItemType[]) => setItems((previousItems) => [...previousItems, ...newItems]),
         displayErrorMessage: displayErrorMessage,
         setDisplayedUser: setDisplayedUser,

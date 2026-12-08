@@ -1,8 +1,8 @@
 import type { AuthToken, User } from "tweeter-shared";
-import { PagedUserItemPresenter, UserItemView } from "./PagedUserItemPresenter";
+import { PagedUserItemPresenter, PagedUserItemPresenterView } from "./PagedUserItemPresenter";
 
 export class FollowerPresenter extends PagedUserItemPresenter {
-    constructor(view: UserItemView) {
+    constructor(view: PagedUserItemPresenterView) {
         super(view);
     }
 
