@@ -17,9 +17,6 @@ const UserInfo = () => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Keep track of the last message ID so we can delete it later.
-    const lastMessageId = useRef<string | null>(null);
-
     const observer: UserInfoView = {
         ...useMessageView(),
         setIsFollower: (isFollower: boolean) => setIsFollower(isFollower),

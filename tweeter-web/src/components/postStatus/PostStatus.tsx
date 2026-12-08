@@ -13,8 +13,6 @@ const PostStatus = (props: Props) => {
     const [post, setPost] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
-    // keeps track of the toast ID for the posting status message
-    const postingStatusToastId = useRef<string | null>(null);
     const observer: PostStatusView = {
         ...useMessageView(),
         setIsLoading: setIsLoading,
