@@ -3,10 +3,8 @@ import type { AuthToken } from "tweeter-shared";
 import { StatusService } from "../../model/service/StatusService";
 import { PagedPresenterView, PagedPresenter } from "../PagedPresenter";
 
-export interface PagedStatusItemPresenterView extends PagedPresenterView<Status> {}
-
 export abstract class PagedStatusItemPresenter extends PagedPresenter<Status, StatusService> {
-    public constructor(view: PagedStatusItemPresenterView) {
+    public constructor(view: PagedPresenterView<Status>) {
         super(view);
     }
 
