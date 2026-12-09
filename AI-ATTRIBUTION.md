@@ -64,3 +64,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 0: install the AWS SDK (DynamoDB, S3) and bcryptjs in the server, and define the five DynamoDB tables (user, authtoken, follow with follow_index, story, feed) plus table-name environment variables in template.yaml within the free-tier capacity budget.
 - Review: TODO
+
+## 2026-12-09: tweeter-server/src/model/dao/DataPage.ts (new file), tweeter-server/src/model/dao/DAOErrors.ts (new file), tweeter-server/src/model/dao/UserDAO.ts (new file), tweeter-server/src/model/dao/AuthTokenDAO.ts (new file), tweeter-server/src/model/dao/FollowDAO.ts (new file), tweeter-server/src/model/dao/StoryDAO.ts (new file), tweeter-server/src/model/dao/FeedDAO.ts (new file), tweeter-server/src/model/dao/ImageDAO.ts (new file), tweeter-server/src/model/dao/DAOFactory.ts (new file)
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4A Phase 1: database-agnostic DAO interfaces (user, auth token, follow, story, feed, S3 image) and an abstract DAOFactory interface for the services to get DAOs from.
+- Review: TODO
