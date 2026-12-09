@@ -39,3 +39,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the get followers endpoint end to end (server service, handler, template entry, ServerFacade method, client service), and move error/validation helpers from the handler layer into the service layer.
 - Review: TODO
+
+## 2026-12-08: tweeter-server/src/model/service/FollowService.ts, tweeter-server/src/lambda/follow/GetFolloweeCountHandler.ts (new file), tweeter-server/src/lambda/follow/GetFollowerCountHandler.ts (new file), tweeter-server/src/lambda/follow/IsFollowerHandler.ts (new file), tweeter-server/src/lambda/follow/FollowHandler.ts (new file), tweeter-server/src/lambda/follow/UnfollowHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/FollowService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add the followee count, follower count, is-follower, follow and unfollow endpoints end to end, and remove FakeData and the fake delays from the client FollowService.
+- Review: TODO
