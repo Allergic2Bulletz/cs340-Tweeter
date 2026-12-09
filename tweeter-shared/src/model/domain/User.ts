@@ -1,3 +1,6 @@
+// AI-assisted: see AI-ATTRIBUTION.md
+import { UserDto } from "../dto/UserDto";
+
 export class User {
   private _firstName: string;
   private _lastName: string;
@@ -77,5 +80,20 @@ export class User {
 
   public toJson(): string {
     return JSON.stringify(this);
+  }
+
+  public toDto(): UserDto {
+    return {
+      firstName: this.firstName,
+      lastName: this.lastName,
+      alias: this.alias,
+      imageUrl: this.imageUrl,
+    };
+  }
+
+  public static fromDto(dto: UserDto | null | undefined): User | null {
+    return dto
+      ? new User(dto.firstName, dto.lastName, dto.alias, dto.imageUrl)
+      : null;
   }
 }

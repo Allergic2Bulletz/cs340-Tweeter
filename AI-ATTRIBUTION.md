@@ -19,3 +19,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add a single npm command that builds the server, refreshes the layer, and runs sam build and sam deploy.
 - Review: Done
+
+## 2026-12-08: tweeter-shared/src/index.ts, tweeter-shared/src/model/domain/User.ts, tweeter-shared/src/model/domain/Status.ts, tweeter-shared/src/model/dto/UserDto.ts (new file), tweeter-shared/src/model/dto/StatusDto.ts (new file), tweeter-shared/src/model/net/request/TweeterRequest.ts (new file), tweeter-shared/src/model/net/request/AuthenticatedRequest.ts (new file), tweeter-shared/src/model/net/request/LoginRequest.ts (new file), tweeter-shared/src/model/net/request/RegisterRequest.ts (new file), tweeter-shared/src/model/net/request/GetUserRequest.ts (new file), tweeter-shared/src/model/net/request/PagedItemRequest.ts (new file), tweeter-shared/src/model/net/request/UserRequest.ts (new file), tweeter-shared/src/model/net/request/IsFollowerRequest.ts (new file), tweeter-shared/src/model/net/request/PostStatusRequest.ts (new file), tweeter-shared/src/model/net/response/TweeterResponse.ts (new file), tweeter-shared/src/model/net/response/AuthResponse.ts (new file), tweeter-shared/src/model/net/response/GetUserResponse.ts (new file), tweeter-shared/src/model/net/response/PagedItemResponse.ts (new file), tweeter-shared/src/model/net/response/CountResponse.ts (new file), tweeter-shared/src/model/net/response/IsFollowerResponse.ts (new file), tweeter-shared/src/model/net/response/FollowCountsResponse.ts (new file)
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add DTO interfaces with toDto/fromDto on User and Status, and request/response interfaces for all 14 Web API endpoints, exported from tweeter-shared.
+- Review: TODO
