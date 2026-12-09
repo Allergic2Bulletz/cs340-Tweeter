@@ -1,5 +1,5 @@
 // AI-assisted: see AI-ATTRIBUTION.md
-import { User } from "tweeter-shared";
+import { Status, User } from "tweeter-shared";
 import type {
     CountResponse,
     FollowCountsResponse,
@@ -7,6 +7,8 @@ import type {
     IsFollowerResponse,
     PagedItemRequest,
     PagedItemResponse,
+    PostStatusRequest,
+    StatusDto,
     TweeterRequest,
     TweeterResponse,
     UserDto,
@@ -53,6 +55,18 @@ export class ServerFacade {
     public async unfollow(request: UserRequest): Promise<[followerCount: number, followeeCount: number]> {
         const response = await this.post<UserRequest, FollowCountsResponse>(request, "/follow/unfollow");
         return [response.followerCount, response.followeeCount];
+    }
+
+    public async getMoreFeedItems(request: PagedItemRequest<StatusDto>): Promise<[Status[], boolean]> {
+        return this.getPage(request, "/status/feed", Status.fromDto, "feed items");
+    }
+
+    public async getMoreStoryItems(request: PagedItemRequest<StatusDto>): Promise<[Status[], boolean]> {
+        return this.getPage(request, "/status/story", Status.fromDto, "story items");
+    }
+
+    public async postStatus(request: PostStatusRequest): Promise<void> {
+        await this.post<PostStatusRequest, TweeterResponse>(request, "/status/post");
     }
 
     // Sends the request and throws if the server reports failure.

@@ -44,3 +44,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the followee count, follower count, is-follower, follow and unfollow endpoints end to end, and remove FakeData and the fake delays from the client FollowService.
 - Review: TODO
+
+## 2026-12-08: tweeter-server/src/model/service/StatusService.ts (new file), tweeter-server/src/lambda/status/GetFeedHandler.ts (new file), tweeter-server/src/lambda/status/GetStoryHandler.ts (new file), tweeter-server/src/lambda/status/PostStatusHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/StatusService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add the feed, story and post status endpoints end to end, and remove FakeData and the fake delay from the client StatusService.
+- Review: TODO
