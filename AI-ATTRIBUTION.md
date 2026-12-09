@@ -23,9 +23,14 @@
 ## 2026-12-08: tweeter-shared/src/index.ts, tweeter-shared/src/model/domain/User.ts, tweeter-shared/src/model/domain/Status.ts, tweeter-shared/src/model/dto/UserDto.ts (new file), tweeter-shared/src/model/dto/StatusDto.ts (new file), tweeter-shared/src/model/net/request/TweeterRequest.ts (new file), tweeter-shared/src/model/net/request/AuthenticatedRequest.ts (new file), tweeter-shared/src/model/net/request/LoginRequest.ts (new file), tweeter-shared/src/model/net/request/RegisterRequest.ts (new file), tweeter-shared/src/model/net/request/GetUserRequest.ts (new file), tweeter-shared/src/model/net/request/PagedItemRequest.ts (new file), tweeter-shared/src/model/net/request/UserRequest.ts (new file), tweeter-shared/src/model/net/request/IsFollowerRequest.ts (new file), tweeter-shared/src/model/net/request/PostStatusRequest.ts (new file), tweeter-shared/src/model/net/response/TweeterResponse.ts (new file), tweeter-shared/src/model/net/response/AuthResponse.ts (new file), tweeter-shared/src/model/net/response/GetUserResponse.ts (new file), tweeter-shared/src/model/net/response/PagedItemResponse.ts (new file), tweeter-shared/src/model/net/response/CountResponse.ts (new file), tweeter-shared/src/model/net/response/IsFollowerResponse.ts (new file), tweeter-shared/src/model/net/response/FollowCountsResponse.ts (new file)
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add DTO interfaces with toDto/fromDto on User and Status, and request/response interfaces for all 14 Web API endpoints, exported from tweeter-shared.
-- Review: TODO
+- Review: DTOs are contracts between front and backend for data types, request/response are the same for networking. Needs to be known by all participants in the contract (client + server)
 
 ## 2026-12-08: tweeter-server/src/lambda/HandlerUtil.ts (new file), tweeter-server/src/model/service/FollowService.ts (new file), tweeter-server/src/lambda/follow/GetFolloweesHandler.ts (new file), tweeter-server/template.yaml, tweeter-server/src/temp.ts (deleted)
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Implement the first server endpoint (get followees) with a server FollowService and Lambda handler, replace the template's sample endpoints with it, and add an Outputs section that prints the API URL.
+- Review: - Review: Client service calls lambda function, which handles the request and queries its service for data on the server.
+
+## 2026-12-08: tweeter-web/src/model/net/ClientCommunicator.ts (new file), tweeter-web/src/model/net/ServerFacade.ts (new file), tweeter-web/src/model/service/FollowService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add the client network layer (ClientCommunicator and ServerFacade, pointed at the deployed API) and switch the client FollowService's loadMoreFollowees from FakeData to the ServerFacade.
 - Review: TODO
