@@ -59,3 +59,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Write the M3 integration tests: ServerFacade register, get followers and follow counts against the deployed API, and StatusService story loading; add isomorphic-fetch as a dev dependency.
 - Review: These are just temp for the FakeData and need to be rewritten later. For now, they work fine. Segments are cool.
+
+## 2026-12-09: tweeter-server/package.json, tweeter-server/package-lock.json, tweeter-server/template.yaml
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4A Phase 0: install the AWS SDK (DynamoDB, S3) and bcryptjs in the server, and define the five DynamoDB tables (user, authtoken, follow with follow_index, story, feed) plus table-name environment variables in template.yaml within the free-tier capacity budget.
+- Review: TODO
