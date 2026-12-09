@@ -1,13 +1,19 @@
 // AI-assisted: see AI-ATTRIBUTION.md
-import { Status, User } from "tweeter-shared";
+import { AuthToken, Status, User } from "tweeter-shared";
 import type {
+    AuthenticatedRequest,
+    AuthResponse,
     CountResponse,
     FollowCountsResponse,
+    GetUserRequest,
+    GetUserResponse,
     IsFollowerRequest,
     IsFollowerResponse,
+    LoginRequest,
     PagedItemRequest,
     PagedItemResponse,
     PostStatusRequest,
+    RegisterRequest,
     StatusDto,
     TweeterRequest,
     TweeterResponse,
@@ -67,6 +73,33 @@ export class ServerFacade {
 
     public async postStatus(request: PostStatusRequest): Promise<void> {
         await this.post<PostStatusRequest, TweeterResponse>(request, "/status/post");
+    }
+
+    public async getUser(request: GetUserRequest): Promise<User | null> {
+        const response = await this.post<GetUserRequest, GetUserResponse>(request, "/user/get");
+        return User.fromDto(response.user);
+    }
+
+    public async login(request: LoginRequest): Promise<[User, AuthToken]> {
+        return this.authenticate(request, "/user/login");
+    }
+
+    public async register(request: RegisterRequest): Promise<[User, AuthToken]> {
+        return this.authenticate(request, "/user/register");
+    }
+
+    public async logout(request: AuthenticatedRequest): Promise<void> {
+        await this.post<AuthenticatedRequest, TweeterResponse>(request, "/user/logout");
+    }
+
+    private async authenticate<REQ extends TweeterRequest>(request: REQ, endpoint: string): Promise<[User, AuthToken]> {
+        const response = await this.post<REQ, AuthResponse>(request, endpoint);
+        const user = User.fromDto(response.user);
+        if (user === null) {
+            throw new Error("The server did not return a user");
+        }
+        // The server sends only the token string; the timestamp records when the client received it.
+        return [user, new AuthToken(response.token, Date.now())];
     }
 
     // Sends the request and throws if the server reports failure.

@@ -49,3 +49,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the feed, story and post status endpoints end to end, and remove FakeData and the fake delay from the client StatusService.
 - Review: TODO
+
+## 2026-12-08: tweeter-server/src/model/service/UserService.ts (new file), tweeter-server/src/lambda/user/GetUserHandler.ts (new file), tweeter-server/src/lambda/user/LoginHandler.ts (new file), tweeter-server/src/lambda/user/RegisterHandler.ts (new file), tweeter-server/src/lambda/user/LogoutHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/UserService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add the get user, login, register and logout endpoints end to end, removing the last FakeData use from the client.
+- Review: TODO
