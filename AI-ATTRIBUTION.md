@@ -54,3 +54,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the get user, login, register and logout endpoints end to end, removing the last FakeData use from the client.
 - Review: TODO
+
+## 2026-12-08: tweeter-web/test/model/net/ServerFacade.test.ts (new file), tweeter-web/test/model/service/StatusService.test.ts (new file), tweeter-web/package.json, package-lock.json
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Write the M3 integration tests: ServerFacade register, get followers and follow counts against the deployed API, and StatusService story loading; add isomorphic-fetch as a dev dependency.
+- Review: TODO
