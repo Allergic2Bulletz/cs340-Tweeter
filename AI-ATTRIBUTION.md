@@ -14,3 +14,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Make node_modules ignored at any depth (including the Lambda layer copy) and ignore SAM build output; automate copying node_modules into the Lambda layer as part of the server build, and document it in the README.
 - Review: RIP nested gitignores, thank you claude for moving a forward slash to the other side of the word for me.
+
+## 2026-12-08: tweeter-server/package.json, README.md
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add a single npm command that builds the server, refreshes the layer, and runs sam build and sam deploy.
+- Review: Done

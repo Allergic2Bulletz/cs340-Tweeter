@@ -6,7 +6,8 @@
     "build": "npm run compile && npm run update-layer",
     "compile": "npm run clean && tsc",
     "clean": "rimraf dist",
-    "update-layer": "node scripts/update-layer.mjs"
+    "update-layer": "node scripts/update-layer.mjs",
+    "deploy": "npm run build && sam build && sam deploy"
   },
   "keywords": [],
   "author": "",

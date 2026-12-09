@@ -25,7 +25,7 @@ Rebuild either module of the project (tweeter-shared or tweeter-web) by running 
 
 ## Building and Deploying tweeter-server
 
-Run these from the `tweeter-server` folder:
+Run `npm run deploy` from the `tweeter-server` folder (type "y" when SAM asks you to confirm the changes). It runs these steps in order and stops if one fails:
 
 1. `npm run build` compiles the server to `dist/`. It also refreshes the Lambda layer by copying `node_modules` into `layer/nodejs/node_modules`.
 1. `sam build`
