@@ -24,3 +24,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add DTO interfaces with toDto/fromDto on User and Status, and request/response interfaces for all 14 Web API endpoints, exported from tweeter-shared.
 - Review: TODO
+
+## 2026-12-08: tweeter-server/src/lambda/HandlerUtil.ts (new file), tweeter-server/src/model/service/FollowService.ts (new file), tweeter-server/src/lambda/follow/GetFolloweesHandler.ts (new file), tweeter-server/template.yaml, tweeter-server/src/temp.ts (deleted)
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Implement the first server endpoint (get followees) with a server FollowService and Lambda handler, replace the template's sample endpoints with it, and add an Outputs section that prints the API URL.
+- Review: TODO
