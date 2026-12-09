@@ -1,26 +1,28 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import { FakeData, User, UserDto } from "tweeter-shared";
-import { badRequest } from "../../lambda/HandlerUtil";
+import { validatePageRequest } from "./ServiceErrors";
 
 export class FollowService {
+  public async loadMoreFollowers(
+    token: string,
+    userAlias: string,
+    pageSize: number,
+    lastItem: UserDto | null,
+  ): Promise<[UserDto[], boolean]> {
+    validatePageRequest(token, userAlias, pageSize);
+    // TODO: Replace with the result of calling the database
+    return this.getFakeUserPage(lastItem, pageSize, userAlias);
+  }
+
   public async loadMoreFollowees(
     token: string,
     userAlias: string,
     pageSize: number,
     lastItem: UserDto | null,
   ): Promise<[UserDto[], boolean]> {
-    this.validatePageRequest(userAlias, pageSize);
+    validatePageRequest(token, userAlias, pageSize);
     // TODO: Replace with the result of calling the database
     return this.getFakeUserPage(lastItem, pageSize, userAlias);
-  }
-
-  private validatePageRequest(userAlias: string, pageSize: number): void {
-    if (!userAlias) {
-      throw badRequest("userAlias is required");
-    }
-    if (!pageSize || pageSize <= 0) {
-      throw badRequest("pageSize must be a positive number");
-    }
   }
 
   private async getFakeUserPage(

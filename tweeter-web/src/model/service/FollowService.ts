@@ -12,8 +12,12 @@ export class FollowService {
         pageSize: number,
         lastFollower: User | null,
     ): Promise<[User[], boolean]> {
-        // TODO: Replace with the result of calling server
-        return FakeData.instance.getPageOfUsers(lastFollower, pageSize, userAlias);
+        return this.serverFacade.getMoreFollowers({
+            token: authToken.token,
+            userAlias,
+            pageSize,
+            lastItem: lastFollower?.toDto() ?? null,
+        });
     }
 
     public async loadMoreFollowees(

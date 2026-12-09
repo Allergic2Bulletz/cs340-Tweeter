@@ -34,3 +34,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the client network layer (ClientCommunicator and ServerFacade, pointed at the deployed API) and switch the client FollowService's loadMoreFollowees from FakeData to the ServerFacade.
 - Review: TODO
+
+## 2026-12-08: tweeter-server/src/model/service/ServiceErrors.ts (new file), tweeter-server/src/lambda/HandlerUtil.ts, tweeter-server/src/model/service/FollowService.ts, tweeter-server/src/lambda/follow/GetFollowersHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/FollowService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add the get followers endpoint end to end (server service, handler, template entry, ServerFacade method, client service), and move error/validation helpers from the handler layer into the service layer.
+- Review: TODO

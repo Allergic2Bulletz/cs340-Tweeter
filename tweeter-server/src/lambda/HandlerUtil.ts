@@ -18,7 +18,3 @@ export async function runHandler<T>(operation: () => Promise<T>): Promise<T> {
     throw new Error(`[internal-server-error] ${message}`);
   }
 }
-
-export function badRequest(message: string): Error {
-  return new Error(`[bad-request] ${message}`);
-}

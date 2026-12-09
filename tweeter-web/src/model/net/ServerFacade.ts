@@ -15,6 +15,10 @@ export class ServerFacade {
         return this.getPage(request, "/followee/list", User.fromDto, "followees");
     }
 
+    public async getMoreFollowers(request: PagedItemRequest<UserDto>): Promise<[User[], boolean]> {
+        return this.getPage(request, "/follower/list", User.fromDto, "followers");
+    }
+
     private async getPage<DTO, ITEM>(
         request: PagedItemRequest<DTO>,
         endpoint: string,
