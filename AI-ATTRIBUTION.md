@@ -33,29 +33,29 @@
 ## 2026-12-08: tweeter-web/src/model/net/ClientCommunicator.ts (new file), tweeter-web/src/model/net/ServerFacade.ts (new file), tweeter-web/src/model/service/FollowService.ts
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the client network layer (ClientCommunicator and ServerFacade, pointed at the deployed API) and switch the client FollowService's loadMoreFollowees from FakeData to the ServerFacade.
-- Review: TODO
+- Review: Service converts to DTO and requests data/service from ServerFacade, which pairs arguments with the API endpoint to hit. ClientCommunicator takes that and parses it all into a request, gets the response, sends it back up the chain. DTOs are converted back by the Facade before being handed to the client service.
 
 ## 2026-12-08: tweeter-server/src/model/service/ServiceErrors.ts (new file), tweeter-server/src/lambda/HandlerUtil.ts, tweeter-server/src/model/service/FollowService.ts, tweeter-server/src/lambda/follow/GetFollowersHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/FollowService.ts
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the get followers endpoint end to end (server service, handler, template entry, ServerFacade method, client service), and move error/validation helpers from the handler layer into the service layer.
-- Review: TODO
+- Review: Done
 
 ## 2026-12-08: tweeter-server/src/model/service/FollowService.ts, tweeter-server/src/lambda/follow/GetFolloweeCountHandler.ts (new file), tweeter-server/src/lambda/follow/GetFollowerCountHandler.ts (new file), tweeter-server/src/lambda/follow/IsFollowerHandler.ts (new file), tweeter-server/src/lambda/follow/FollowHandler.ts (new file), tweeter-server/src/lambda/follow/UnfollowHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/FollowService.ts
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the followee count, follower count, is-follower, follow and unfollow endpoints end to end, and remove FakeData and the fake delays from the client FollowService.
-- Review: TODO
+- Review: Done
 
 ## 2026-12-08: tweeter-server/src/model/service/StatusService.ts (new file), tweeter-server/src/lambda/status/GetFeedHandler.ts (new file), tweeter-server/src/lambda/status/GetStoryHandler.ts (new file), tweeter-server/src/lambda/status/PostStatusHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/StatusService.ts
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the feed, story and post status endpoints end to end, and remove FakeData and the fake delay from the client StatusService.
-- Review: TODO
+- Review: Done
 
 ## 2026-12-08: tweeter-server/src/model/service/UserService.ts (new file), tweeter-server/src/lambda/user/GetUserHandler.ts (new file), tweeter-server/src/lambda/user/LoginHandler.ts (new file), tweeter-server/src/lambda/user/RegisterHandler.ts (new file), tweeter-server/src/lambda/user/LogoutHandler.ts (new file), tweeter-server/template.yaml, tweeter-web/src/model/net/ServerFacade.ts, tweeter-web/src/model/service/UserService.ts
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add the get user, login, register and logout endpoints end to end, removing the last FakeData use from the client.
-- Review: TODO
+- Review: Done; hash + salts for passwords come later. Per spec; do not hash on client!
 
 ## 2026-12-08: tweeter-web/test/model/net/ServerFacade.test.ts (new file), tweeter-web/test/model/service/StatusService.test.ts (new file), tweeter-web/package.json, package-lock.json
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Write the M3 integration tests: ServerFacade register, get followers and follow counts against the deployed API, and StatusService story loading; add isomorphic-fetch as a dev dependency.
-- Review: TODO
+- Review: These are just temp for the FakeData and need to be rewritten later. For now, they work fine. Segments are cool.
