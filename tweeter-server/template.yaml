@@ -581,21 +581,45 @@ Resources:
 
 
   #
-  # SQS Queue Lambda Functions  (This will become relevant in Milestone 4. For M3, leave this section commented out.)
+  # SQS Queue Lambda Functions
+  #
+  # Runaway-loop stop (M4 FAQ): set Enabled: false on a trigger and deploy (or
+  # disable it in the console), wait out the visibility timeout, then purge the queues.
   #
 
-  #   MyQueueFunction:
-  #     Type: AWS::Serverless::Function
-  #     Properties:
-  #       FunctionName: MyQueueFunction
-  #       Handler: <PATH TO LAMBDA HANDLER>
-  #       Policies: *commonPolicies
-  #       Events:
-  #         SQSTrigger:
-  #           Type: SQS
-  #           Properties:
-  #             Queue: !GetAtt MyQueue.Arn
-  #             Enabled: true
+  postUpdateFeedMessagesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: postUpdateFeedMessagesFunction
+      Handler: lambda/queue/PostUpdateFeedMessagesHandler.handler
+      MemorySize: 512
+      Policies: *commonPolicies
+      Events:
+        SQSTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt postStatusQueue.Arn
+            BatchSize: 1
+            Enabled: true
+
+  updateFeedsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: updateFeedsFunction
+      Handler: lambda/queue/UpdateFeedsHandler.handler
+      MemorySize: 512
+      Policies: *commonPolicies
+      Events:
+        SQSTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt updateFeedQueue.Arn
+            # Throughput knobs (with FOLLOWERS_PER_JOB in FollowService): messages
+            # per invocation, and how many invocations run at once (minimum 2).
+            BatchSize: 1
+            ScalingConfig:
+              MaximumConcurrency: 2
+            Enabled: true
 
 
   #

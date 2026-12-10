@@ -1,22 +1,30 @@
 // AI-assisted: see AI-ATTRIBUTION.md
-import { UserDto } from "tweeter-shared";
+import { StatusDto, UserDto } from "tweeter-shared";
 import { DAOFactory } from "../dao/DAOFactory";
 import { DataPage } from "../dao/DataPage";
 import { FollowDAO } from "../dao/FollowDAO";
+import { StatusQueueDAO } from "../dao/StatusQueueDAO";
 import { UserDAO, UserRecord } from "../dao/UserDAO";
 import { AuthorizationService } from "./AuthorizationService";
 import { badRequest, requireValue, validatePageRequest } from "./ServiceErrors";
 
 type FollowCounts = [followerCount: number, followeeCount: number];
 
+// Followers per update-feed message (one job). Tuning knob for M4B throughput.
+const FOLLOWERS_PER_JOB = 100;
+// Followers read per query while splitting them into jobs: 10 jobs, one SQS batch.
+const FOLLOWER_READ_PAGE_SIZE = FOLLOWERS_PER_JOB * 10;
+
 export class FollowService {
   private readonly followDAO: FollowDAO;
   private readonly userDAO: UserDAO;
+  private readonly statusQueueDAO: StatusQueueDAO;
   private readonly authorizationService: AuthorizationService;
 
   public constructor(daoFactory: DAOFactory) {
     this.followDAO = daoFactory.createFollowDAO();
     this.userDAO = daoFactory.createUserDAO();
+    this.statusQueueDAO = daoFactory.createStatusQueueDAO();
     this.authorizationService = new AuthorizationService(daoFactory);
   }
 
@@ -81,6 +89,26 @@ export class FollowService {
 
   // Shared by follow and unfollow: writes the change, and only adjusts both
   // users' counts if something actually changed (following twice counts once).
+  // Runs from the post-status queue (no auth token: the post was already checked).
+  // Splits the author's current followers into jobs and queues one
+  // update-feed message per job.
+  public async queueFeedUpdates(status: StatusDto): Promise<void> {
+    let lastFollower: string | null = null;
+    let hasMore = true;
+    while (hasMore) {
+      const [followers, more]: DataPage<string> = await this.followDAO.getFollowerAliases(
+        status.user.alias,
+        FOLLOWER_READ_PAGE_SIZE,
+        lastFollower,
+      );
+      if (followers.length > 0) {
+        await this.statusQueueDAO.sendUpdateFeedMessages(status, splitIntoJobs(followers));
+        lastFollower = followers[followers.length - 1];
+      }
+      hasMore = more && followers.length > 0;
+    }
+  }
+
   private async changeFollow(
     token: string,
     target: UserDto,
@@ -129,4 +157,12 @@ export class FollowService {
     }
     return record;
   }
+}
+
+function splitIntoJobs(aliases: string[]): string[][] {
+  const jobs: string[][] = [];
+  for (let start = 0; start < aliases.length; start += FOLLOWERS_PER_JOB) {
+    jobs.push(aliases.slice(start, start + FOLLOWERS_PER_JOB));
+  }
+  return jobs;
 }

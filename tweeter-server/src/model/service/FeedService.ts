@@ -27,4 +27,10 @@ export class FeedService {
     await this.authorizationService.authenticate(token);
     return this.feedDAO.getFeedPage(userAlias, pageSize, lastItem);
   }
+
+  // Runs from the update-feed queue: one job's worth of feed writes.
+  // Rewriting an item that's already there is harmless, so a retried job is safe.
+  public async updateFeeds(status: StatusDto, followerAliases: string[]): Promise<void> {
+    await this.feedDAO.putFeedItems(followerAliases, status);
+  }
 }

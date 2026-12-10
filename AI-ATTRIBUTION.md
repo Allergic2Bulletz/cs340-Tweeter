@@ -124,3 +124,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 0: make batchPutAll retry ProvisionedThroughputExceededException / ThrottlingException with backoff (up to 10 times), so a throttled feed write doesn't fail the Lambda and send its SQS message back for a full retry.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/src/model/service/FollowService.ts, tweeter-server/src/model/service/FeedService.ts, tweeter-server/src/lambda/queue/SqsEvent.ts (new file), tweeter-server/src/lambda/queue/PostUpdateFeedMessagesHandler.ts (new file), tweeter-server/src/lambda/queue/UpdateFeedsHandler.ts (new file), tweeter-server/template.yaml
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 1: the queue side of async feed updates: FollowService.queueFeedUpdates (pages followers, splits them into jobs of 100, queues update-feed messages), FeedService.updateFeeds, the two SQS-triggered handlers, and their Lambda functions in the template (BatchSize 1, update-feed concurrency 2).
+- Review: TODO
