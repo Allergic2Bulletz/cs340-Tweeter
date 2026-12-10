@@ -502,6 +502,7 @@ Resources:
     Properties:
       FunctionName: loginFunction
       Handler: lambda/user/LoginHandler.handler
+      MemorySize: 512   # bcrypt is CPU-bound; Lambda CPU scales with memory (~1.3 s -> ~0.3 s)
       Policies: *commonPolicies
       Events:
         PostApi:
@@ -516,6 +517,7 @@ Resources:
     Properties:
       FunctionName: registerFunction
       Handler: lambda/user/RegisterHandler.handler
+      MemorySize: 512   # bcrypt is CPU-bound; Lambda CPU scales with memory (~1.3 s -> ~0.3 s)
       Policies: *commonPolicies
       Events:
         PostApi:

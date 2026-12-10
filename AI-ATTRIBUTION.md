@@ -84,3 +84,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add @types/node (Node 20) to the server so the editor recognizes Buffer, and note in notes.md that the Story tab not refreshing after a post is allowed by the M4A spec.
 - Review: Done
+
+## 2026-12-10: tweeter-server/template.yaml
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Give the login and register Lambdas 512 MB so bcrypt runs faster (warm login went from about 1.3 s to 0.4 s).
+- Review: TODO
