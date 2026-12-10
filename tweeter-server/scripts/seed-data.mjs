@@ -10,8 +10,9 @@
 //   - every seed user follows @seedmain, and @seedmain follows every seed user
 //   - @seedmain posts 12 statuses (its story; also lands in the seed users' feeds)
 //   - every seed user posts 1 status (lands in @seedmain's feed, 12 items)
-//   - with DEV_ALIAS/DEV_PASSWORD: the seed users follow you and you follow them
-//     before they post, so their posts also land in your feed
+//   - with DEV_ALIAS/DEV_PASSWORD: the seed users follow you and you follow
+//     them; if your feed is empty, each seed user then posts once more so it
+//     lands in your feed (a post only reaches people already following)
 // Safe to re-run: existing accounts are logged into instead of registered,
 // follows are idempotent, and users who already have posts don't post again.
 
@@ -69,6 +70,22 @@ async function main() {
     ]);
   }
 
+  // Seed users who posted before you followed them aren't in your feed, so
+  // if your feed is empty they post once more, now that you follow them.
+  if (dev !== null && (await isFeedEmpty(dev))) {
+    for (const seed of seeds) {
+      await post("/status/post", {
+        token: seed.token,
+        newStatus: {
+          post: `Hi ${dev.user.alias}, thanks for the follow! - ${seed.user.alias}`,
+          user: seed.user,
+          timestamp: Date.now(),
+        },
+      });
+    }
+    console.log(`Seed users posted to ${dev.user.alias}'s feed`);
+  }
+
   console.log("\nDone. Log in as @seedmain / password to see every tab populated.");
   if (dev === null) {
     console.log("(Set DEV_ALIAS and DEV_PASSWORD to also connect your own account.)");
@@ -101,6 +118,16 @@ async function loginDevAccount() {
     return null;
   }
   return post("/user/login", { alias, password });
+}
+
+async function isFeedEmpty(session) {
+  const feed = await post("/status/feed", {
+    token: session.token,
+    userAlias: session.user.alias,
+    pageSize: 1,
+    lastItem: null,
+  });
+  return feed.items.length === 0;
 }
 
 async function follow(session, userToFollow) {

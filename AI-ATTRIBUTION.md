@@ -99,3 +99,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 5: a re-runnable seed script (npm run seed) that registers @seedmain and 12 seed users through the deployed API, connects them with follows (and optionally the user's own account via DEV_ALIAS/DEV_PASSWORD), and posts statuses so every tab has more than 10 items.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/scripts/seed-data.mjs
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Make the seed script fill the user's own feed: when DEV_ALIAS/DEV_PASSWORD are given and that feed is empty, each seed user posts once more after the follows.
+- Review: TODO
