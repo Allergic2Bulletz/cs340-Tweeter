@@ -692,7 +692,7 @@ Resources:
           KeyType: RANGE
       BillingMode: PROVISIONED
       ProvisionedThroughput:
-        ReadCapacityUnits: 3
+        ReadCapacityUnits: 100
         WriteCapacityUnits: 3
       GlobalSecondaryIndexes:
         - IndexName: follow_index   # "who follows X": keys reversed
@@ -702,7 +702,7 @@ Resources:
             - AttributeName: follower_alias
               KeyType: RANGE
           ProvisionedThroughput:
-            ReadCapacityUnits: 3
+            ReadCapacityUnits: 100
             WriteCapacityUnits: 3
           Projection:
             ProjectionType: ALL
@@ -742,8 +742,8 @@ Resources:
           KeyType: RANGE
       BillingMode: PROVISIONED
       ProvisionedThroughput:
-        ReadCapacityUnits: 5
-        WriteCapacityUnits: 5   # M4B raises this temporarily (up to 100) for the performance test
+        ReadCapacityUnits: 100
+        WriteCapacityUnits: 100   # M4B raises this temporarily (up to 100) for the performance test
 
 
 #
