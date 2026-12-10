@@ -18,7 +18,8 @@ export function requireValue(value: unknown, fieldName: string): void {
   }
 }
 
-// M3 accepts any token. M4A replaces this with a real lookup and expiry check.
+// Only checks that a token was sent. AuthorizationService.authenticate does
+// the real lookup and expiry check.
 export function requireToken(token: string | undefined): void {
   if (!token) {
     throw unauthorized("an auth token is required");
