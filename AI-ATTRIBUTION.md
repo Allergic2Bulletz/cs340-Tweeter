@@ -164,3 +164,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 4: the seed script also creates @posttester (password "password", no follows) for the integration test, so its test posts reach no one's feed.
 - Review: TODO
+
+## 2026-12-10: tweeter-web/test/integration/PostStatus.integration.test.ts (new file)
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 4: integration test that logs in as @posttester, posts through the real PostStatusPresenter with a ts-mockito mock view against the deployed server, verifies the "Successfully posted!" message, and checks the new status's text, author and timestamp at the top of the user's story.
+- Review: TODO
