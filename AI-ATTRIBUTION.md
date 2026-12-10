@@ -79,3 +79,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 3: replace FakeData in the server services with the DAOs (through the DAOFactory chosen in DAOConfig.ts), add an AuthorizationService with 30-minute inactivity expiry, bcrypt password hashing, S3 profile image upload on register, and synchronous feed fan-out on post; tested end to end against the deployed API.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/package.json, tweeter-server/package-lock.json, notes.md
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: Add @types/node (Node 20) to the server so the editor recognizes Buffer, and note in notes.md that the Story tab not refreshing after a post is allowed by the M4A spec.
+- Review: TODO

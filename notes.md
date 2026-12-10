@@ -40,3 +40,5 @@ Anything that references FakeData should probably be refactored.
 tweeter-shared/dist/util/FakeData.d.ts helps show where they are all
 
 PAGE_SIZE set in multiple locations? CONSTS file import?
+
+Nice-to-have (not required): after posting, the Story tab doesn't show the new post until you navigate away and back. The M4A spec says this is fine ("if you post a status while the Story tab is displayed, it is not required that the status appear in the Story tab until you navigate away from and then back to the Story tab"). The same goes for follow/unfollow and the Followees tab. To fix it later: reload the story after a successful post, or have the post presenter add the new status to the top of the story list.
