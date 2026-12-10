@@ -73,14 +73,14 @@
 ## 2026-12-09: tweeter-server/src/model/dao/AwsConfig.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoUserDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoAuthTokenDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoFollowDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoStoryDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoFeedDAO.ts (new file), tweeter-server/src/model/dao/s3/S3ImageDAO.ts (new file), tweeter-server/src/model/dao/AwsDAOFactory.ts (new file)
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 2: DynamoDB implementations of the DAO interfaces (sharing one client, a paging helper and batch read/write helpers with retries), an S3 implementation of ImageDAO, and AwsDAOFactory, smoke-tested against the live tables and bucket.
-- Review: TODO
+- Review: Reviewed queryPage specifically + how batch works. We pad out timestamp strings with 0 so sorting alphabetically matches sorting chronologically. Remember that there are no joins with DynamoDB (no sql)
 
 ## 2026-12-09: tweeter-server/src/model/service/AuthorizationService.ts (new file), tweeter-server/src/model/service/ServiceErrors.ts, tweeter-server/src/model/service/UserService.ts, tweeter-server/src/model/service/FollowService.ts, tweeter-server/src/model/service/StatusService.ts, tweeter-server/src/lambda/DAOConfig.ts (new file), tweeter-server/src/lambda/user/GetUserHandler.ts, tweeter-server/src/lambda/user/LoginHandler.ts, tweeter-server/src/lambda/user/LogoutHandler.ts, tweeter-server/src/lambda/user/RegisterHandler.ts, tweeter-server/src/lambda/follow/FollowHandler.ts, tweeter-server/src/lambda/follow/UnfollowHandler.ts, tweeter-server/src/lambda/follow/IsFollowerHandler.ts, tweeter-server/src/lambda/follow/GetFolloweeCountHandler.ts, tweeter-server/src/lambda/follow/GetFollowerCountHandler.ts, tweeter-server/src/lambda/follow/GetFolloweesHandler.ts, tweeter-server/src/lambda/follow/GetFollowersHandler.ts, tweeter-server/src/lambda/status/GetFeedHandler.ts, tweeter-server/src/lambda/status/GetStoryHandler.ts, tweeter-server/src/lambda/status/PostStatusHandler.ts
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 3: replace FakeData in the server services with the DAOs (through the DAOFactory chosen in DAOConfig.ts), add an AuthorizationService with 30-minute inactivity expiry, bcrypt password hashing, S3 profile image upload on register, and synchronous feed fan-out on post; tested end to end against the deployed API.
-- Review: TODO
+- Review: AuthorizationService clears expired tokens when checked. Synchronous feed fan-out on post just means your follower's feeds get updated when you post.
 
 ## 2026-12-10: tweeter-server/package.json, tweeter-server/package-lock.json, notes.md
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Add @types/node (Node 20) to the server so the editor recognizes Buffer, and note in notes.md that the Story tab not refreshing after a post is allowed by the M4A spec.
-- Review: TODO
+- Review: Done

@@ -62,6 +62,7 @@ export class DynamoFeedDAO extends DynamoDAO implements FeedDAO {
   }
 }
 
+// Pad the timestamp to 13 digits so that lexicographic order matches chronological order.
 function sortKey(status: StatusDto): string {
   return `${String(status.timestamp).padStart(13, "0")}#${status.user.alias}`;
 }
