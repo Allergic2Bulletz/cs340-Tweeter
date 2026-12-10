@@ -134,3 +134,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 1: postStatus now writes the story and sends one post-status queue message instead of writing every follower's feed before returning.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/scripts/load-followers.mjs (new file), tweeter-server/package.json
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 2: a re-runnable bulk-load script (npm run load-followers) that registers @popular through the API, writes @follower1..@follower10000 and their follows straight to DynamoDB at a paced ~90 writes/s, then sets @popular's follower_count to the true count from the index.
+- Review: TODO
