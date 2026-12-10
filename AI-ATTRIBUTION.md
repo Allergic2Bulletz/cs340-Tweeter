@@ -89,3 +89,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Give the login and register Lambdas 512 MB so bcrypt runs faster (warm login went from about 1.3 s to 0.4 s).
 - Review: TODO
+
+## 2026-12-10: tweeter-web/src/model/net/SessionEvents.ts (new file), tweeter-web/src/model/net/ClientCommunicator.ts, tweeter-web/src/components/userInfo/UserInfoProvider.tsx, tweeter-web/test/model/net/ServerFacade.test.ts, tweeter-web/test/model/service/StatusService.test.ts (deleted)
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4A Phase 4: sign the user out when the server returns 401 (e.g. a remembered session that expired on the server), using an observer that the network layer notifies and UserInfoProvider listens to; replace the M3 FakeData integration tests with data-independent error-response tests and delete the FakeData StatusService test.
+- Review: TODO
