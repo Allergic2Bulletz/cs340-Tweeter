@@ -23,6 +23,8 @@ Globals:
         STORY_TABLE: tweeter_story
         FEED_TABLE: tweeter_feed
         IMAGE_BUCKET: tweeter-profile-images-ae8aa6
+        POST_STATUS_QUEUE_URL: !Ref postStatusQueue
+        UPDATE_FEED_QUEUE_URL: !Ref updateFeedQueue
 
 
 #
@@ -316,13 +318,43 @@ Resources:
 
 
   #
-  # SQS Queues  (This will become relevant in Milestone 4. For M3, leave this section commented out.)
+  # SQS Queues
+  #
+  # Posting a status: postStatusFunction -> postStatusQueue -> postUpdateFeedMessagesFunction
+  #   -> updateFeedQueue (one message per job of followers) -> updateFeedsFunction.
+  # VisibilityTimeout must be at least the Lambda timeout (30 s), or a message
+  # could be handed to a second Lambda while the first is still working on it.
+  # A message that fails maxReceiveCount times moves to the dead-letter queue
+  # instead of being retried forever (guards against a throttling loop).
   #
 
-  #   MyQueue:
-  #     Type: AWS::SQS::Queue
-  #     Properties:
-  #       QueueName: MyQueue
+  postStatusQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: tweeter_post_status
+      VisibilityTimeout: 60
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt postStatusDeadLetterQueue.Arn
+        maxReceiveCount: 5
+
+  postStatusDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: tweeter_post_status_dlq
+
+  updateFeedQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: tweeter_update_feed
+      VisibilityTimeout: 60
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt updateFeedDeadLetterQueue.Arn
+        maxReceiveCount: 5
+
+  updateFeedDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: tweeter_update_feed_dlq
 
 
   #
@@ -446,6 +478,7 @@ Resources:
     Properties:
       FunctionName: getFeedFunction
       Handler: lambda/status/GetFeedHandler.handler
+      MemorySize: 512   # more CPU: keeps the cold start and warm call under 1 s (M4B)
       Policies: *commonPolicies
       Events:
         PostApi:
@@ -474,6 +507,7 @@ Resources:
     Properties:
       FunctionName: postStatusFunction
       Handler: lambda/status/PostStatusHandler.handler
+      MemorySize: 512   # more CPU: keeps the cold start and warm call under 1 s (M4B)
       Policies: *commonPolicies
       Events:
         PostApi:

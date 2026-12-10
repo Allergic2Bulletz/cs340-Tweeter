@@ -109,3 +109,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 0: split the server's StatusService into StoryService (story reads, posting) and FeedService (feed reads) to match the M4B architecture diagram; no behavior change.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/template.yaml
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 0: add the post-status and update-feed SQS queues (60 s visibility timeout, each with a dead-letter queue after 5 failed receives), pass their URLs to every Lambda as environment variables, and give postStatusFunction and getFeedFunction 512 MB.
+- Review: TODO
