@@ -63,9 +63,14 @@
 ## 2026-12-09: tweeter-server/package.json, tweeter-server/package-lock.json, tweeter-server/template.yaml
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 0: install the AWS SDK (DynamoDB, S3) and bcryptjs in the server, and define the five DynamoDB tables (user, authtoken, follow with follow_index, story, feed) plus table-name environment variables in template.yaml within the free-tier capacity budget.
-- Review: TODO
+- Review: bcrypt rounds are standard. Reviewed logic behind storing authorship in the feed.
 
 ## 2026-12-09: tweeter-server/src/model/dao/DataPage.ts (new file), tweeter-server/src/model/dao/DAOErrors.ts (new file), tweeter-server/src/model/dao/UserDAO.ts (new file), tweeter-server/src/model/dao/AuthTokenDAO.ts (new file), tweeter-server/src/model/dao/FollowDAO.ts (new file), tweeter-server/src/model/dao/StoryDAO.ts (new file), tweeter-server/src/model/dao/FeedDAO.ts (new file), tweeter-server/src/model/dao/ImageDAO.ts (new file), tweeter-server/src/model/dao/DAOFactory.ts (new file)
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 1: database-agnostic DAO interfaces (user, auth token, follow, story, feed, S3 image) and an abstract DAOFactory interface for the services to get DAOs from.
+- Review: DAOFactory follows the same config-file pattern; every handler expects a DAOFactory and the config sets a specific implementation of the abstract parent DAOFactory that they all use. Only tricky spot here is that the DAOs have some logic like checking for an existing user on registration, so any specific implementation needs to follow those guidelines. Could use template methods but course spec recommends interfaces.
+
+## 2026-12-09: tweeter-server/src/model/dao/AwsConfig.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoUserDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoAuthTokenDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoFollowDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoStoryDAO.ts (new file), tweeter-server/src/model/dao/dynamo/DynamoFeedDAO.ts (new file), tweeter-server/src/model/dao/s3/S3ImageDAO.ts (new file), tweeter-server/src/model/dao/AwsDAOFactory.ts (new file)
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4A Phase 2: DynamoDB implementations of the DAO interfaces (sharing one client, a paging helper and batch read/write helpers with retries), an S3 implementation of ImageDAO, and AwsDAOFactory, smoke-tested against the live tables and bucket.
 - Review: TODO
