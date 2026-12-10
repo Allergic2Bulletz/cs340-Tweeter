@@ -104,3 +104,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Make the seed script fill the user's own feed: when DEV_ALIAS/DEV_PASSWORD are given and that feed is empty, each seed user posts once more after the follows.
 - Review: Done. I can find the token of my current session by examining the network tab and looking at one of my requests, then reduce that token's last-used value in dynamodb's authtoken table to manually force a session expiration
+
+## 2026-12-10: tweeter-server/src/model/service/StoryService.ts (renamed from StatusService.ts), tweeter-server/src/model/service/FeedService.ts (new file), tweeter-server/src/lambda/status/GetFeedHandler.ts, tweeter-server/src/lambda/status/GetStoryHandler.ts, tweeter-server/src/lambda/status/PostStatusHandler.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 0: split the server's StatusService into StoryService (story reads, posting) and FeedService (feed reads) to match the M4B architecture diagram; no behavior change.
+- Review: TODO

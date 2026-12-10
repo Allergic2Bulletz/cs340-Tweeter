@@ -12,7 +12,8 @@ import { badRequest, requireValue, unauthorized, validatePageRequest } from "./S
 // How many followers to read per page while copying a new status into feeds.
 const FAN_OUT_PAGE_SIZE = 100;
 
-export class StatusService {
+// A user's own statuses: reading their story and posting new statuses.
+export class StoryService {
   private readonly storyDAO: StoryDAO;
   private readonly feedDAO: FeedDAO;
   private readonly followDAO: FollowDAO;
@@ -25,18 +26,6 @@ export class StatusService {
     this.followDAO = daoFactory.createFollowDAO();
     this.userDAO = daoFactory.createUserDAO();
     this.authorizationService = new AuthorizationService(daoFactory);
-  }
-
-  // Feed items already carry their author's details (copied when the status was posted).
-  public async loadMoreFeedItems(
-    token: string,
-    userAlias: string,
-    pageSize: number,
-    lastItem: StatusDto | null,
-  ): Promise<DataPage<StatusDto>> {
-    validatePageRequest(token, userAlias, pageSize);
-    await this.authorizationService.authenticate(token);
-    return this.feedDAO.getFeedPage(userAlias, pageSize, lastItem);
   }
 
   // Every status in a story has the same author, looked up once per page.
