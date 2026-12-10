@@ -608,6 +608,11 @@ Resources:
       FunctionName: updateFeedsFunction
       Handler: lambda/queue/UpdateFeedsHandler.handler
       MemorySize: 512
+      Environment:
+        Variables:
+          # 48/s x MaximumConcurrency 2 = ~96 writes/s, under the feed table's
+          # 100 WCU, so the performance test doesn't lean on burst capacity.
+          FEED_WRITES_PER_SECOND: 48
       Policies: *commonPolicies
       Events:
         SQSTrigger:

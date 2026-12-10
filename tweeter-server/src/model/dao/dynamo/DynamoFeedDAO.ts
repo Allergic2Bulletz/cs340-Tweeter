@@ -1,6 +1,6 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import { StatusDto } from "tweeter-shared";
-import { FEED_TABLE } from "../AwsConfig";
+import { FEED_TABLE, FEED_WRITES_PER_SECOND } from "../AwsConfig";
 import { DataPage } from "../DataPage";
 import { FeedDAO } from "../FeedDAO";
 import { DynamoDAO } from "./DynamoDAO";
@@ -31,6 +31,7 @@ export class DynamoFeedDAO extends DynamoDAO implements FeedDAO {
     await this.batchPutAll(
       FEED_TABLE,
       ownerAliases.map((owner) => ({ [OWNER]: owner, ...sharedAttributes })),
+      FEED_WRITES_PER_SECOND,
     );
   }
 

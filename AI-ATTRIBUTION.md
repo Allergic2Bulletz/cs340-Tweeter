@@ -139,3 +139,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 2: a re-runnable bulk-load script (npm run load-followers) that registers @popular through the API, writes @follower1..@follower10000 and their follows straight to DynamoDB at a paced ~90 writes/s, then sets @popular's follower_count to the true count from the index.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/src/model/dao/AwsConfig.ts, tweeter-server/src/model/dao/dynamo/DynamoDAO.ts, tweeter-server/src/model/dao/dynamo/DynamoFeedDAO.ts, tweeter-server/template.yaml
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 3: pace feed writes (FEED_WRITES_PER_SECOND = 48 per update-feed Lambda, ~96/s with 2 running) so the 10k fan-out stays under the feed table's 100 WCU instead of finishing on burst capacity, which the performance test treats as a meaningless result.
+- Review: TODO

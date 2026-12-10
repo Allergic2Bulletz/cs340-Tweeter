@@ -51,8 +51,14 @@ export abstract class DynamoDAO {
   // - a full throttle throws ProvisionedThroughputExceededException. Retrying it
   //   here keeps an SQS-triggered Lambda from failing and sending its whole
   //   message back to the queue.
-  protected async batchPutAll(table: string, items: Item[]): Promise<void> {
+  // maxItemsPerSecond > 0 spaces the requests out so the average write rate
+  // stays at or under it.
+  protected async batchPutAll(table: string, items: Item[], maxItemsPerSecond = 0): Promise<void> {
+    const started = Date.now();
     for (let start = 0; start < items.length; start += BATCH_WRITE_LIMIT) {
+      if (maxItemsPerSecond > 0) {
+        await sleep(started + (start / maxItemsPerSecond) * 1000 - Date.now());
+      }
       let requests: any[] = items
         .slice(start, start + BATCH_WRITE_LIMIT)
         .map((item) => ({ PutRequest: { Item: item } }));
@@ -113,5 +119,5 @@ function retryDelay(attempt: number): number {
 }
 
 function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, Math.max(0, ms)));
 }

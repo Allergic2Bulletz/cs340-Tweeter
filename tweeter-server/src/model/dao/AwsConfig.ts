@@ -15,6 +15,12 @@ export const FEED_TABLE = process.env.FEED_TABLE ?? "tweeter_feed";
 
 export const IMAGE_BUCKET = process.env.IMAGE_BUCKET ?? "tweeter-profile-images-ae8aa6";
 
+// Feed writes per second for each running Lambda (0 = as fast as possible).
+// Only updateFeedsFunction sets it: its total (this x the trigger's
+// MaximumConcurrency) must stay under the feed table's WCU, or the writes rely
+// on burst capacity and then get throttled.
+export const FEED_WRITES_PER_SECOND = Number(process.env.FEED_WRITES_PER_SECOND ?? 0);
+
 // Queue URLs are only known after deploy (template.yaml sets them with !Ref).
 export const POST_STATUS_QUEUE_URL = process.env.POST_STATUS_QUEUE_URL ?? "";
 export const UPDATE_FEED_QUEUE_URL = process.env.UPDATE_FEED_QUEUE_URL ?? "";
