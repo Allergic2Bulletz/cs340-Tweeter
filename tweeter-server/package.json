@@ -8,7 +8,8 @@
     "clean": "rimraf dist",
     "update-layer": "node scripts/update-layer.mjs",
     "build:shared": "npm --prefix .. run build:shared",
-    "deploy": "npm run build:shared && npm run build && sam build && sam deploy"
+    "deploy": "npm run build:shared && npm run build && sam build && sam deploy",
+    "seed": "node scripts/seed-data.mjs"
   },
   "keywords": [],
   "author": "",

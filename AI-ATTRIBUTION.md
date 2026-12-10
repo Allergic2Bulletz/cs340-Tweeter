@@ -88,9 +88,14 @@
 ## 2026-12-10: tweeter-server/template.yaml
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: Give the login and register Lambdas 512 MB so bcrypt runs faster (warm login went from about 1.3 s to 0.4 s).
-- Review: TODO
+- Review: Done
 
 ## 2026-12-10: tweeter-web/src/model/net/SessionEvents.ts (new file), tweeter-web/src/model/net/ClientCommunicator.ts, tweeter-web/src/components/userInfo/UserInfoProvider.tsx, tweeter-web/test/model/net/ServerFacade.test.ts, tweeter-web/test/model/service/StatusService.test.ts (deleted)
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4A Phase 4: sign the user out when the server returns 401 (e.g. a remembered session that expired on the server), using an observer that the network layer notifies and UserInfoProvider listens to; replace the M3 FakeData integration tests with data-independent error-response tests and delete the FakeData StatusService test.
+- Review: SessionEvents required some review. Basic idea is that we register a listener function that we will call whenever something announces that our session has expired. Refer to UserInfoProvider to see an example of this being registered. What is confusing about it is that if an effect returns a function, React assumes it should be used on clean-up or re-render. So the registered listener (clear the user info context when the server tells us our session has expired) is called as a part of the observer pattern process... but the observer (listener) itself is not deleted until react re-mounts the Provider, which basically only happens when we close the app entirely. So we reuse the same listener run the same function (clear our user info) for the lifetime of the app.
+
+## 2026-12-10: tweeter-server/scripts/seed-data.mjs (new file), tweeter-server/package.json
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4A Phase 5: a re-runnable seed script (npm run seed) that registers @seedmain and 12 seed users through the deployed API, connects them with follows (and optionally the user's own account via DEV_ALIAS/DEV_PASSWORD), and posts statuses so every tab has more than 10 items.
 - Review: TODO
