@@ -119,3 +119,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 0: a StatusQueueDAO interface (with the two message body types) and its SQS implementation, which sends one post-status message or update-feed jobs in batches of 10 and resends failed entries; add it to the DAO factory and install @aws-sdk/client-sqs.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/src/model/dao/dynamo/DynamoDAO.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 0: make batchPutAll retry ProvisionedThroughputExceededException / ThrottlingException with backoff (up to 10 times), so a throttled feed write doesn't fail the Lambda and send its SQS message back for a full retry.
+- Review: TODO

@@ -21,6 +21,9 @@ const documentClient = DynamoDBDocumentClient.from(new DynamoDBClient({ region: 
 const BATCH_WRITE_LIMIT = 25;
 const BATCH_GET_LIMIT = 100;
 const MAX_RETRY_DELAY_MS = 2000;
+// A request rejected outright for exceeding capacity is retried this many times
+// (on top of the SDK's own retries) before the error is passed on.
+const MAX_THROTTLE_RETRIES = 10;
 
 // Shared plumbing for the DynamoDB DAOs: paging and batch reads and writes.
 export abstract class DynamoDAO {
@@ -41,22 +44,34 @@ export abstract class DynamoDAO {
     return [items, output.LastEvaluatedKey !== undefined];
   }
 
-  // Writes any number of items, 25 per request, retrying unprocessed items
-  // (M4 FAQ: "not all items are returned") with a growing delay.
+  // Writes any number of items, 25 per request, with a growing delay before
+  // each retry. Two kinds of throttling are retried:
+  // - a partial throttle returns the items it skipped (M4 FAQ: "not all items
+  //   are returned"), which are resent;
+  // - a full throttle throws ProvisionedThroughputExceededException. Retrying it
+  //   here keeps an SQS-triggered Lambda from failing and sending its whole
+  //   message back to the queue.
   protected async batchPutAll(table: string, items: Item[]): Promise<void> {
     for (let start = 0; start < items.length; start += BATCH_WRITE_LIMIT) {
       let requests: any[] = items
         .slice(start, start + BATCH_WRITE_LIMIT)
         .map((item) => ({ PutRequest: { Item: item } }));
+      let throttleRetries = 0;
 
       for (let attempt = 0; requests.length > 0; attempt++) {
         if (attempt > 0) {
           await sleep(retryDelay(attempt));
         }
-        const output = await this.client.send(
-          new BatchWriteCommand({ RequestItems: { [table]: requests } }),
-        );
-        requests = output.UnprocessedItems?.[table] ?? [];
+        try {
+          const output = await this.client.send(
+            new BatchWriteCommand({ RequestItems: { [table]: requests } }),
+          );
+          requests = output.UnprocessedItems?.[table] ?? [];
+        } catch (error) {
+          if (!isThrottle(error) || ++throttleRetries > MAX_THROTTLE_RETRIES) {
+            throw error;
+          }
+        }
       }
     }
   }
@@ -86,6 +101,11 @@ export abstract class DynamoDAO {
   protected isConditionFailure(error: unknown): boolean {
     return (error as { name?: string })?.name === "ConditionalCheckFailedException";
   }
+}
+
+function isThrottle(error: unknown): boolean {
+  const name = (error as { name?: string })?.name;
+  return name === "ProvisionedThroughputExceededException" || name === "ThrottlingException";
 }
 
 function retryDelay(attempt: number): number {
