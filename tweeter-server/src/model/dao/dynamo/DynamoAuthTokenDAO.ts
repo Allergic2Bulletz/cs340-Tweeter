@@ -47,7 +47,9 @@ export class DynamoAuthTokenDAO extends DynamoDAO implements AuthTokenDAO {
           TableName: AUTHTOKEN_TABLE,
           Key: { [TOKEN]: token },
           UpdateExpression: `SET ${LAST_USED} = :lastUsed, ${EXPIRES_AT} = :expiresAt`,
-          ConditionExpression: `attribute_exists(${TOKEN})`,
+          // "token" is a DynamoDB reserved word, so the expression uses a placeholder.
+          ConditionExpression: "attribute_exists(#token)",
+          ExpressionAttributeNames: { "#token": TOKEN },
           ExpressionAttributeValues: {
             ":lastUsed": lastUsed,
             ":expiresAt": cleanupTime(lastUsed),
