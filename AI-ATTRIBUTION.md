@@ -108,7 +108,7 @@
 ## 2026-12-10: tweeter-server/src/model/service/StoryService.ts (renamed from StatusService.ts), tweeter-server/src/model/service/FeedService.ts (new file), tweeter-server/src/lambda/status/GetFeedHandler.ts, tweeter-server/src/lambda/status/GetStoryHandler.ts, tweeter-server/src/lambda/status/PostStatusHandler.ts
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 0: split the server's StatusService into StoryService (story reads, posting) and FeedService (feed reads) to match the M4B architecture diagram; no behavior change.
-- Review: TODO
+- Review: Matches project spec; no changes yet just migrating functionality.
 
 ## 2026-12-10: tweeter-server/template.yaml
 - Tool: Claude Code (Claude Opus 5.5)
