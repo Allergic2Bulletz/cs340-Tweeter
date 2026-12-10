@@ -10,8 +10,11 @@ import { badRequest, requireValue, validatePageRequest } from "./ServiceErrors";
 
 type FollowCounts = [followerCount: number, followeeCount: number];
 
-// Followers per update-feed message (one job). Tuning knob for M4B throughput.
-const FOLLOWERS_PER_JOB = 100;
+// Followers per update-feed message (one job). Tuning knob for M4B throughput:
+// at 48 writes/s a job takes ~10 s, so the gap between one job finishing and
+// SQS delivering the next is small next to the work. (With 100 per job the
+// gaps cost ~30% of the throughput.)
+const FOLLOWERS_PER_JOB = 500;
 // Followers read per query while splitting them into jobs: 10 jobs, one SQS batch.
 const FOLLOWER_READ_PAGE_SIZE = FOLLOWERS_PER_JOB * 10;
 

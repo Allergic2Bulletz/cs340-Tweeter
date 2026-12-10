@@ -144,3 +144,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 3: pace feed writes (FEED_WRITES_PER_SECOND = 48 per update-feed Lambda, ~96/s with 2 running) so the 10k fan-out stays under the feed table's 100 WCU instead of finishing on burst capacity, which the performance test treats as a meaningless result.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/src/model/service/FollowService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 3 tuning: raise FOLLOWERS_PER_JOB from 100 to 500 after the warm-up run showed the gaps between short update-feed jobs left the Lambdas idle ~30% of the time (9,975/10,000 at 2 minutes).
+- Review: TODO
