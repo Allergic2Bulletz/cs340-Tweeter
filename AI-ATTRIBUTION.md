@@ -129,3 +129,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 1: the queue side of async feed updates: FollowService.queueFeedUpdates (pages followers, splits them into jobs of 100, queues update-feed messages), FeedService.updateFeeds, the two SQS-triggered handlers, and their Lambda functions in the template (BatchSize 1, update-feed concurrency 2).
 - Review: TODO
+
+## 2026-12-10: tweeter-server/src/model/service/StoryService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 1: postStatus now writes the story and sends one post-status queue message instead of writing every follower's feed before returning.
+- Review: TODO
