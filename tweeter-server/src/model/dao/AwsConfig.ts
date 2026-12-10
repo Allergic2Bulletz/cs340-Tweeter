@@ -14,3 +14,7 @@ export const STORY_TABLE = process.env.STORY_TABLE ?? "tweeter_story";
 export const FEED_TABLE = process.env.FEED_TABLE ?? "tweeter_feed";
 
 export const IMAGE_BUCKET = process.env.IMAGE_BUCKET ?? "tweeter-profile-images-ae8aa6";
+
+// Queue URLs are only known after deploy (template.yaml sets them with !Ref).
+export const POST_STATUS_QUEUE_URL = process.env.POST_STATUS_QUEUE_URL ?? "";
+export const UPDATE_FEED_QUEUE_URL = process.env.UPDATE_FEED_QUEUE_URL ?? "";

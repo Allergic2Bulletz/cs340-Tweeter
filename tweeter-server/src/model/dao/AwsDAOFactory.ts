@@ -10,10 +10,13 @@ import { FeedDAO } from "./FeedDAO";
 import { FollowDAO } from "./FollowDAO";
 import { ImageDAO } from "./ImageDAO";
 import { S3ImageDAO } from "./s3/S3ImageDAO";
+import { SqsStatusQueueDAO } from "./sqs/SqsStatusQueueDAO";
+import { StatusQueueDAO } from "./StatusQueueDAO";
 import { StoryDAO } from "./StoryDAO";
 import { UserDAO } from "./UserDAO";
 
-// The AWS implementation of DAOFactory: DynamoDB for data, S3 for images.
+// The AWS implementation of DAOFactory: DynamoDB for data, S3 for images,
+// SQS for the feed-update queues.
 export class AwsDAOFactory implements DAOFactory {
   public createUserDAO(): UserDAO {
     return new DynamoUserDAO();
@@ -37,5 +40,9 @@ export class AwsDAOFactory implements DAOFactory {
 
   public createImageDAO(): ImageDAO {
     return new S3ImageDAO();
+  }
+
+  public createStatusQueueDAO(): StatusQueueDAO {
+    return new SqsStatusQueueDAO();
   }
 }

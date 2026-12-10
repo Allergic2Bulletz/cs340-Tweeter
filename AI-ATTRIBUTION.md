@@ -114,3 +114,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 0: add the post-status and update-feed SQS queues (60 s visibility timeout, each with a dead-letter queue after 5 failed receives), pass their URLs to every Lambda as environment variables, and give postStatusFunction and getFeedFunction 512 MB.
 - Review: TODO
+
+## 2026-12-10: tweeter-server/src/model/dao/StatusQueueDAO.ts (new file), tweeter-server/src/model/dao/sqs/SqsStatusQueueDAO.ts (new file), tweeter-server/src/model/dao/AwsConfig.ts, tweeter-server/src/model/dao/DAOFactory.ts, tweeter-server/src/model/dao/AwsDAOFactory.ts, tweeter-server/package.json, tweeter-server/package-lock.json
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 0: a StatusQueueDAO interface (with the two message body types) and its SQS implementation, which sends one post-status message or update-feed jobs in batches of 10 and resends failed entries; add it to the DAO factory and install @aws-sdk/client-sqs.
+- Review: TODO

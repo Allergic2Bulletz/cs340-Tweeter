@@ -3,6 +3,7 @@ import { AuthTokenDAO } from "./AuthTokenDAO";
 import { FeedDAO } from "./FeedDAO";
 import { FollowDAO } from "./FollowDAO";
 import { ImageDAO } from "./ImageDAO";
+import { StatusQueueDAO } from "./StatusQueueDAO";
 import { StoryDAO } from "./StoryDAO";
 import { UserDAO } from "./UserDAO";
 
@@ -16,4 +17,5 @@ export interface DAOFactory {
   createStoryDAO(): StoryDAO;
   createFeedDAO(): FeedDAO;
   createImageDAO(): ImageDAO;
+  createStatusQueueDAO(): StatusQueueDAO;
 }
