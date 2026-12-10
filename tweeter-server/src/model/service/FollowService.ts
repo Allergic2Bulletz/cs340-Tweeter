@@ -11,11 +11,13 @@ import { badRequest, requireValue, validatePageRequest } from "./ServiceErrors";
 type FollowCounts = [followerCount: number, followeeCount: number];
 
 // Followers per update-feed message (one job). Tuning knob for M4B throughput:
-// 10,000 followers make 40 jobs, 8 for each of the 5 update-feed Lambdas, and
-// at 19 writes/s a job takes ~13 s.
-const FOLLOWERS_PER_JOB = 250;
-// Followers read per query while splitting them into jobs: 10 jobs, one SQS batch.
-const FOLLOWER_READ_PAGE_SIZE = FOLLOWERS_PER_JOB * 10;
+// 10,000 followers make 5 jobs, one for each of the 5 update-feed Lambdas, all
+// running at once (~105 s at 19 writes/s each). Fewer, longer jobs avoid the
+// idle gaps SQS leaves between one job finishing and the next starting.
+const FOLLOWERS_PER_JOB = 2000;
+// Followers read per query while splitting them into jobs: 5 jobs, ~0.7 MB
+// (DynamoDB returns at most 1 MB per query).
+const FOLLOWER_READ_PAGE_SIZE = FOLLOWERS_PER_JOB * 5;
 
 export class FollowService {
   private readonly followDAO: FollowDAO;

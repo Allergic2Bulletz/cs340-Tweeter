@@ -154,3 +154,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 3 tuning: the Lambda logs showed each of the 2 update-feed Lambdas idling 0-11 s between jobs, so raise the trigger's MaximumConcurrency to 5, pace each Lambda at 19 writes/s (at most 95/s in total), and use 250-follower jobs (40 jobs, 8 per Lambda).
 - Review: TODO
+
+## 2026-12-10: tweeter-server/template.yaml, tweeter-server/src/model/service/FollowService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 3 tuning: the logs showed update-feed Lambdas waiting 8-10 s between jobs whenever the function was at its concurrency cap, so size jobs for a single wave: 2,000 followers per job (5 jobs for 10k, one per Lambda), updateFeedsFunction Timeout 180 s, and update-feed queue VisibilityTimeout 300 s.
+- Review: TODO
