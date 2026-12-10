@@ -10,6 +10,8 @@
 //   - every seed user follows @seedmain, and @seedmain follows every seed user
 //   - @seedmain posts 12 statuses (its story; also lands in the seed users' feeds)
 //   - every seed user posts 1 status (lands in @seedmain's feed, 12 items)
+//   - @posttester exists with no follows, for the M4B integration test
+//     (tweeter-web/test/integration), so its test posts reach no one's feed
 //   - with DEV_ALIAS/DEV_PASSWORD: the seed users follow you and you follow
 //     them; if your feed is empty, each seed user then posts once more so it
 //     lands in your feed (a post only reaches people already following)
@@ -22,6 +24,7 @@ const API_URL =
   process.env.API_URL ?? "https://7d4un1p1od.execute-api.us-west-2.amazonaws.com/prod";
 const PASSWORD = "password";
 const MAIN = { firstName: "Seed", lastName: "Main", alias: "@seedmain" };
+const POST_TESTER = { firstName: "Post", lastName: "Tester", alias: "@posttester" };
 const FIRST_NAMES = [
   "Ada", "Brook", "Cyrus", "Dana", "Ezra", "Fern",
   "Gus", "Hazel", "Ivan", "Juno", "Kit", "Luz",
@@ -36,6 +39,7 @@ async function main() {
   console.log(`Seeding ${API_URL}`);
 
   const seedMain = await registerOrLogin(MAIN, 0);
+  await registerOrLogin(POST_TESTER, SEED_USERS.length + 1);
   const seeds = [];
   for (const [i, user] of SEED_USERS.entries()) {
     seeds.push(await registerOrLogin(user, i + 1));
