@@ -1,7 +1,9 @@
-import { useCallback, useMemo, useState } from "react";
+// AI-assisted: see AI-ATTRIBUTION.md
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { User, AuthToken } from "tweeter-shared";
 import { UserInfoContext, UserInfoActionsContext } from "./UserInfoContexts";
 import { UserInfo } from "./UserInfo";
+import { onSessionExpired } from "../../model/net/SessionEvents";
 
 const CURRENT_USER_KEY: string = "CurrentUserKey";
 const AUTH_TOKEN_KEY: string = "AuthTokenKey";
@@ -76,6 +78,10 @@ const UserInfoProvider: React.FC<Props> = ({ children }) => {
 
     clearLocalStorage();
   }, []);
+
+  // When the server rejects the token (e.g. a remembered session that expired
+  // on the server), sign out. App then shows the login routes.
+  useEffect(() => onSessionExpired(clearUserInfo), [clearUserInfo]);
 
   const setDisplayedUser = useCallback((user: User) => {
     setUserInfo((previous) => {

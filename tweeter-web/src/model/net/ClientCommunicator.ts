@@ -1,5 +1,6 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import type { TweeterRequest, TweeterResponse } from "tweeter-shared";
+import { notifySessionExpired } from "./SessionEvents";
 
 // Handles the actual HTTP communication with the server. Adapted from the
 // course-provided ClientCommunicator.
@@ -42,6 +43,10 @@ export class ClientCommunicator {
         const errorBody = await resp.json().catch(() => null);
         const message = errorBody?.error ?? errorBody?.errorMessage ?? resp.statusText;
         console.error(`POST ${endpoint} failed (${resp.status}): ${message}`);
+        if (resp.status === 401) {
+            // Missing, invalid or expired token: let the UI sign the user out.
+            notifySessionExpired();
+        }
         throw new Error(message);
     }
 
