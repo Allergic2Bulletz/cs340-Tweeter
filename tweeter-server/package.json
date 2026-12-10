@@ -24,6 +24,7 @@
     "uuid": "^9.0.1"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "rimraf": "^6.1.4",
     "typescript": "^5.9.3"
   }
