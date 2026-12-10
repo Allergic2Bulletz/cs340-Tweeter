@@ -149,3 +149,8 @@
 - Tool: Claude Code (Claude Opus 5.5)
 - Task: M4B Phase 3 tuning: raise FOLLOWERS_PER_JOB from 100 to 500 after the warm-up run showed the gaps between short update-feed jobs left the Lambdas idle ~30% of the time (9,975/10,000 at 2 minutes).
 - Review: TODO
+
+## 2026-12-10: tweeter-server/template.yaml, tweeter-server/src/model/service/FollowService.ts
+- Tool: Claude Code (Claude Opus 5.5)
+- Task: M4B Phase 3 tuning: the Lambda logs showed each of the 2 update-feed Lambdas idling 0-11 s between jobs, so raise the trigger's MaximumConcurrency to 5, pace each Lambda at 19 writes/s (at most 95/s in total), and use 250-follower jobs (40 jobs, 8 per Lambda).
+- Review: TODO

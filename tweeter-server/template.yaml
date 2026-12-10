@@ -610,9 +610,10 @@ Resources:
       MemorySize: 512
       Environment:
         Variables:
-          # 48/s x MaximumConcurrency 2 = ~96 writes/s, under the feed table's
-          # 100 WCU, so the performance test doesn't lean on burst capacity.
-          FEED_WRITES_PER_SECOND: 48
+          # 19/s x MaximumConcurrency 5 = at most 95 writes/s, under the feed
+          # table's 100 WCU even when every Lambda is busy, so the performance
+          # test doesn't lean on burst capacity.
+          FEED_WRITES_PER_SECOND: 19
       Policies: *commonPolicies
       Events:
         SQSTrigger:
@@ -622,8 +623,10 @@ Resources:
             # Throughput knobs (with FOLLOWERS_PER_JOB in FollowService): messages
             # per invocation, and how many invocations run at once (minimum 2).
             BatchSize: 1
+            # 5 = the SQS poller minimum. At 2, pollers picked up messages with no
+            # free Lambda and each Lambda sat idle 0-11 s between jobs.
             ScalingConfig:
-              MaximumConcurrency: 2
+              MaximumConcurrency: 5
             Enabled: true
 
 
